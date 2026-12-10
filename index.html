@@ -1,0 +1,998 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="description" content="لينو ستوري — قصص مصوّرة وصوتية للأطفال: اقرأ واستمع إلى ١٨ قصة برسمة كبيرة في كل صفحة، وثبّت التطبيق واحفظ القصص للعمل دون اتصال." />
+<meta name="theme-color" content="#e85d3f" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="لينو ستوري" />
+<meta name="application-name" content="لينو ستوري" />
+<link rel="manifest" href="assets/manifest.webmanifest" />
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+<title>لينو ستوري — قصص مصوّرة وصوتية للأطفال</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#fdf8f1; --surface:#ffffff; --surface-alt:#f7ecdd;
+    --text:#262030; --dim:#5d5069; --border:#ead9bf;
+    --accent:#e85d3f; --accent-deep:#c9452a; --accent-soft:#fdeee9;
+    --sunny:#f2b134; --gold-soft:#fdf0cd;
+    --teal:#0e7c6b; --teal-soft:#ddf0ea;
+    --rose:#e56b9f; --rose-soft:#fbe4ef;
+    --sky:#4a90c4; --sky-soft:#e2eef8;
+    --violet:#7c6bc4; --violet-deep:#5d4fa3; --violet-soft:#eae6f9;
+    --radius:20px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--text); background-color:var(--bg);
+    font-family:"Tajawal",system-ui,sans-serif; font-weight:500; font-size:17px; line-height:1.65;
+    background-image:
+      radial-gradient(rgba(242,177,52,.14) 1.6px, transparent 1.8px),
+      radial-gradient(rgba(124,107,196,.10) 1.6px, transparent 1.8px);
+    background-size:36px 36px,54px 54px; background-position:0 0,18px 27px;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  body.player-open{padding-bottom:calc(118px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
+  h1,h2,h3,.display{font-family:"Baloo Bhaijaan 2","Tajawal",system-ui,sans-serif; line-height:1.35; margin:0}
+  button{font:inherit; cursor:pointer; min-height:2.25rem}
+  img{max-width:100%}
+  :focus-visible{outline:3px solid var(--sunny); outline-offset:2px; border-radius:8px}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 18px}
+
+  /* Header */
+  header.top{
+    position:sticky; top:0; z-index:40;
+    background:rgba(253,248,241,.92); backdrop-filter:blur(10px);
+    border-bottom:2px solid var(--border);
+  }
+  .top-in{display:flex; align-items:center; gap:12px; padding:10px 18px; max-width:1180px; margin:0 auto}
+  .top img.logo{width:52px; height:52px; border-radius:50%; object-fit:cover; box-shadow:0 3px 10px rgba(38,32,48,.18); border:2px solid #fff}
+  .brand-name{font-size:1.55rem; font-weight:800; color:var(--accent-deep)}
+  .brand-sub{font-size:.92rem; color:var(--dim); font-weight:700; margin-top:-6px}
+  .top .spacer{flex:1}
+  .top-badge{background:var(--gold-soft); color:#8a5d00; border:1.5px solid var(--sunny);
+    padding:5px 14px; border-radius:999px; font-weight:800; font-size:.92rem; white-space:nowrap}
+
+  /* Hero */
+  .hero{display:grid; grid-template-columns:1.05fr .95fr; gap:28px; align-items:center; padding:34px 0 10px}
+  .hero h1{font-size:clamp(2rem,5.2vw,3.3rem); font-weight:800}
+  .hero h1 .hl{color:var(--accent)}
+  .hero p.lead{font-size:1.18rem; color:var(--dim); margin:14px 0 20px; max-width:34em}
+  .hero-cta{display:flex; gap:12px; flex-wrap:wrap}
+  .btn{display:inline-flex; align-items:center; gap:8px; border:none; border-radius:999px;
+    padding:12px 26px; font-weight:800; font-size:1.05rem; text-decoration:none; transition:transform .15s, box-shadow .15s}
+  .btn:active{transform:scale(.97)}
+  .btn-primary{background:var(--accent); color:#fff; box-shadow:0 6px 16px rgba(232,93,63,.35)}
+  .btn-ghost{background:#fff; color:var(--violet-deep); border:2px solid var(--violet-soft); box-shadow:0 4px 12px rgba(38,32,48,.07)}
+  .hero-img{border-radius:28px; overflow:hidden; box-shadow:0 18px 40px rgba(38,32,48,.20); border:4px solid #fff; transform:rotate(-1.2deg)}
+  .hero-img img{display:block; width:100%; aspect-ratio:4/3; object-fit:cover}
+  .stats{display:flex; gap:12px; flex-wrap:wrap; margin-top:22px}
+  .stat{background:#fff; border:2px solid var(--border); border-radius:16px; padding:8px 18px; text-align:center}
+  .stat b{display:block; font-family:"Baloo Bhaijaan 2"; font-size:1.45rem; color:var(--accent-deep); line-height:1.2}
+  .stat span{font-size:.88rem; color:var(--dim); font-weight:700}
+
+  /* Filters */
+  .filters{padding:30px 0 6px}
+  .filters h2{font-size:1.9rem; font-weight:800; display:flex; align-items:center; gap:10px}
+  .filters h2 .bar{width:52px; height:6px; border-radius:99px; background:var(--sunny)}
+  .search-row{margin:16px 0 12px; position:relative; max-width:560px}
+  .search-row input{
+    width:100%; font:inherit; font-size:1.05rem; padding:13px 48px 13px 18px;
+    border:2px solid var(--border); border-radius:999px; background:#fff; color:var(--text);
+  }
+  .search-row input:focus{outline:none; border-color:var(--sunny); box-shadow:0 0 0 4px var(--gold-soft)}
+  .search-row svg{position:absolute; inset-inline-start:16px; top:50%; transform:translateY(-50%); color:var(--dim)}
+  .chips{display:flex; gap:8px; flex-wrap:wrap; margin:8px 0}
+  .chip{border:2px solid var(--border); background:#fff; color:var(--dim); font-weight:800;
+    padding:7px 18px; border-radius:999px; font-size:.98rem}
+  .chip[aria-pressed="true"]{background:var(--violet); border-color:var(--violet); color:#fff}
+  .chip.age[aria-pressed="true"]{background:var(--teal); border-color:var(--teal)}
+  .chips-label{font-weight:800; color:var(--dim); font-size:.95rem; align-self:center; margin-inline-end:2px}
+
+  /* Book grid */
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:22px; padding:20px 0 46px}
+  .card{background:#fff; border:2px solid var(--border); border-radius:var(--radius); overflow:hidden;
+    display:flex; flex-direction:column; box-shadow:0 6px 18px rgba(38,32,48,.06); transition:transform .18s, box-shadow .18s}
+  .card:hover{transform:translateY(-4px); box-shadow:0 14px 30px rgba(38,32,48,.13)}
+  .cover{position:relative; aspect-ratio:3/3.4; overflow:hidden; background:var(--surface-alt)}
+  .cover img{width:100%; height:100%; object-fit:cover; display:block}
+  .cover-type{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;
+    height:100%; padding:24px; text-align:center; color:#fff}
+  .cover-type .ct-title{font-family:"Baloo Bhaijaan 2"; font-size:1.9rem; font-weight:800; line-height:1.4}
+  .cover-type .ct-sub{font-weight:700; opacity:.92}
+  .audio-pill{position:absolute; top:12px; inset-inline-start:12px; z-index:2;
+    display:inline-flex; align-items:center; gap:6px; background:rgba(38,32,48,.78); color:#ffd97a;
+    font-weight:800; font-size:.86rem; padding:4px 12px; border-radius:999px; backdrop-filter:blur(4px)}
+  .card-body{padding:16px 18px 18px; display:flex; flex-direction:column; gap:8px; flex:1}
+  .card h3{font-size:1.28rem; font-weight:800}
+  .meta{display:flex; gap:6px; flex-wrap:wrap}
+  .meta span{font-size:.85rem; font-weight:800; padding:2px 11px; border-radius:999px}
+  .m-age{background:var(--teal-soft); color:var(--teal)}
+  .m-topic{background:var(--violet-soft); color:var(--violet-deep)}
+  .m-dur{background:var(--gold-soft); color:#8a5d00}
+  .card p.desc{color:var(--dim); font-size:.98rem; margin:0; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden}
+  .card-actions{display:flex; gap:10px; margin-top:auto; padding-top:8px}
+  .card-actions .btn{flex:1; justify-content:center; padding:11px 8px; font-size:1rem}
+  .btn-read{background:var(--accent); color:#fff}
+  .btn-listen{background:var(--violet-soft); color:var(--violet-deep)}
+  .empty{grid-column:1/-1; text-align:center; padding:50px 20px; color:var(--dim); font-size:1.1rem; font-weight:700}
+
+  footer{border-top:2px solid var(--border); padding:26px 0 40px; text-align:center; color:var(--dim); font-weight:700}
+  footer .display{font-size:1.3rem; color:var(--accent-deep); font-weight:800}
+
+  /* Reader */
+  .reader{position:fixed; inset:0; z-index:60; background:var(--bg); overflow-y:auto; display:none}
+  .reader.open{display:block}
+  .reader-in{max-width:860px; margin:0 auto; padding:16px 18px 60px}
+  .reader-top{display:flex; align-items:center; gap:12px; padding:6px 0 14px; position:sticky; top:0;
+    background:rgba(253,248,241,.94); backdrop-filter:blur(8px); z-index:5}
+  .back-btn{display:inline-flex; align-items:center; gap:6px; background:#fff; border:2px solid var(--border);
+    border-radius:999px; padding:8px 18px; font-weight:800; color:var(--accent-deep)}
+  .reader-top h2{font-size:1.45rem; font-weight:800; flex:1}
+  .reader-hero{display:grid; grid-template-columns:230px 1fr; gap:24px; align-items:start; margin-bottom:26px}
+  .reader-hero .cover{border-radius:18px; box-shadow:0 12px 28px rgba(38,32,48,.18); border:3px solid #fff}
+  .reader-hero p{color:var(--dim); margin:10px 0 16px; font-size:1.05rem}
+  .page-card{background:#fff; border:2px solid var(--border); border-radius:24px; overflow:hidden;
+    box-shadow:0 10px 26px rgba(38,32,48,.09); margin-bottom:18px}
+  .page-card img.page-img{display:block; width:100%; aspect-ratio:16/9; object-fit:cover}
+  .page-orn{display:flex; align-items:center; justify-content:center; aspect-ratio:16/7; color:#fff; position:relative; overflow:hidden}
+  .page-orn .orn-num{font-family:"Baloo Bhaijaan 2"; font-size:5.2rem; font-weight:800; opacity:.95; text-shadow:0 4px 18px rgba(0,0,0,.25)}
+  .page-orn .orn-star{position:absolute; opacity:.35}
+  .page-text{padding:22px 26px 26px; font-size:1.22rem; line-height:1.95}
+  .page-text .pnum{display:inline-block; background:var(--accent-soft); color:var(--accent-deep);
+    font-weight:800; font-size:.9rem; padding:2px 14px; border-radius:999px; margin-bottom:10px}
+  .page-text p{margin:0; white-space:pre-line}
+  .reader-nav{display:flex; align-items:center; justify-content:space-between; gap:12px; margin:8px 0 4px}
+  .nav-btn{background:#fff; border:2px solid var(--border); border-radius:999px; padding:10px 24px; font-weight:800; color:var(--violet-deep)}
+  .nav-btn:disabled{opacity:.38; cursor:default}
+  .dots{display:flex; gap:6px; flex-wrap:wrap; justify-content:center}
+  .dots button{width:36px; height:36px; min-height:36px; border-radius:50%; border:2px solid var(--border);
+    background:#fff; font-weight:800; font-size:.9rem; color:var(--dim); padding:0}
+  .dots button[aria-current="true"]{background:var(--accent); border-color:var(--accent); color:#fff}
+  .the-end{text-align:center; padding:18px 0 6px; font-family:"Baloo Bhaijaan 2"; font-size:1.5rem; font-weight:800; color:var(--accent-deep)}
+
+  /* Audio player */
+  .player{position:fixed; inset-inline:0; bottom:0; z-index:70; display:none;
+    background:#2c2340; color:#fff; box-shadow:0 -8px 30px rgba(38,32,48,.35);
+    padding:12px 16px calc(12px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
+  .player.open{display:block}
+  .player-in{max-width:960px; margin:0 auto}
+  .player-row{display:flex; align-items:center; gap:14px}
+  .player img.thumb{width:52px; height:52px; border-radius:12px; object-fit:cover; border:2px solid rgba(255,255,255,.35)}
+  .player .p-title{font-family:"Baloo Bhaijaan 2"; font-weight:800; font-size:1.12rem; line-height:1.3}
+  .player .p-sub{font-size:.86rem; color:#cfc6e8; font-weight:700}
+  .p-controls{display:flex; align-items:center; gap:8px; margin-inline-start:auto}
+  .p-btn{background:rgba(255,255,255,.13); color:#fff; border:none; border-radius:50%;
+    width:46px; height:46px; min-height:46px; display:inline-flex; align-items:center; justify-content:center; padding:0}
+  .p-btn.main{background:var(--sunny); color:#4a3200; width:56px; height:56px; min-height:56px}
+  .p-close{background:none; border:none; color:#cfc6e8; width:40px; height:40px; min-height:40px; font-size:1.25rem; padding:0}
+  .p-progress{display:flex; align-items:center; gap:12px; margin-top:10px; font-size:.9rem; font-weight:800; color:#cfc6e8; direction:ltr}
+  .p-progress input[type=range]{flex:1; accent-color:var(--sunny); height:36px; margin:0}
+
+  /* Header nav + install */
+  .top-nav{display:flex; gap:4px; align-items:center}
+  .top-nav a{color:var(--violet-deep); font-weight:800; text-decoration:none; padding:8px 12px; border-radius:999px}
+  .top-nav a:hover{background:var(--violet-soft)}
+  .btn-install{background:var(--violet); color:#fff; box-shadow:0 6px 16px rgba(124,107,196,.35)}
+  .btn-install-head{padding:9px 20px; font-size:.98rem}
+  .btn[disabled]{opacity:.65; cursor:default}
+
+  /* Section headings */
+  .sec{padding:34px 0 6px}
+  .sec h2{font-size:1.9rem; font-weight:800; display:flex; align-items:center; gap:10px}
+  .sec h2 .bar{width:52px; height:6px; border-radius:99px; background:var(--sunny); flex:none}
+  .sec .sec-lead{color:var(--dim); margin:8px 0 18px; max-width:44em; font-size:1.05rem}
+
+  /* Audio stories panel */
+  .audio-panel{background:#2c2340; color:#fff; border-radius:28px; padding:26px 26px 20px; box-shadow:0 18px 40px rgba(44,35,64,.28)}
+  .audio-panel h2{color:#fff}
+  .audio-panel .sec-lead{color:#cfc6e8}
+  .audio-list{display:grid; grid-template-columns:1fr 1fr; gap:10px 22px}
+  .audio-row{display:flex; align-items:center; gap:12px; background:rgba(255,255,255,.07);
+    border:1.5px solid rgba(255,255,255,.14); border-radius:16px; padding:10px 12px; min-width:0}
+  .audio-row img{width:50px; height:50px; border-radius:12px; object-fit:cover; flex:none; border:2px solid rgba(255,255,255,.3)}
+  .audio-row .a-info{flex:1; min-width:0}
+  .audio-row .a-title{font-family:"Baloo Bhaijaan 2"; font-weight:800; font-size:1.05rem; line-height:1.35;
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+  .audio-row .a-meta{font-size:.86rem; color:#cfc6e8; font-weight:700}
+  .a-play{background:var(--sunny); color:#4a3200; border:none; border-radius:50%; width:46px; height:46px;
+    min-height:46px; flex:none; display:inline-flex; align-items:center; justify-content:center; padding:0}
+  .a-dl{color:#ffd97a; display:inline-flex; align-items:center; justify-content:center; width:40px; height:40px;
+    border-radius:50%; flex:none; text-decoration:none}
+  .a-dl:hover{background:rgba(255,255,255,.12)}
+  .audio-more{margin:18px auto 4px; display:flex}
+
+  /* Bundles */
+  .bundles{display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:22px; padding-bottom:10px}
+  .bundle{background:#fff; border:2px solid var(--border); border-radius:var(--radius); overflow:hidden;
+    display:flex; flex-direction:column; box-shadow:0 6px 18px rgba(38,32,48,.06)}
+  .bundle-collage{display:grid; grid-template-columns:1fr 1fr; gap:3px; background:var(--surface-alt)}
+  .bundle-collage img{width:100%; aspect-ratio:1.35; object-fit:cover; display:block}
+  .bundle-body{padding:16px 18px 18px; display:flex; flex-direction:column; gap:8px; flex:1}
+  .bundle h3{font-size:1.3rem; font-weight:800}
+  .bundle p{color:var(--dim); margin:0; font-size:.98rem}
+  .bundle .b-titles{font-size:.9rem; font-weight:700; color:var(--violet-deep)}
+  .bundle-actions{display:flex; flex-direction:column; gap:8px; margin-top:auto; padding-top:8px}
+  .bundle-actions .btn{justify-content:center; padding:11px 10px; font-size:1rem}
+  .bundle-banner{display:flex; align-items:center; gap:12px; flex-wrap:wrap; background:var(--violet-soft);
+    border:2px solid var(--violet); color:var(--violet-deep); border-radius:16px; padding:10px 18px; font-weight:800; margin-top:14px}
+  .bundle-banner button{background:#fff; border:2px solid var(--violet); color:var(--violet-deep);
+    border-radius:999px; padding:5px 16px; font-weight:800}
+
+  /* Card download / offline row */
+  .card-dl{display:flex; gap:8px; flex-wrap:wrap; border-top:1.5px dashed var(--border); padding-top:10px}
+  .dl-link{display:inline-flex; align-items:center; gap:6px; font-size:.9rem; font-weight:800;
+    color:var(--teal); background:var(--teal-soft); border:none; border-radius:999px; padding:6px 14px; text-decoration:none}
+  .dl-link.saved{background:var(--gold-soft); color:#8a5d00}
+  .reader-dl{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px}
+
+  /* About + install + downloads */
+  .about-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:28px; align-items:start}
+  .about-grid p{color:var(--dim); font-size:1.06rem}
+  .steps{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:18px 0 4px}
+  .step{background:#fff; border:2px solid var(--border); border-radius:18px; padding:16px}
+  .step b{display:flex; align-items:center; justify-content:center; width:38px; height:38px; border-radius:50%;
+    background:var(--accent); color:#fff; font-family:"Baloo Bhaijaan 2"; font-size:1.2rem; margin-bottom:8px}
+  .step h3{font-size:1.08rem; font-weight:800}
+  .step p{margin:4px 0 0; font-size:.95rem}
+  .install-card{background:#fff; border:2px solid var(--border); border-radius:24px; padding:22px;
+    box-shadow:0 10px 26px rgba(38,32,48,.08); text-align:center}
+  .install-card img.app-icon{width:96px; height:96px; border-radius:24px; box-shadow:0 10px 24px rgba(38,32,48,.2)}
+  .install-card h3{font-size:1.4rem; font-weight:800; margin:12px 0 4px}
+  .install-card p{color:var(--dim); margin:0 0 16px; font-size:.98rem}
+  .install-card .btn{justify-content:center; width:100%}
+  .dl-files{margin-top:18px; text-align:start}
+  .dl-files h4{margin:0 0 8px; font-family:"Baloo Bhaijaan 2"; font-size:1.05rem; color:var(--violet-deep)}
+  .dl-files ul{list-style:none; margin:0; padding:0; display:grid; gap:6px}
+  .dl-files a{display:flex; justify-content:space-between; gap:10px; color:var(--text); font-weight:700;
+    text-decoration:none; background:var(--surface-alt); border-radius:12px; padding:9px 14px; font-size:.95rem}
+  .dl-files a span{color:var(--teal); font-weight:800; white-space:nowrap}
+  .dl-note{font-size:.88rem; color:var(--dim); margin-top:10px; line-height:1.7}
+
+  /* Install modal + toast + splash */
+  .modal{position:fixed; inset:0; z-index:90; background:rgba(38,32,48,.55); display:none;
+    align-items:center; justify-content:center; padding:18px}
+  .modal.open{display:flex}
+  .modal-box{background:#fff; border-radius:24px; max-width:480px; width:100%; padding:26px; max-height:88vh; overflow-y:auto}
+  .modal-box h3{font-size:1.45rem; font-weight:800; margin-bottom:6px}
+  .modal-box p{color:var(--dim); margin:0 0 14px}
+  .modal-box ol{margin:0 0 18px; padding-inline-start:22px; color:var(--text); font-weight:700; display:grid; gap:8px}
+  .modal-box .btn{width:100%; justify-content:center}
+  .toast{position:fixed; inset-inline:16px; bottom:calc(18px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    z-index:95; background:#2c2340; color:#fff; font-weight:800; border-radius:16px; padding:14px 20px;
+    text-align:center; box-shadow:0 14px 34px rgba(38,32,48,.4); display:none; max-width:560px; margin:0 auto}
+  .toast.show{display:block}
+  body.player-open .toast{bottom:calc(132px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
+  .splash{position:fixed; inset:0; z-index:100; background:var(--bg); display:none;
+    flex-direction:column; align-items:center; justify-content:center; gap:6px; text-align:center; padding:24px}
+  .splash img{width:min(62vw,300px); border-radius:36px}
+  .splash .display{font-size:2.2rem; font-weight:800; color:var(--accent-deep)}
+  .splash p{color:var(--dim); font-weight:800; margin:0}
+  @media (display-mode:standalone){ .splash.show{display:flex} }
+
+  footer nav{display:flex; gap:18px; justify-content:center; flex-wrap:wrap; margin:12px 0 4px}
+  footer nav a{color:var(--violet-deep); font-weight:800; text-decoration:none}
+
+  @media (max-width:820px){
+    .top-nav{display:none}
+    .audio-list{grid-template-columns:1fr}
+    .about-grid{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr}
+    .audio-panel{padding:22px 16px 16px}
+  }
+  @media (max-width:820px){
+    .hero{grid-template-columns:1fr; padding-top:24px}
+    .hero-img{order:-1; transform:none}
+    .hero-img img{aspect-ratio:16/10}
+    .reader-hero{grid-template-columns:150px 1fr; gap:16px}
+    .page-text{font-size:1.13rem; padding:18px 20px 22px}
+    .top-badge{display:none}
+    .player .p-sub{display:none}
+  }
+  @media (max-width:480px){
+    .grid{grid-template-columns:repeat(auto-fill,minmax(158px,1fr)); gap:14px}
+    .card h3{font-size:1.08rem}
+    .card p.desc{display:none}
+    .card-actions{flex-direction:column; gap:8px}
+    .reader-hero{grid-template-columns:1fr}
+    .reader-hero .cover{max-width:220px; margin:0 auto; width:100%}
+    .brand-name{font-size:1.2rem; white-space:nowrap}
+    .brand-sub{font-size:.8rem; white-space:nowrap}
+    .top img.logo{width:44px; height:44px}
+    .top-in{gap:8px; padding:10px 14px}
+    .btn-install-head{padding:8px 14px; font-size:.9rem; white-space:nowrap}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important; scroll-behavior:auto !important}
+    .card:hover{transform:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <img class="logo" src="assets/logo.webp" alt="شعار لينو ستوري" />
+    <div>
+      <div class="brand-name display">لينو ستوري</div>
+      <div class="brand-sub">قصص مصوّرة وصوتية للأطفال</div>
+    </div>
+    <div class="spacer"></div>
+    <nav class="top-nav" aria-label="أقسام المتجر">
+      <a href="#audio">القصص الصوتية</a>
+      <a href="#bundles">الباقات</a>
+      <a href="#library">المكتبة</a>
+      <a href="#about">عن المتجر</a>
+    </nav>
+    <button class="btn btn-install btn-install-head" type="button" data-install>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6 11 6 6 6-6"/><path d="M4 21h16"/></svg>
+      ثبّت التطبيق
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <h1>حكايات تُقرأ بالعين…<br />وتُسمَع <span class="hl">بالقلب</span></h1>
+      <p class="lead">مكتبة لينو ستوري فيها ١٨ قصة مصوّرة برسمة كبيرة في كل صفحة، ولكل قصة صوت يرويها. اختر قصة، اقرأها صفحةً صفحة، أو دوس «اسمع القصة» وخلي الحكاية تتكلم.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#library">تصفّح المكتبة</a>
+        <button class="btn btn-install" type="button" data-install>
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M12 18h.01"/></svg>
+          ثبّت تطبيق لينو ستوري
+        </button>
+        <button class="btn btn-ghost" id="surpriseBtn" type="button">قصة على ذوقك؟ جرّب حظك</button>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>١٨</b><span>قصة مصوّرة</span></div>
+        <div class="stat"><b>١٨</b><span>قصة صوتية</span></div>
+        <div class="stat"><b>٣ – ١٢</b><span>سنة</span></div>
+      </div>
+    </div>
+    <div class="hero-img"><img src="assets/hero.webp" alt="أطفال يقرأون قصص لينو ستوري المصوّرة" /></div>
+  </section>
+
+  <section class="sec" id="audio">
+    <div class="audio-panel">
+      <h2><span class="bar"></span>القصص الصوتية</h2>
+      <p class="sec-lead">كل قصة في المكتبة لها صوت يرويها. دوس زر التشغيل واستمع فورًا، أو حمّل ملف الصوت MP3 على جهازك واسمعه في أي وقت حتى دون اتصال.</p>
+      <div class="audio-list" id="audioList"></div>
+      <button class="btn btn-primary audio-more" id="audioMore" type="button">عرض كل القصص الصوتية (١٨)</button>
+    </div>
+  </section>
+
+  <section class="sec" id="bundles">
+    <h2><span class="bar"></span>عروض وباقات القصص</h2>
+    <p class="sec-lead">باقات جاهزة على ذوق طفلك: اختر باقة واعرض قصصها في المكتبة، أو احفظها كلها مرة واحدة للقراءة والاستماع دون اتصال.</p>
+    <div class="bundles" id="bundleGrid"></div>
+  </section>
+
+  <section class="filters" id="library">
+    <h2><span class="bar"></span>مكتبة القصص</h2>
+    <div class="search-row">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+      <input id="search" type="search" placeholder="ابحث عن قصة… سندريلا، سندباد، الأرنب" aria-label="ابحث عن قصة" />
+    </div>
+    <div class="chips" id="ageChips" role="group" aria-label="التصفية حسب العمر"></div>
+    <div class="chips" id="topicChips" role="group" aria-label="التصفية حسب الموضوع"></div>
+  </section>
+
+  <div id="bundleBanner"></div>
+  <section class="grid" id="grid" aria-live="polite"></section>
+
+  <section class="sec" id="about">
+    <h2><span class="bar"></span>عن لينو ستوري</h2>
+    <div class="about-grid">
+      <div>
+        <p>لينو ستوري مكتبة قصص للأطفال من ٣ إلى ١٢ سنة: كل قصة مصوّرة برسمة كبيرة في كل صفحة ونص قصير سهل، ولكل قصة صوت راوٍ يقرأها بصوت دافئ. فيها حكايات قبل النوم، والحكايات المشهورة مثل سندريلا وسندباد، ومغامرات وقيم وفضاء ورواية كاملة للكبار الصغار.</p>
+        <p>اقرأ مع طفلك صفحةً صفحة، أو شغّل الصوت وخلّي الحكاية تتكلم وقت النوم أو في العربية. وثبّت التطبيق على الموبايل واحفظ القصص المفضلة لتشتغل حتى دون اتصال بالإنترنت.</p>
+        <div class="steps">
+          <div class="step"><b>١</b><h3>اختر قصة</h3><p>ابحث بالاسم أو صفِّ حسب العمر والموضوع، أو جرّب باقة جاهزة.</p></div>
+          <div class="step"><b>٢</b><h3>اقرأ أو اسمع</h3><p>رسمة كبيرة في كل صفحة، أو صوت الراوي بضغطة واحدة.</p></div>
+          <div class="step"><b>٣</b><h3>احفظ دون اتصال</h3><p>حمّل صوت القصة MP3 أو احفظها كاملة على الجهاز.</p></div>
+        </div>
+      </div>
+      <div class="install-card" id="install">
+        <img class="app-icon" src="assets/icon-192.png" alt="أيقونة تطبيق لينو ستوري" width="96" height="96" />
+        <h3>تطبيق لينو ستوري</h3>
+        <p>ثبّت التطبيق على موبايلك أو كمبيوترك، وافتحه من الشاشة الرئيسية بأيقونة لينو ستوري وشاشة بداية خاصة، واستمع للقصص المحفوظة دون اتصال.</p>
+        <button class="btn btn-install" type="button" data-install>
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6 11 6 6 6-6"/><path d="M4 21h16"/></svg>
+          تثبيت التطبيق الآن
+        </button>
+        <div class="dl-files">
+          <h4>ملفات التطبيق للنشر والتحويل إلى APK</h4>
+          <ul>
+            <li><a href="assets/manifest.webmanifest" download>مانيفست التطبيق <span>تحميل</span></a></li>
+            <li><a href="assets/icon-512.png" download>أيقونة التطبيق ٥١٢×٥١٢ <span>تحميل</span></a></li>
+            <li><a href="assets/icon-192.png" download>أيقونة التطبيق ١٩٢×١٩٢ <span>تحميل</span></a></li>
+            <li><a href="assets/icon-maskable-512.png" download>أيقونة Maskable للأندرويد <span>تحميل</span></a></li>
+            <li><a href="assets/splash.png" download>شاشة بداية التطبيق <span>تحميل</span></a></li>
+            <li><a href="assets/sw.js" download>ملف العمل دون اتصال sw.js <span>تحميل</span></a></li>
+          </ul>
+          <p class="dl-note">للنشر على GitHub Pages وتحويله إلى APK: ارفع صفحة المتجر ومجلد assets كما هي، وضع ملف sw.js بجانب index.html في جذر الموقع، ثم حوّل الرابط العام إلى APK بأداة PWABuilder أو Bubblewrap — المانيفست والأيقونات وشاشة البداية جاهزة باسم «لينو ستوري».</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="display">لينو ستوري</div>
+  <div>قصص مصوّرة وصوتية للأطفال — قراءة واستماع في أي وقت</div>
+  <nav aria-label="روابط سريعة">
+    <a href="#audio">القصص الصوتية</a>
+    <a href="#bundles">الباقات</a>
+    <a href="#library">المكتبة</a>
+    <a href="#install">تثبيت التطبيق</a>
+    <a href="#about">عن المتجر</a>
+  </nav>
+</footer>
+
+<!-- Install help -->
+<div class="modal" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
+  <div class="modal-box">
+    <h3 id="installModalTitle">تثبيت تطبيق لينو ستوري</h3>
+    <p id="installModalLead">لو لم تظهر نافذة التثبيت تلقائيًا، ثبّت التطبيق يدويًا في ثوانٍ:</p>
+    <ol id="installSteps"></ol>
+    <button class="btn btn-primary" type="button" id="installModalClose">تمام، فهمت</button>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="splash" id="splash" aria-hidden="true">
+  <img src="assets/logo.webp" alt="" />
+  <div class="display">لينو ستوري</div>
+  <p>قصص مصوّرة وصوتية للأطفال</p>
+</div>
+
+<!-- Reader -->
+<div class="reader" id="reader" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
+  <div class="reader-in">
+    <div class="reader-top">
+      <button class="back-btn" id="backBtn" type="button">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+        المكتبة
+      </button>
+      <h2 id="readerTitle"></h2>
+    </div>
+    <div id="readerBody"></div>
+  </div>
+</div>
+
+<!-- Audio player -->
+<div class="player" id="player" aria-label="مشغّل القصة الصوتية">
+  <div class="player-in">
+    <div class="player-row">
+      <img class="thumb" id="pThumb" alt="" />
+      <div>
+        <div class="p-title" id="pTitle"></div>
+        <div class="p-sub">قصة صوتية — لينو ستوري</div>
+      </div>
+      <div class="p-controls">
+        <button class="p-btn" id="fwdBtn" type="button" aria-label="تقديم ١٠ ثوانٍ">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+        </button>
+        <button class="p-btn main" id="playBtn" type="button" aria-label="تشغيل أو إيقاف">
+          <svg id="playIcon" width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          <svg id="pauseIcon" width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:none"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+        </button>
+        <button class="p-btn" id="back10Btn" type="button" aria-label="تأخير ١٠ ثوانٍ">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>
+        </button>
+        <button class="p-close" id="closePlayer" type="button" aria-label="إغلاق المشغّل">✕</button>
+      </div>
+    </div>
+    <div class="p-progress">
+      <span id="curTime">0:00</span>
+      <input type="range" id="seek" min="0" max="100" value="0" step="0.1" aria-label="تقدّم القصة الصوتية" />
+      <span id="durTime">0:00</span>
+    </div>
+  </div>
+</div>
+<audio id="audio" preload="none"></audio>
+
+<script>
+var BOOKS = [{"id": 1, "title": "زينة وسفينة الرمال", "desc": "رواية كاملة في ٨ فصول للكبار الصغار: في واحةٍ صغيرة بدأت آبارها تجفّ، تكشف عاصفةٌ هائلة سرًّا دفينًا منذ مئة عام — سفينةً كاملة مدفونة في الرمال! تنطلق زينة (١٠ سنوات) مع صقرها برق وصديقها عمر وإسطرلاب جدّها في مغامرةٍ عبر الصحراء بحثًا عن «بئر النجوم» الأسطورية التي قد تُنقذ واحتها من العطش. عن الشجاعة، والوفاء بالوعد، والماء حين يُتقاسَم.", "ageMin": 9, "ageMax": 12, "topic": "روايات", "color": "#6D4C9F", "cover": "assets/img/b1-cover.webp", "pages": ["الفصل الأول: العاصفة التي كشفت السرّ\nفي أقصى الصحراء، حيث تنتهي الطرق وتبدأ الحكايات، كانت تقع واحةٌ صغيرة اسمها «واحة النخيل». لم تكن واحةً كبيرة: أربعون بيتًا من الطين، وسوقٌ صغير، ومئذنةٌ قصيرة، ونخيلٌ كثير يحرس الماء كما تحرس الأمّ أطفالها. وفي هذه الواحة عاشت بنتٌ اسمها زينة، في العاشرة من عمرها، لها عينان واسعتان تلمعان بالأسئلة، وشعرٌ أسود تجمعه في ضفيرةٍ واحدة، ورفيقٌ لا يفارقها: صقرٌ صغير اسمه «برق»، أهداها إيّاه جدّها سالم حين بلغت الثامنة، فصار ظلّها الذي يطير.\nكان جدّها سالم أقدم رجلٍ في الواحة، وقد عبر الصحراء في شبابه مرشدًا للقوافل، حتى صارت الرمال تعرفه كما يعرفها. وفي كلّ ليلة، حين يبرد الهواء وتخرج النجوم، كان الأطفال يجلسون حوله في فناء البيت، فيروي لهم عن المدن البعيدة والآبار التي لا تنضب والكنوز التي لا تُشترى. وكانت زينة أحبّ المستمعين إلى قلبه، وأكثرهم أسئلة.\nلكنّ في ذلك الصيف حدث ما لم يحدث من قبل: بدأت آبار الواحة تجفّ. صارت الدلاء تخرج من البئر الكبيرة نصف ممتلئة، ثم ربعًا، ثم صارت حبالها تعود بالطين. وبدأ الناس يهمسون في السوق: «إذا جاء الشتاء ولم تمتلئ الآبار، فسنرحل». وكانت كلمة «الرحيل» تخيف زينة أكثر من أيّ شيء؛ فالواحة ليست بيوتًا ونخيلًا فقط، الواحة هي جدّها وحكاياته، وبرق وسماؤه، وكلّ ذرّة رملٍ تعرف خطواتها.\nوفي ليلةٍ من ليالي الصيف، هبّت على الواحة عاصفةٌ لم ترَ مثلها من قبل؛ عاصفةٌ حملت الرمل كأنّه بحرٌ غاضب، فغطّت الأسطح والأزقّة، وصفّرت في النوافذ حتى الفجر. احتمت العائلات في بيوتها، وضمّت زينة صقرها إلى صدرها وهي تسمع الجدّ يهمس: «هذه عاصفة الخمسين يا زينة… لا تأتي إلا مرّةً واحدةً في العمر، وحين تأتي، تُبدّل وجه الصحراء».\nحين طلع الصباح، خرج أهل الواحة يتفقّدون بيوتهم ونخيلهم، وخرجت زينة تجري نحو أطراف الواحة حيث كانت تلعب دائمًا، فتوقّفت فجأةً وشهقت. فهناك، في المكان الذي كانت فيه كثبانٌ عالية يلعب عليها الأطفال، انزاح الرمل كلّه… وبرز من قلب الصحراء شيءٌ ضخم لم ترَ مثله في حياتها: مقدّمة سفينةٍ خشبية عظيمة، منحوتٌ على رأسها نجمٌ كبير، تطلّ من الرمل كأنّها تهمّ بالإبحار! سفينة؟ في قلب الصحراء؟ على بُعد أيامٍ من أقرب بحر؟ ركضت زينة عائدةً إلى البيت وقلبها يدقّ كالطبل: «جدّي! جدّي! الرمل كشف سفينة!». فنهض الجدّ سالم ببطء، وسار معها متّكئًا على عصاه، وحين رأى السفينة من بعيد توقّف، واتّسعت عيناه، واهتزّت يده على العصا، وهمس بكلماتٍ لم تسمعها زينة من قبل: «سفينة الرمال… إذن فالحكاية كانت حقيقية».", "الفصل الثاني: إسطرلاب الجدّ سالم\nفي تلك الليلة لم ينم أهل الواحة مبكرًا؛ فقد خرجوا جميعًا إلى الكثبان يتأمّلون السفينة على ضوء المشاعل، يلمسون خشبها القديم ويتهامسون. أمّا زينة، فجلست بجوار جدّها تسأله بعينيها قبل لسانها. فتنهّد الجدّ وقال: «اجلسي يا زينة، فهذه حكايةٌ لم أروِها لأحدٍ من قبل».\n«منذ مئة عام، عاش في هذه الصحراء رجلٌ عجيب اسمه سليمان الرحّال. كان تاجرًا وبحّارًا وعالمًا بالنجوم، وكان يقول إنّ الصحراء بحرٌ أيضًا، لكنّ ماءه مختبئٌ تحت الرمل. وكان يحلم أن يجد «بئر النجوم»: بئرًا عظيمة تحت الأرض، ماؤها لا ينفد أبدًا، وسُمّيت بهذا الاسم لأنّ من ينظر في مائها يرى النجوم منعكسةً فيه حتى في وضح النهار. فبنى سليمان سفينةً عجيبة: شراعٌ كبير، وقاعٌ مزوّد بزلّاجاتٍ عريضة تنزلق على الرمل كما تنزلق السفن على الماء، وأبحر بها في الصحراء مع رفاقه بحثًا عن البئر… ولم يعد أحدٌ منهم أبدًا».\nسألت زينة بصوتٍ خافت: «وأنت يا جدّي؟ كيف تعرف كلّ هذا؟». فابتسم الجدّ ابتسامةً حزينة، وقام إلى صندوقٍ خشبيٍّ قديم في ركن الغرفة، وأخرج منه شيئين: إسطرلابًا نحاسيًا لامعًا رغم عمره، ودفترًا صغيرًا جلده متشقّق. قال: «حين كنتُ شابًّا، وجدتُ هذا الدفتر عند تاجرٍ عجوز في مدينةٍ بعيدة، فاشتريته بكلّ ما أملك. إنّه دفتر سليمان الرحّال نفسه! وفيه نصف خريطة… نصفها فقط. وأمضيتُ شبابي كلّه أبحث عن البئر كما بحث هو، حتى…». وسكت.\n«حتى ماذا يا جدّي؟»\n«حتى وعدتُ جدّتكِ — رحمها الله — أن أتوقّف. فقد كدتُ أهلك في عاصفةٍ ذات مرّة، فقالت لي: الصحراء تأخذ من يطاردها وحده. فوضعتُ الإسطرلاب والدفتر في الصندوق، ولم أفتحه منذ أربعين عامًا».\nفتح الجدّ الدفتر أمام زينة، فإذا في صفحاته رسومٌ للنجوم وخطوطٌ متعرّجة، وسهمٌ يشير إلى ثلاثة أسماء مكتوبة بحبرٍ باهت: «صخرة النجمة… النخلة الحجرية… بوّابة الريح». وقرأت زينة بصوتٍ مرتجف آخر سطرٍ في الدفتر: «الخريطة لا تكتمل على الورق؛ الخريطة تكتمل في السماء».\nفي تلك اللحظة أدركت زينة أمرين: أنّ بئر النجوم حقيقية، وأنّ واحتها التي تجفّ آبارها قد لا تحتاج إلى الرحيل… إذا وُجد من يُكمل الطريق. نظرت إلى جدّها وقالت بهدوءٍ أكبر من عمرها: «علّمني يا جدّي. علّمني كيف أقرأ النجوم».", "الفصل الثالث: خريطة من نجوم ورمل\nلأيامٍ طويلة، صارت زينة تلميذةً للسماء. علّمها جدّها كيف تجد نجمة القطب فلا تضلّ أبدًا، وكيف يدلّ نجم «سهيل» على الجنوب، وكيف يُقاس ارتفاع النجوم بالإسطرلاب. وعلّمها أهمّ درسٍ على الإطلاق: «الصحراء لا تُقرأ بالعين وحدها يا زينة؛ تُقرأ بالصبر». وكانت زينة تصبر وتتعلّم، وبرق يحلّق فوقها كأنّه يتعلّم معها.\nوانضمّ إليها صديقها عمر، ابن حدّاد الواحة، وهو فتًى في الحادية عشرة، يداه قويّتان من المطرقة، وقلبه أسرع من لسانه. قال عمر وهو يتأمّل السفينة: «زلّاجاتها مكسورة، وشراعها ممزّق، لكنّي أستطيع إصلاحها! أبي علّمني أنّ الخشب والمعدن يسمعان من يكلّمهما بلطف». وضحكت زينة: «لن نُبحر بها يا عمر… على الأقلّ ليس بعد».\nثم جاءت الليلة التي انتظرتها زينة طويلًا: ليلةٌ صافية لا قمر فيها. صعدت مع جدّها وعمر إلى سطح البيت، ورفعت الإسطرلاب نحو السماء كما تعلّمت. وحين مرّت بعينها على نجم سهيل في اللحظة التي حدّدها الدفتر، حدث شيءٌ مدهش: رأت زينة خيطًا من الضوء ينعكس على صفيحة الإسطرلاب النحاسية، فإذا بالحروف المحفورة عليه — التي ظنّتها زخارف — تصطفّ في خطٍّ واحدٍ مضيء. همست: «الخريطة تكتمل في السماء! انظرا!».\nلم تكن الخريطة رسمًا على ورق، بل اتّجاهًا: فحين تصطفّ نجومٌ معيّنة في السماء، يشير ظلّ الإسطرلاب إلى الطريق. وقف الجدّ مذهولًا يتمتم: «أربعون عامًا وأنا أقرأ الدفتر… ولم أفهم أنّ السماء نفسها هي الورقة!». ثم أمسك بيد زينة وقال بصوتٍ ثابت: «الطريق يبدأ من السفينة، عند شروق الشمس، باتّجاه صخرة النجمة. لكن تذكّري يا زينة: سليمان لم يضِع لأنّه لم يعرف الطريق؛ ضاع لأنّ شيئًا ما أوقفه. كوني أشجع منه… وكوني أحكم».\nوفي اليوم التالي، انتشر الخبر في الواحة كلّها: البنت الصغيرة ستذهب بحثًا عن بئر النجوم. ضحك بعضهم، وقلق بعضهم، ووقف العمّ رجب — أغنى تجّار الواحة، الذي يشتري التحف القديمة ويبيعها في المدن البعيدة — يتأمّل السفينة بعينين ضيّقتين، ثم قال بصوتٍ عالٍ: «كنوز سليمان الرحّال مدفونةٌ مع بئره يا صغيرة… ومن يجدها أوّلًا، فهي له!». ولم تلتفت زينة إليه؛ فقد كانت مشغولةً بحزم حقيبتها: ماء، وتمر، وحبل، ودفتر جدّها… وإسطرلابٌ نحاسيٌّ يلمع كأنّه نجمٌ صغير قرّر أن يسكن الأرض.", "الفصل الرابع: سفينة مدفونة في الرمال\nقبل أن تبدأ الرحلة، أرادت زينة أن تعرف كلّ ما يمكن معرفته من السفينة نفسها؛ فالسفن — كما قال جدّها — تتكلّم لمن يصغي. تسلّقت مع عمر وبرق إلى متنها في فجر اليوم التالي، فوجدوا سطحًا واسعًا غطّاه الرمل، ومقصورةً صغيرة للربّان، وعنبرًا فيه جرّات ماءٍ فارغة مصطفّة كجنودٍ نائمين. وعلى جدار المقصورة، وجدت زينة نقوشًا: أسماء الرفاق السبعة الذين أبحروا مع سليمان، وتحت كلّ اسمٍ سطرٌ واحد: «حمل الماء»، «رسم الخرائط»، «راقب النجوم»… وفهمت زينة أنّ سليمان لم يسافر وحده أبدًا؛ كان لكلّ واحدٍ من رفاقه عملٌ يحسنه. نظرت إلى عمر وقالت: «وأنت يا عمر، عملك أن تصلح ما ينكسر». فأجاب وهو يطرق مسمارًا صدئًا: «وأنتِ عملكِ ألّا نتوه. وبرق… برق عمله أن يرى ما لا نراه».\nوفي قاع المقصورة، تحت لوحٍ خشبيٍّ متحرّك لمحه برق وهو ينقر بمنقاره، وجدوا صندوقًا نحاسيًا صغيرًا. فتحته زينة بيدين مرتجفتين، فإذا بداخله السجلّ الأخير للسفينة، مكتوبًا بخطّ سليمان نفسه! قرأت بصوتٍ عالٍ وعمر ينصت: «اليوم الأربعون: وجدنا صخرة النجمة، ثم النخلة الحجرية. الماء يكاد ينفد، والرفاق يتساءلون. لكنّي رأيتُ الليلة في حلمي ماءً يلمع كالنجوم… وسأمضي. من يقرأ كلماتي هذه بعدي، فليعلم: العلامة الأخيرة ليست مكانًا تصل إليه قدماك؛ العلامة الأخيرة شيءٌ تراه بقلبك قبل عينيك. وليعلم أيضًا: الماء الذي وجدتُه ليس لي وحدي…». وهنا انتهت الصفحة، وانقطع السجلّ؛ فقد كانت الصفحة الأخيرة ممزّقةً من الدفتر، ولم يبقَ منها سوى حافّتها الخشنة. سأل عمر: «من مزّقها؟ ولماذا؟». وهزّت زينة رأسها: «لا أعرف. لكنّي أعرف أنّ علينا أن نكمل من دونها».\nفي تلك الليلة، ودّعت زينة جدّها عند باب البيت. أعطاها خبزًا وتمرًا وقربة ماء، ثم وضع يده على رأسها وقال: «الماء في القربة يكفي ثلاثة أيّام. لا تشربي منه إلا بقدر، ولا تعطي منه إلا…». فقاطعته زينة مبتسمةً وهي تتذكّر كلّ حكاياته: «إلا لمن يموت عطشًا، ولو كان عدوّي. أعرف يا جدّي؛ حكاياتك علّمتني». فابتسم العجوز وعيناه تلمعان: «إذن فقد صرتِ جاهزة».\nومع أوّل خيطٍ للفجر، انطلقت زينة وعمر وبرق نحو صخرة النجمة، وخلفهم واحةٌ نائمة لا تعلم أنّ مصيرها يمشي الآن على قدمين صغيرتين في قلب الصحراء.", "الفصل الخامس: بئر النجوم\nلم تكن صخرة النجمة بعيدةً كما ظنّا؛ فبعد مسير نصف يومٍ رأوها: صخرةً عظيمة على هيئة نجمٍ خماسيّ، كأنّ عملاقًا نحتها وتركها علامةً للمسافرين. ومن عندها، وبحساب الإسطرلاب ونجوم الليلة السابقة، وجدوا العلامة الثانية أسرع ممّا توقّعوا: النخلة الحجرية، جذع نخلةٍ تحوّل عبر آلاف السنين إلى حجر، واقفةً وحدها في وادٍ جافّ، وسعفاتها الحجرية ممدودةٌ كأنّها تشير: «من هنا».\nلكنّ العلامة الثالثة — بوّابة الريح — حيّرتهما يومًا كاملًا. دارا حول التلال والصخور حتى كاد الماء ينفد، وكاد عمر يقول: «لنعُد». وفي لحظة تعبٍ قصوى، جلسا في ظلّ صخرةٍ كبيرة يلتقطان أنفاسهما، فإذا بنسمة هواءٍ باردة تمرّ بين الصخور فتُصدر صوتًا غريبًا… صفيرًا يشبه الناي! وقفت زينة فجأة: «اسمع! الريح تعزف!». كانت هناك فتحةٌ ضيّقة بين صخرتين عاليتين، كلّما مرّ الهواء فيها صفّر كأنّه ينادي. هذه هي بوّابة الريح: ليست مكانًا تراه العين، بل صوتًا تسمعه الأذن… وقلبٌ يصغي.\nتذكّرت زينة كلمات سليمان: «العلامة الأخيرة شيءٌ تراه بقلبك قبل عينيك». فأغمضت عينيها، وأصغت، ثم مشت خلف الصفير خطوةً خطوة، حتى وجدت نفسها أمام شقٍّ مظلم في سفح الجبل، يخرج منه هواءٌ باردٌ رطب… رطب! رائحة ماء! أشعل عمر مصباحه الزيتيّ الصغير، ونزلا بحذرٍ على درجاتٍ حجرية قديمة، درجةً بعد درجة، حتى انفتح أمامهما كهفٌ واسع… وهناك، في قلبه، كانت البركة.\nبئر النجوم! بركةٌ عظيمة من الماء الصافي، ساكنةٌ كالمرآة، وعلى سطحها تنعكس أضواءٌ صغيرة من شقوقٍ في سقف الكهف تتسلّل منها أشعة الشمس، فتبدو كأنّ نجومًا حقيقية تسبح في الماء. ركعت زينة وغرفت بيديها وشربت: ماءٌ باردٌ حلو، ألذّ ماءٍ ذاقته في حياتها. وبكى عمر من الفرح وهو يملأ القربة الاحتياطية، وحلّق برق فوق البركة يصفّق بجناحيه.\nلكنّ الفرحة لم تكتمل؛ فقد لاحظت زينة حول البركة آثارًا قديمة: قناةً حجرية محفورة في الصخر تمتدّ من البركة نحو اتّجاه الواحة، لكنّها مسدودةٌ في منتصفها ببابٍ حجريٍّ ضخم عليه كتابة. قرأت بصعوبة: «سدَدتُها بيديّ، وسيفتحها من جاء بعدي إذا جاء من أجل الناس لا من أجل نفسه — سليمان». إذن فهذا سرّ اختفاء سليمان ورفاقه: لقد وجدوا البئر، وعلموا أنّ رجالًا جشعين في طريقهم إليها ليحتكروا ماءها ويبيعوه، فسدّوا القناة واختفوا. والمهمّ الآن: الباب الحجريّ لا يتحرّك بذراعين صغيرتين، مهما دفعه عمر بكلّ قوّته.\nقالت زينة وهي تنظر إلى الماء النجميّ: «وجدنا البئر يا عمر… لكنّ إنقاذ الواحة يحتاج إلى أكثر منّا. يحتاج إلى الواحة كلّها». وفي تلك اللحظة، سمعا من أعلى الدرج صوتًا يعرفانه جيّدًا، صوتًا لم يتوقّعاه هنا أبدًا: «أخيرًا… أخيرًا وجدتُها!». كان العمّ رجب واقفًا عند مدخل الكهف، وفي يده ورقةٌ صفراء قديمة… صفحةٌ ممزّقة!", "الفصل السادس: العاصفة الثانية\nلم يكن العمّ رجب شرّيرًا كما في الحكايات؛ كان فقط رجلًا علّمته الحياة أنّ كلّ شيءٍ يُشترى ويُباع. قال وهو ينزل الدرج ببطء: «هذه الصفحة اشتريتُها منذ عشرين عامًا من تاجرٍ في مدينةٍ بعيدة، ودفعتُ فيها ذهبًا. فيها رسم القناة والباب الحجريّ… وفيها أنّ من يملك البئر يملك الصحراء كلّها. تتبّعتُكما منذ الفجر، فأنا أعرف الصحراء أيضًا يا صغيرة». ثم نظر إلى الماء طويلًا، وخفت صوته: «سأبني حولها سورًا، وأبيع الماء للقوافل والواحات… وسأصير أغنى رجلٍ في الصحراء».\nقالت زينة بهدوء: «وواحتنا يا عمّ رجب؟ أهلها أهلك. أيشترون ماءهم قطرةً قطرة؟». تردّد الرجل، وقبل أن يجيب دوّى فوقهم صوتٌ كالرعد: هبّت العاصفة الثانية. في لحظات، سدّ الرمل المتطاير مدخل الكهف، وانطفأ مصباح عمر، وحلّ ظلامٌ كامل إلا من لمعان الماء النجميّ. وسمعوا صرخة: لقد انزلق العمّ رجب على الدرج المبلّل وأُصيبت ساقه، فلم يقدر على الوقوف.\nفي الظلام، زحفت زينة نحوه وهي تتحسّس الطريق، وساعدها عمر في ربط ساقه بوشاحها. ثم — بعد ساعةٍ طويلة من الانتظار والرعب — شعر العمّ رجب بعطشٍ شديد، فهمس: «ماء… أرجوكما… ماء». كانت قربة زينة هي الوحيدة الممتلئة تقريبًا، وهي ماء ثلاثة أيّام… ثلاثة أيّام قد يحتاجونها كلّها حتى يهدأ الرمل ويُفتح المدخل. نظر عمر إلى زينة نظرةً تقول: «لا تفعلي». لكنّ زينة تذكّرت صوت جدّها: «لا تعطي منه إلا لمن يموت عطشًا… ولو كان عدوّك». ففكّت القربة، وسقت الرجل الجريح حتى ارتوى، ثم شربت هي وعمر رشفاتٍ محسوبة.\nمرّت ساعاتٌ طويلة، والعاصفة تصفر فوقهم كذئبٍ جائع، ثم بدأت تهدأ شيئًا فشيئًا. وحين تسلّل أوّل خيط ضوءٍ من الشقوق، وجدوا أنّ الرمل لم يسدّ المدخل تمامًا؛ فحفر عمر بيديه وأدواته حتى فتح ممرًّا ضيّقًا يزحفون منه إلى النور. وحين خرجوا جميعًا إلى الشمس — متّسخين، مرهقين، أحياء — نظر العمّ رجب طويلًا إلى زينة، ثم أخرج من جيبه الصفحة الصفراء الممزّقة، ومدّها إليها بيدٍ مرتجفة: «خذيها يا زينة. عشرون عامًا وأنا أحملها لأصير غنيًّا… وفي ليلةٍ واحدة علّمتِني أنّ الغنى شيءٌ آخر. البئر للناس يا بنتيّ. البئر للناس كلّهم».", "الفصل السابع: وعدٌ يُوفى\nعادت زينة وعمر والعمّ رجب إلى الواحة مع غروب الشمس، فخرج الناس يستقبلونهم كأنّهم عائدون من حرب. وحين قصّت زينة الحكاية كلّها في فناء بيت جدّها — البئر، والقناة، والباب الحجريّ، والصفحة الأخيرة — ساد صمتٌ عميق، ثم نهض الجدّ سالم واقفًا على عصاه وقال بصوتٍ سمعه الجميع: «منذ أربعين عامًا، وعدتُ جدّتكم أن أتوقّف عن مطاردة الصحراء وحدي… واليوم أفهم أخيرًا: الوعد لم يكن أن أتوقّف؛ الوعد كان أن أتوقّف وحدي. فالماء لا يجده فردٌ واحد، والماء لا يحمله فردٌ واحد». ثم رفع صوته: «غدًا عند الفجر، تخرج الواحة كلّها إلى بوّابة الريح. كلّ يدٍ تحمل معولًا… وكلّ قلبٍ يحمل جاره».\nوفي الفجر، حدث ما لم تشهده الواحة من قبل: خرج الجميع. الرجال والنساء، الشيوخ والأطفال، الحدّاد والنجّار والخبّاز، وحتى العمّ رجب بساقه المربوطة يحمل الماء للعمّال على حماره. سارت القافلة الصغيرة خلف زينة وإسطرلابها، وبرق يطير فوقهم دليلًا في السماء. وحين وصلوا إلى الباب الحجريّ، عملوا جميعًا: عمر وأبوه الحدّاد صمّما رافعةً من جذوع النخل والحبال، والرجال شدّوا، والنساء غنّين أغاني العمل القديمة، والأطفال مرّروا السلال. وببطءٍ… ببطءٍ شديد… بدأ الباب العظيم يتحرّك. ثم — بصوتٍ كأنّه تنهيدة جبل — انفتح!\nاندفع الماء من القناة القديمة كأنّه كان ينتظر هذه اللحظة منذ مئة عام: جدولٌ صافٍ يتلألأ تحت الشمس، يشقّ طريقه في الحجر نحو الواحة، ويغنّي على الصخور أغنيةً لا تُنسى. صرخ الناس، وبكى بعضهم، وركض الأطفال بجوار الماء يرافقونه كأنّه صديقٌ عائدٌ من سفرٍ طويل. ووقف الجدّ سالم يراقب الماء بعينين دامعتين، ثم قال لزينة: «سليمان الرحّال سدّ القناة ليحمي الماء من الجشع… وأنتِ فتحتِها لأنّكِ أثبتِّ أنّ زمن الجشع انتهى. هو وثق بالمستقبل يا زينة. كان يثق بكِ أنتِ بالذات، قبل أن تولدي بمئة عام».", "الفصل الثامن: واحة لا تعرف العطش\nفي أيّامٍ قليلة، امتلأت آبار الواحة من جديد، وعادت الدلاء تخرج ممتلئةً حتى الحوافّ، وعادت النخلات تشرب، وعاد السوق يضجّ بالحياة. وسمّى أهل الواحة القناة القديمة باسمٍ جديد: «قناة زينة»، فاحتجّت زينة ضاحكة: «بل قناة الجميع!». فاتّفقوا أخيرًا على اسمٍ أحبّته: «قناة النجوم».\nأمّا سفينة الرمال، فلم يتركوها وحيدةً في الصحراء؛ فقد جرّها أهل الواحة بالحبال والعجلات حتى أطراف السوق، وثبّتوها هناك، فصارت أجمل مكانٍ في الواحة: في النهار يلعب الأطفال على متنها بحّارةً في بحرٍ من رمل، وفي الليل يجلس الجدّ سالم على مقدّمتها ويروي الحكايات تحت النجوم. وأوّل حكايةٍ رواها هناك كانت حكايةً جديدة: «حكاية البنت التي أبحرت في الرمال، فوجدت البحر مختبئًا تحتها». وأمّا العمّ رجب، فقد فعل شيئًا لم يتوقّعه أحد: بنى بماله بجوار السفينة مكتبةً صغيرة للأطفال، ووضع فيها أوّل كتابٍ: دفتر سليمان الرحّال، وقد اكتملت صفحته الأخيرة أخيرًا. وقال وهو يعلّق لافتة المكتبة: «من يقرأ، لا يعطش عقله أبدًا».\nوعلّقت زينة إسطرلاب جدّها في مكانٍ يليق به: على صاري السفينة، حيث يلمع في الشمس نهارًا، ويشير إلى النجوم ليلًا، ليُذكّر كلّ من يمرّ بأنّ الخرائط لا تكتمل على الورق… بل تكتمل في السماء، وفي القلوب التي تصغي.\nوفي آخر ليلةٍ من ليالي الصيف، صعدت زينة إلى متن السفينة وجلست بجوار جدّها، وبرق نائمٌ على كتفها. قالت: «جدّي، حين أكبر، سأعبر الصحراء كلّها، وأرسم خريطةً لكلّ آبارها المخفيّة، حتى لا تعطش واحةٌ أبدًا». فابتسم العجوز وقال: «وأنا أعرف أنّكِ ستفعلين. فبعض القلوب وُلدت لتكون بوصلاتٍ للآخرين». ثم أشار إلى السماء المليئة بالنجوم، وبدأ يحكي حكايةً جديدة.\nالنهاية"], "imgs": ["assets/img/b1-p1.webp", "assets/img/b1-p2.webp", "assets/img/b1-p3.webp", "assets/img/b1-p4.webp", "assets/img/b1-p5.webp", "assets/img/b1-p6.webp", "assets/img/b1-p7.webp", "assets/img/b1-p8.webp"], "audio": "assets/audio/b1.mp3", "dur": 1484}, {"id": 2, "title": "سليم والخريطة التي تُرسم وحدها", "desc": "في صندوق جدّه القديم، يجد سليم (٧ سنوات) خريطةً فارغة لا يظهر عليها شيء… إلا في الليل، حين يرسم القمر عليها طريقًا جديدًا كلّ ليلة! يتبع سليم وأخته الصغيرة لينا الرسوم ليلةً بعد ليلة، حتى يقودهما الطريق الأخير إلى كنزٍ لم يتوقّعاه. قصة مغامرات عن فضول الأطفال، وكنوز الجدّ التي لا تُقاس بالذهب.", "ageMin": 6, "ageMax": 8, "topic": "مغامرات", "color": "#E85D3F", "cover": "assets/img/b2-cover.webp", "pages": ["كان سليم يحبّ الخرائط أكثر من أيّ شيءٍ في العالم. يرسم خريطةً لبيتهم، وخريطةً لحيّهم، وخريطةً لطريق المدرسة فيها كنزٌ متخيَّل عند كلّ منعطف. وفي يومٍ من أيام الإجازة، فتح صندوق جدّه القديم في العليّة يبحث عن بوصلة، فوجد في القاع رقًّا عتيقًا مطويًّا بعناية: خريطةً كبيرة… فارغة تمامًا! لا أنهار ولا جبال ولا مدن؛ فقط وردة رياحٍ ذهبية في الركن، وسهمٌ صغير يشير إلى الأعلى. ضحك سليم وقال: «جدّي رسم خريطةً ونسي أن يرسمها!». وعلّقها فوق سريره، ونام.", "في منتصف الليل، أيقظه ضوء القمر المتسلّل من النافذة… وصوتٌ خفيف يشبه حفيف قلمٍ على ورق! فتح سليم عينيه ببطء، فتجّمد في مكانه: على الخريطة الفارغة، كانت خطوطٌ زرقاء تتحرّك وحدها وترسم نهرًا يتلوّى، وغابةً صغيرة، وتلًّا عليه شجرةٌ وحيدة. وحين اكتمل الرسم، ظهرت عند أسفل الخريطة نجمةٌ حمراء صغيرة، وتحتها كلماتٌ بخطّ جدّه: «اتبع النهر عند الشروق». لم ينم سليم بعدها؛ جلس ينتظر الشروق وقلبه يرقص.", "أيقظ سليم أخته لينا (٥ سنوات) وهمس لها بالسرّ، فحملت مصباحها الصغير وقالت بجدّية الكبار: «المغامرات تحتاج مصباحًا». انطلقا معًا عند الشروق نحو النهر الحقيقيّ خلف التلال، ووجدا كلّ شيءٍ كما رسمته الخريطة: الجسر الخشبيّ القديم، والصفصافة المائلة، وحتى عشّ اللقلق فوق العمود! وعند الشجرة الوحيدة أعلى التلّ، وجدا صندوقًا حديديًا صغيرًا مدفونًا نصفه في التراب. فتحاه معًا… فإذا فيه عشرات الخرائط المرسومة بيد طفل، وبوصلةٌ نحاسية، ورسالة.", "قرأ سليم الرسالة بصوتٍ مرتجف: «إلى من يجد خرائطي: أنا جدّك، وقد رسمتُ هذه الخرائط وأنا في السابعة مثلك، وخبّأتُها هنا لأوّل حفيدٍ يحبّ الخرائط حقًّا. البوصلة لك، بشرطٍ واحد: لا ترسم خرائط للأماكن التي تعرفها فقط… اخرج، وامشِ، وارسم خريطتك أنت. جدّك». وفي تلك الليلة، علّق سليم الخريطة العجيبة فوق سريره وانتظر. وفي ضوء القمر، بدأت الخطوط تتحرّك من جديد… لكنّها هذه المرّة رسمت شيئًا مختلفًا: بيتًا صغيرًا، وقلبًا كبيرًا في وسطه. فهم سليم وابتسم: كانت الخريطة تقول له إنّ بعض الطرق لا تقود إلى كنوزٍ مدفونة، بل تقود إلى البيت… وإلى من نحبّ.", "منذ ذلك اليوم، صار سليم رسّام خرائط الحيّ الرسميّ: رسم خريطةً لحديقة الجيران، وخريطةً لمخبز العمّ حسن فيها نجمةٌ عند باب الفرن، وخريطةً كاملة لقريتهم علّقها في المدرسة. وكلّما سأله أحدٌ عن سرّ خرائطه الجميلة، أشار إلى البوصلة النحاسية في جيبه وقال: «السرّ بسيط: الخرائط الحقيقية لا تُرسم بالحبر وحده… تُرسم بالقدمين»."], "imgs": ["assets/img/b2-p1.webp", "assets/img/b2-p2.webp", "assets/img/b2-p3.webp", "assets/img/b2-p4.webp", "assets/img/b2-p5.webp"], "audio": "assets/audio/b2.mp3", "dur": 233}, {"id": 3, "title": "الأرنبة رورو والجزرة العملاقة", "desc": "في صباحٍ مشمس، تجد الأرنبة الصغيرة رورو جزرةً عملاقة أكبر منها بمرّتين! تحاول جرّها وحدها مرّةً بعد مرّة ولا تتحرّك… حتى تكتشف أنّ الأيدي الكثيرة تجعل الثقيل خفيفًا، وأنّ الجزرة المشتركة ألذّ من جزرةٍ تأكلها وحدك. قصة دافئة للصغار عن التعاون والمشاركة، بجملٍ قصيرة وإيقاعٍ محبّب للقراءة قبل النوم.", "ageMin": 3, "ageMax": 5, "topic": "حيوانات", "color": "#E56B9F", "cover": "assets/img/b3-cover.webp", "pages": ["في حقلٍ أخضر كبير، عاشت أرنبةٌ صغيرة اسمها رورو. لرورو أذنان طويلتان، وذيلٌ أبيض كالقطن، وأنفٌ ورديٌّ لا يكفّ عن الشمّ. وفي صباحٍ مشمس، خرجت رورو تقفز بين الخضار وهي تغنّي: «أبحث عن فطوري… أبحث عن فطوري». وفجأةً توقّفت. أمامها، تحت أوراقٍ خضراء عريضة، كان يلمع شيءٌ برتقاليٌّ ضخم. اقتربت رورو وشهقت: «جزرة! جزرةٌ عملاقة! أكبر منّي بمرّتين!».", "أمسكت رورو بالجزرة العملاقة بكلتا يديها وشدّت: «هيااا… هيااا!». لم تتحرّك الجزرة. شدّت بقدميها وظهرها وذيلها الصغير: «هييييا!». لم تتحرّك الجزرة ولا شعرة. جلست رورو على الأرض متعبة، وقالت: «هذه الجزرة لا تحبّني». مرّ بها العصفور زقزوق وقال: «أنا أساعدك!». أمسك زقزوق ورقة الجزرة بمنقاره وشدّ معها: «واحد… اثنان… شدّااا!». اهتزّت الجزرة قليلًا… ثم توقّفت. قال زقزوق وهو يلهث: «نحتاج إلى أصدقاء أكثر!».", "نادى زقزوق بأعلى صوته، فجاء القنفذ شوكو يتدحرج، وجاءت السلحفاة توتا تمشي على مهل، وجاءت النحلة نونو تطنّ فوق رؤوسهم. اصطفّ الجميع حول الجزرة العملاقة: رورو تشدّ من الأمام، وشوكو يدفع من الخلف، وزقزوق يرفع الأوراق، وتوتا تدفع بقوقعتها القوية، ونونو تشجّعهم: «هيييا! هيييا! قوّتكم معًا!». وفجأة… «طاااخ!». خرجت الجزرة العملاقة من الأرض وطارت في الهواء، وسقط الجميع فوق بعضهم ضاحكين!", "حمل الأصدقاء الجزرة العملاقة معًا إلى ظلّ الشجرة الكبيرة، فكانت ثقيلة… لكنّها على أكتاف الجميع صارت خفيفة كالريشة. غسلتها رورو بماء النهر، وقطّعتها قطعًا كبيرة، وقالت: «واحدة لزقزوق، وواحدة لشوكو، وواحدة لتوتا، وواحدة لنونو… وواحدة لي!». وأكلوا جميعًا حتى شبعوا، وكانت الجزرة ألذّ جزرةٍ في العالم. سألت توتا: «لماذا هي لذيذةٌ هكذا اليوم؟». فأجابت رورو وفمها مليء: «لأنّنا نتقاسمها!».", "ومنذ ذلك اليوم، كتبت رورو على باب جحرها بخطٍّ كبير: «الثقيل على واحد… خفيفٌ على الجميع». وكلّما وجد أحد أصدقائها شيئًا كبيرًا لا يقدر عليه وحده، نادى: «رووورو!». فتأتي رورو قافزة، ويأتي زقزوق وشوكو وتوتا ونونو، ويشدّون معًا: «واحد… اثنان… هييييا!». فالأصدقاء — كما تعرف رورو الآن — يجعلون كلّ شيءٍ ممكنًا… وكلّ جزرةٍ ألذّ."], "imgs": ["assets/img/b3-p1.webp", "assets/img/b3-p2.webp", "assets/img/b3-p3.webp", "assets/img/b3-p4.webp", "assets/img/b3-p5.webp"], "audio": "assets/audio/b3.mp3", "dur": 202}, {"id": 4, "title": "فارس ورحلة إلى محطة القمر", "desc": "فارس (٨ سنوات) يحلم أن يصير رائد فضاء. في رحلةٍ مدرسية إلى القبّة السماوية، يغمض عينيه فيجد نفسه في صاروخٍ حقيقيّ متّجهٍ إلى محطة القمر، حيث ينتظره روبوتٌ صغير خائف ومهمّةٌ لا تنجح إلا بقلبٍ شجاع ويدٍ صديقة. قصة فضاء مشوّقة تزرع حقائق علمية حقيقية عن القمر والجاذبية في قلب المغامرة.", "ageMin": 6, "ageMax": 8, "topic": "فضاء", "color": "#4A90C4", "cover": "assets/img/b4-cover.webp", "pages": ["كان فارس يعرف عن الفضاء أكثر ممّا يعرفه كثيرٌ من الكبار: يعرف أنّ القمر لا ضوء له بل يعكس ضوء الشمس، وأنّ روّاد الفضاء يطفون لأنّ الجاذبية هناك ضعيفة، وأنّ آثار أقدام أوّل رائد فضاء ما زالت على تراب القمر حتى اليوم لأنه لا ريح هناك تمحوها. وكان حلمه واحدًا لا يتغيّر: «سأصير رائد فضاء». وفي يوم الرحلة المدرسية إلى القبّة السماوية، جلس فارس في الظلام يراقب النجوم المسقوفة، وهمس: «يا ليت…». ثم أغمض عينيه لثانيةٍ واحدة… وحين فتحهما، كان يرتدي بدلة فضاءٍ حقيقية، ويجلس في صاروخٍ يهتزّ ويعدّ تنازليًا: «ثلاثة… اثنان… واحد… انطلاااق!».", "حين وصل الصاروخ إلى محطة القمر، فتح الباب فإذا بروبوتٍ صغير بحجم قطّة، له عينٌ واحدة زرقاء وذراعان قصيرتان، يقفز نحوه مضطربًا: «أنت الرائد الجديد؟ أنا بيبو، مساعد المحطة! عندنا مشكلة: لوح الطاقة الشمسيّ الكبير تعطّل، وبعد ساعتين ستنطفئ أنوار المحطة كلّها!». نظر فارس من النافذة: كوكب الأرض يلمع أزرق جميلًا في السماء السوداء، وتراب القمر رماديٌّ ساكن. قال بيبو بصوتٍ خافت: «المشكلة أنّ اللوح خارج المحطة… وأنا… أنا أخاف الخروج وحدي. ذراعي قصيرة ولا أصل إلى البرغي الأخير».", "لبس فارس خوذته وخرج مع بيبو إلى سطح القمر. ما أغرب المشي هناك! كلّ خطوةٍ قفزةٌ طويلة بطيئة، كأنّه يمشي في حلم. وصلا إلى لوح الطاقة المائل، وبدأ فارس يفكّ البراغي واحدًا واحدًا كما تعلّم من فيديوهات الروّاد، وبيبو يمسك له المصباح ويناوله الأدوات بذراعه القصيرة. وحين بقي البرغي الأخير — وهو في مكانٍ عالٍ لا يصله بيبو — ابتسم فارس وحمل الروبوت الصغير على كتفيه: «الآن صرتَ أطول رائد فضاء في المجرة!». ضحك بيبو وهو يشدّ البرغي الأخير… فعاد اللوح إلى مكانه، وامتلأت المحطة بالنور من جديد!", "قال بيبو وهو ينظر إلى فارس بعينه الزرقاء اللامعة: «كنتُ أظنّ أنّ الشجاعة تعني ألّا تخاف أبدًا». فأجابه فارس وهما يطفوان عائدين إلى داخل المحطة: «أبي يقول إنّ الشجاعة أن تفعل الصواب وأنت خائف قليلًا… وأن تطلب المساعدة حين تحتاجها، وتقدّمها حين يقدر غيرك عليها». وقبل أن يغادر، أعطاه بيبو هدية: حصاةً صغيرة من تراب القمر في علبةٍ زجاجية، وقال: «لأوّل صديقٍ لي من كوكب الأرض».", "«فارس! فارس! انتهى العرض يا بطل». فتح فارس عينيه فإذا هو في مقعده في القبّة السماوية، ومعلّمته تبتسم له. نظر إلى يده… فإذا فيها علبةٌ زجاجية صغيرة فيها حصاةٌ رمادية! هل كان حلمًا؟ ربّما. لكنّ فارس لم ينتظر ليتأكّد؛ ففي ذلك المساء نفسه، فتح دفتره وكتب في أوّل صفحة: «خطّتي لأصير رائد فضاء: ١- أقرأ كتابًا عن الفضاء كلّ أسبوع. ٢- أتدرّب على الرياضيات دون ملل. ٣- لا أخاف أن أطلب المساعدة». ثم رسم صاروخًا كبيرًا، وكتب تحته: «إلى بيبو… انتظرني، سأعود»."], "imgs": ["assets/img/b4-p1.webp", "assets/img/b4-p2.webp", "assets/img/b4-p3.webp", "assets/img/b4-p4.webp", "assets/img/b4-p5.webp"], "audio": "assets/audio/b4.mp3", "dur": 248}, {"id": 5, "title": "القمر الصغير يتعلم النوم", "desc": "القمر الصغير لا يريد أن ينام أبدًا؛ فاللعب مع النجوم ممتعٌ جدًا! لكنّ أمّه السماء تعلّمه بلطفٍ أنّ كلّ شيءٍ في الكون ينام ليستيقظ أقوى: الشمس تنام، والبحر ينام، والعصافير تنام في أعشاشها. قصة قبل نومٍ هادئة بإيقاعٍ مكرّر مطمئن، تنتهي بتثاؤبٍ كبير… ونومٍ عميق. مثالية لطقس ما قبل النوم.", "ageMin": 3, "ageMax": 5, "topic": "قبل النوم", "color": "#5468B8", "cover": "assets/img/b5-cover.webp", "pages": ["في السماء العالية، عاش قمرٌ صغير مستدير الخدّين، يحبّ اللعب كثيرًا. حين يحلّ الليل، تقول له أمّه السماء: «حان وقت النوم يا قمري». فيهزّ القمر الصغير رأسه ويقول: «لا أريد أن أنام! أريد أن ألعب مع النجوم، وأتأرجح على الغيوم، وأعدّ الأرانب النائمة في الحقول!». فتبتسم أمّه السماء وتقول: «انظر حولك أوّلًا يا صغيري… وانظر من ينام».", "نظر القمر الصغير إلى الشمس، فوجدها قد غابت خلف الجبل وغطّت وجهها ببطانيةٍ برتقالية وقالت وهي تتثاءب: «أنا الشمس القوية، أضيء العالم كلّه… ومع ذلك أنام، لأستيقظ غدًا أقوى». ونظر إلى البحر الكبير، فوجد أمواجه قد هدأت وصارت تهمس: «هسسس… هسسس… أنا البحر الواسع، ألعب بالأمواج طوال النهار… ومع ذلك أنام، لألعب غدًا من جديد».", "ونظر القمر الصغير إلى العصافير، فوجدها نائمةً في أعشاشها، رؤوسها الصغيرة تحت أجنحتها. ونظر إلى الأزهار في الحديقة، فوجدها قد أغلقت بتلاتها كأنّها تغمض عينيها. ونظر إلى الأطفال في بيوتهم، فوجد أمّهاتهم يقرأن لهم الحكايات، وأعينهم تثقل قليلًا… قليلًا… قال القمر الصغير بدهشة: «كلّ العالم ينام!». فقالت أمّه السماء بحنان: «كلّ العالم ينام يا قمري… لينمو، وليحلم، وليستيقظ سعيدًا».", "تثاءب القمر الصغير تثاؤبةً صغيرة: «آااه». ثم تثاءب تثاؤبةً أكبر: «آاااه». فأحضرت له أمّه السماء غيمةً بيضاء ناعمة وسادةً، وغيمةً رمادية خفيفة غطاءً، وقالت له: «وأنت أيضًا يا بطلي الصغير… نم الآن، واحلم». أغمض القمر الصغير عينًا واحدة… ثم العين الأخرى… وهمس وهو يغفو: «غدًا سألعب أكثر… غدًا…».", "وصار القمر الصغير نائمًا، ووجهه المستدير يبتسم في الحلم. والنجوم من حوله صارت تلمع بهدوء، كأنّها تقول: «تصبح على خير». والآن… انظر حولك أنت أيضًا يا صغيري القارئ: الشمس نامت، والبحر نام، والعصافير نامت، والقمر الصغير نفسه نام. بقي بطلٌ واحد مستيقظ… أنت! أغمض عينيك الجميلتين، وخُذ نفسًا عميقًا… وتصبح على ألف خير."], "imgs": ["assets/img/b5-p1.webp", "assets/img/b5-p2.webp", "assets/img/b5-p3.webp", "assets/img/b5-p4.webp", "assets/img/b5-p5.webp"], "audio": "assets/audio/b5.mp3", "dur": 177}, {"id": 6, "title": "ليلى تردّ الأمانة", "desc": "في الحديقة، تجد ليلى (٧ سنوات) محفظةً صغيرة فيها مالٌ يكفي لشراء الدمية التي تحلم بها منذ شهور. لحظةٌ صعبة بين الأمنية والأمانة… تنتهي بلقاءٍ دافئ مع صاحبة المحفظة، أمينة المكتبة العجوز، وبدرسٍ لا يُنسى: أنّ راحة القلب أثمن من أيّ دمية. قصة قيمٍ هادئة عن الصدق والأمانة، تُروى بالأحداث لا بالمواعظ.", "ageMin": 6, "ageMax": 8, "topic": "قيم وأخلاق", "color": "#0E7C6B", "cover": "assets/img/b6-cover.webp", "pages": ["كانت ليلى تحلم بدميةٍ رأتها في واجهة محلّ الألعاب: دميةٌ بفستانٍ أصفر وشعرٍ مجعّد، سعرها خمسون جنيهًا بالضبط. وفرّت ليلى من مصروفها جنيهًا فوق جنيه حتى جمعت ثلاثين، وبقي عشرون جنيهًا كاملة. وفي يوم الجمعة، وبينما كانت تلعب في الحديقة العامة مع أخيها، رأت شيئًا بنّيًا صغيرًا تحت المقعد الخشبيّ: محفظة! فتحتها بحذر، فوجدت بداخلها… ستّين جنيهًا، وبطاقة مكتبةٍ باسم «الحاجة فاطمة عبد الرحمن». ستّون جنيهًا! أكثر ممّا تحتاج إليه الدمية بعشرة جنيهات كاملة!", "قلب ليلى صار يدقّ بقوة. نظرت حولها: لا أحد يراها. همس صوتٌ صغير في رأسها: «خذيها… لن يعرف أحد». وهمس صوتٌ آخر أهدأ: «لكنّكِ أنتِ ستعرفين». تذكّرت ليلى وجه أمّها وهي تقول دائمًا: «الأمانة يا ليلى هي أن تفعلي الصواب حين لا يراكِ أحد… لأنّكِ أنتِ ترين نفسكِ دائمًا». أغلقت ليلى المحفظة بحزم، وأخذت أخاها من يده وقالت: «سنبحث عن صاحبة هذه المحفظة. اسمها مكتوبٌ هنا: الحاجة فاطمة… وبطاقتها من مكتبة الحيّ. هيا بنا!».", "في المكتبة، سألت ليلى الموظّفة عن الحاجة فاطمة، فأشارت إلى ركن القراءة حيث تجلس سيّدةٌ عجوز لطيفة تقلب صفحات كتابٍ وتبدو قلقة، تفتّش في حقيبتها مرّةً بعد مرّة. اقتربت ليلى وقالت بأدب: «يا خالة فاطمة، هل ضاعت منكِ محفظةٌ بنّية اليوم؟». رفعت العجوز رأسها واتّسعت عيناها: «نعم يا حبيبتي! فيها معاشي الشهريّ كلّه… ظننتُ أنّه ضاع إلى الأبد!». فأخرجت ليلى المحفظة من جيبها وقدّمتها لها بكلتا يديها: «وجدتُها تحت مقعد الحديقة. تفضّلي يا خالة، عدّيها… ستّون جنيهًا وبطاقة المكتبة».", "ضمّت الحاجة فاطمة المحفظة إلى صدرها، ثم ضمّت ليلى نفسها وهي تقول وعيناها تلمعان: «أتعرفين ما المفاجأة يا ليلى؟ أنا أمينة هذه المكتبة منذ ثلاثين عامًا». ثم قامت ببطء إلى رفٍّ خاصّ مغلق بمفتاح، وأخرجت منه كتابًا جميلًا بغلافٍ ذهبيّ: «هذا أثمن كتابٍ عندي: حكاياتٌ مصوّرة قديمة كنتُ أقرؤها لأحفادي. ليس للبيع… لكنّه من اليوم لكِ، تقرئينه هنا متى شئتِ، وتحكين لي عنه». احمرّ وجه ليلى فرحًا وقالت: «لكنّي لم أفعل شيئًا كبيرًا يا خالة… فعلتُ الصواب فقط». فابتسمت العجوز: «وهذا بالضبط هو الشيء الكبير يا بنتي».", "في طريق العودة، سألها أخوها الصغير: «ألن تشتري الدمية إذن؟». فكّرت ليلى قليلًا ثم قالت: «سأشتريها حين يكتمل مالي… بعد عشرين جنيهًا أخرى». ثم ضحكت وأضافت: «وتعرف؟ أشعر الآن أنّ قلبي أخفّ من الريشة. لو أخذتُ المحفظة، لكانت الدمية عندي… لكنّي كنتُ سأتذكّر وجه الخالة فاطمة القلق كلّما نظرتُ إليها». وفي تلك الليلة، نامت ليلى نومًا عميقًا هانئًا، تحلم بمكتبةٍ وكتابٍ ذهبيّ… وبدميةٍ بفستانٍ أصفر، ستصل في وقتها، بمالٍ نظيفٍ وقلبٍ أنظف."], "imgs": ["assets/img/b6-p1.webp", "assets/img/b6-p2.webp", "assets/img/b6-p3.webp", "assets/img/b6-p4.webp", "assets/img/b6-p5.webp"], "audio": "assets/audio/b6.mp3", "dur": 236}, {"id": 7, "title": "قطرة ندى تسافر حول العالم", "desc": "ندى قطرة ماءٍ صغيرة تعيش على ورقة وردة. ذات صباح، تحملها الشمس إلى السماء، فتسافر مع الغيوم، وتهطل مطرًا على الجبل، وتجري في النهر، وتصل إلى البحر الكبير… ثم تبدأ الرحلة من جديد! قصة تعليمية ممتعة تشرح دورة الماء في الطبيعة كاملةً بلغةٍ يحبّها الأطفال، من التبخّر إلى المطر.", "ageMin": 6, "ageMax": 8, "topic": "تعليمي", "color": "#3FA7C4", "cover": "assets/img/b7-cover.webp", "pages": ["على ورقة وردةٍ حمراء في حديقةٍ صغيرة، عاشت قطرة ماءٍ صغيرة اسمها ندى. كانت ندى مستديرة وشفّافة وتلمع كاللؤلؤة في ضوء الصباح. وكانت تحبّ أن تسمع حكايات جدّتها القطرة العجوز عن «الرحلة الكبرى» التي تقوم بها كلّ قطرة ماءٍ في العالم. وفي صباحٍ صيفيٍّ حارّ، شعرت ندى بشيءٍ غريب: صارت أخفّ… وأخفّ… ثم طارت! حملتها حرارة الشمس إلى الأعلى بلطف، وهي تصرخ فرحًا وخوفًا: «أنا أطير! أنا أطير!». وهكذا بدأت رحلتها الكبرى. (هذه هي أوّل خطوة في رحلة كلّ قطرة: التبخّر).", "في السماء العالية، وجدت ندى آلاف القطرات الصغيرة مثلها، متجمّعةً في غيمةٍ بيضاء كبيرة. تعلّقت القطرات ببعضها بعضًا وصارت أكبر وأثقل، والغيمة صارت رمادية وممتلئة. قالت الغيمة بصوتٍ كالرعد الخفيف: «صارت القطرات كثيرةً وثقيلة… حان وقت النزول!». وانهمر المطر! سقطت ندى مسرعةً نحو الأرض، وهبطت — بلطفٍ — على قمّة جبلٍ أخضر بعيد، بجانب جدولٍ صغير يتلألأ. (وهذه هي الخطوة الثانية: التكاثف ثم هطول المطر).", "انزلقت ندى إلى الجدول الصغير، فحملها بين ضفّتيه وهي تضحك: «أسرع! أسرع!». التقى الجدول بجدولٍ آخر، فصارا نهرًا صغيرًا، ثم التقى النهر بأنهرٍ أخرى فصار نهرًا كبيرًا عريضًا، تمرّ به المراكب والأسماك والأطفال الذين يلوّحون من الجسور. وفي النهر، تعلّمت ندى أشياء كثيرة: أنّ الماء يُشرب ويُزرع به ويعيش فيه السمك، وأنّ كلّ من على ضفّتيه يحتاج إليها وإلى أخواتها القطرات. (وهذه هي الخطوة الثالثة: الجريان في الأنهار).", "بعد أيّامٍ طويلة من الجري والضحك، وصل النهر إلى مكانٍ واسعٍ لا نهاية له: البحر! بحرٌ أزرق عظيم، موجه يلعب وملحه كثير. سبحت ندى في البحر سعيدة، وقابلت قطراتٍ من كلّ بلاد العالم، وسمعت حكاياتٍ عن أنهارٍ لم ترَها. لكنّها في صباحٍ مشمس، شعرت بالشعور الغريب نفسه: صارت أخفّ… وأخفّ… وطارت من جديد نحو السماء! صرخت وهي ترتفع: «الرحلة تبدأ من جديد! وداعًا يا بحر… إلى اللقاء!».", "والآن، في المرّة القادمة التي ترى فيها المطر يهطل على نافذتك، قرّب وجهك من الزجاج وانظر جيّدًا: ربّما ترى ندى نفسها تلوّح لك! فكلّ قطرة ماءٍ في كوبك، وكلّ قطرةٍ في النهر والبحر والمطر، تسافر الرحلة نفسها منذ ملايين السنين: تصعد إلى السماء بالتبخّر، وتتجمّع في الغيوم بالتكاثف، وتهطل مطرًا، وتجري في الأنهار إلى البحر… ثم تبدأ من جديد. ولهذا لا ينفد ماء الأرض أبدًا؛ فهو مسافرٌ لا يتعب، يعرف طريقه دائمًا… مثل ندى تمامًا."], "imgs": ["assets/img/b7-p1.webp", "assets/img/b7-p2.webp", "assets/img/b7-p3.webp", "assets/img/b7-p4.webp", "assets/img/b7-p5.webp"], "audio": "assets/audio/b7.mp3", "dur": 228}, {"id": 8, "title": "الحديقة التي تنمو فيها الكلمات", "desc": "في حديقة جدّتها، تكتشف مريم (١١ عامًا) سرًّا عجيبًا: الكلمات التي تكتبها على الورق وتزرعها في التراب… تنمو! كلمة «شجاعة» تصير شجرة دوّار شمسٍ عملاقة، والكلمات الجارحة تنبت أشواكًا سوداء. قصة خيالية غنائية للكبار الصغار عن قوّة الكلمة: كيف تبني، وكيف تجرح، وكيف نختار ما نزرعه في قلوب الناس.", "ageMin": 9, "ageMax": 12, "topic": "خيال", "color": "#D9930D", "cover": "assets/img/b8-cover.webp", "pages": ["في آخر الحيّ، خلف سورٍ حجريٍّ قديم، كانت حديقة الجدّة سعاد: حديقةٌ لا تشبه أيّ حديقة. فيها وردٌ يتفتّح بألوانٍ لا اسم لها، وشجرة ليمونٍ تثمر في الشتاء، وركنٌ صغير مسيّجٌ بحبلٍ أحمر لا يدخله أحد. وحين سألت مريم جدّتها عن الركن المسيّج، قالت الجدّة وهي تبتسم ابتسامة الغامضين: «هذا ركن الكلمات يا مريم. فيه تُزرع الكلمات… فتنمو». ضحكت مريم: «الكلمات لا تنمو يا جدّتي!». فأجابت الجدّة: «جرّبي». وأعطتها ورقةً صغيرة وقلمًا وقالت: «اكتبي كلمةً واحدة… كلمةً تتمنّينها حقًّا، وازرعيها قبل الغروب، واسقِها كلّ يوم».", "كتبت مريم كلمة «شجاعة» — فقد كانت تخاف دائمًا أن ترفع يدها في الفصل رغم أنّها تعرف الإجابة — ودفنت الورقة في التراب وسقتها. وفي الصباح الثالث، انشقّت التربة عن برعمٍ أخضر صغير. وبعد أسبوع، صار البرعم ساقًا قوية، وبعد أسبوعين وقفت في الركن زهرة دوّار شمسٍ عملاقة، أطول من مريم نفسها، وجهها الذهبيّ يدور مع الشمس ولا ينحني للريح أبدًا. وفي ذلك الأسبوع نفسه، رفعت مريم يدها في الفصل ثلاث مرّات، وأجابت بصوتٍ واضح، وابتسمت لها المعلّمة. لم تعرف مريم إن كانت الزهرة هي السبب… أم أنّ من يزرع كلمةً صار عليه أن يعيشها.", "لكنّ الحديقة علّمت مريم درسها الثاني بطريقةٍ أصعب. ففي يومٍ غاضب، وبعد شجارٍ مع صديقتها نور على مقعد الحديقة في المدرسة، عادت مريم إلى البيت وكتبت على ورقةٍ — بيدٍ مرتجفة من الغضب — كلماتٍ قاسية قالتها لنور ولم تستطع أن تنساها: «أنتِ لا تفهمين شيئًا أبدًا». ودفنت الورقة في الركن دون أن تسقيها، ونامت. وفي الصباح، وجدت في مكانها نبتةً سوداء ملتوية، مليئةً بأشواكٍ حادّة، وحولها ذبلت زهرتان صغيرتان كانتا بخيرٍ بالأمس. وقفت مريم مصدومة: الكلمات الجارحة تنمو أيضًا… لكنّها تنمو أشواكًا، وتؤذي ما حولها قبل أن تؤذي صاحبها.", "ركضت مريم إلى جدّتها تبكي: «كيف أصلحها يا جدّتي؟ الأشواك تكبر كلّ يوم!». قالت الجدّة بهدوء: «الأشواك لا تُقتلع بالندم وحده يا مريم. الكلمة التي تنبت شوكًا، لا يمحوها إلا كلمةٌ تُزرع مكانها بصدق». فأخذت مريم ورقةً جديدة، وكتبت عليها بخطٍّ واضح — وكانت يدها هذه المرّة ثابتة: «آسفة يا نور. أنتِ صديقتي، وكلامي كان أصغر من صداقتنا». وزرعتها بجوار النبتة السوداء وسقتها. وفي المدرسة، وقفت أمام نور وقالت الكلمات نفسها بصوتٍ عالٍ، لا على الورق فقط. احمرّ وجه نور، ثم ابتسمت، ثم قالت: «وأنا آسفة أيضًا».", "بعد أيّام، بدأت النبتة السوداء تذبل وتتساقط أشواكها، ومن مكان الورقة الجديدة نبتت زهرةٌ بيضاء صغيرة عطرها يملأ الركن كلّه. وحين جاء الصيف، صار ركن الكلمات في حديقة الجدّة سعاد أجمل أركان الحيّ: دوّار شمسٍ عملاق، وأزهارٌ بيضاء، وكلماتٌ زرعتها مريم واحدةً واحدة: «صدق»، «صبر»، «شكرًا»، «أنا بجانبك». وسألتها الجدّة ذات مساء: «فهمتِ سرّ الحديقة الآن؟». فأجابت مريم وهي تسقي زهرتها البيضاء: «فهمتُ يا جدّتي. كلّ كلمةٍ نقولها بذرة. نحن لا نختار إن كانت ستنمو… نحن نختار فقط ماذا نزرع»."], "imgs": ["assets/img/b8-p1.webp", "assets/img/b8-p2.webp", "assets/img/b8-p3.webp", "assets/img/b8-p4.webp", "assets/img/b8-p5.webp"], "audio": "assets/audio/b8.mp3", "dur": 263}, {"id": 9, "title": "علاء الدين والمصباح العجيب", "desc": "الحكاية التراثية المشهورة كما لم تُروَ من قبل: نسخة أصلية كتبها Muse بكلماته ورسومه الخاصة. علاء الدين، فتى طيّب يساعد أمّه الخيّاطة، يجد في كهفٍ مظلم مصباحًا قديمًا يسكنه جنّيٌّ عظيم… لكنّ الحكاية هنا تنتهي بدرسٍ أجمل من الكنوز: أنّ القوّة لا تساوي شيئًا إن لم تُستعمل في الخير. كتاب مصوّر برسمة كبيرة في كلّ صفحة.", "ageMin": 6, "ageMax": 10, "topic": "حكايات مشهورة", "color": "#5468B8", "cover": "assets/img/b9-cover.webp", "pages": ["في مدينةٍ قديمةٍ جميلة، عاش فتًى طيّب اسمه علاء الدين مع أمّه الخيّاطة. كانا فقيرين، لكنّ بيتهما الصغير كان مليئًا بالضحك ورائحة الخبز الساخن. وفي يومٍ من الأيّام، جاء إلى المدينة رجلٌ غريب يرتدي عباءةً سوداء، وقال لعلاء الدين: «أنا عمّك الذي سافر منذ زمنٍ طويل!». لم يكن الرجل عمّه في الحقيقة؛ كان ساحرًا سمع عن كهفٍ عجيب لا يفتح بابه إلا لفتًى طيّب القلب… وكان يريد من علاء الدين أن يدخل الكهف ويُحضر له كنزه الوحيد: مصباحًا قديمًا لا يلمع فيه ذهبٌ ولا فضّة.", "نزل علاء الدين بحبلٍ طويل إلى الكهف المظلم، فوجد قاعاتٍ مليئة بالذهب والجواهر تلمع كالنجوم. قال له الساحر من فوق: «لا تلمس شيئًا سوى المصباح القديم في آخر القاعة!». أخذ علاء الدين المصباح، وفي طريق عودته ملأ جيوبه ببعض الجواهر اللامعة لأمّه. لكن حين وصل إلى فتحة الكهف، صرخ الساحر: «أعطني المصباح أوّلًا!». فقال علاء الدين بشجاعة: «ساعدني على الخروج أوّلًا». فغضب الساحر غضبًا شديدًا، وتمتم بكلماتٍ غريبة، فانغلق باب الكهف الحجريّ… وبقي علاء الدين وحيدًا في الظلام مع المصباح القديم.", "جلس علاء الدين في الظلام وقلبه يدقّ، وفرك المصباح بيديه وهو يفكّر في أمّه… وفجأة! خرج من المصباح دخانٌ أزرق عظيم، تشكّل منه جنّيٌّ ضخم مبتسم وقال بصوتٍ كالرعد اللطيف: «أنا جنّيّ المصباح، وخادم من يحمله. اطلب… تُجَب!». طلب علاء الدين شيئًا واحدًا: «أعدني إلى بيتي». وفي لحظة، وجد نفسه في حضن أمّه! ومنذ ذلك اليوم، صارت حياتهما أجمل: بيتٌ دافئ، وطعامٌ طيّب، وعلاء الدين لا ينسى أبدًا أن يوزّع من خير المصباح على جيرانه الفقراء؛ فقد علّمته أمّه أنّ الخير الذي لا يُتقاسَم لا يكتمل.", "وذات يوم، مرّ موكب الأميرة بدر البدور في السوق، فرآها علاء الدين من بعيد: أميرةً طيّبة توزّع الحلوى على الأطفال وتضحك معهم. فقال في نفسه: «لن أطلب من الجنّيّ قصرًا لأتباهى… بل لأبني مكانًا يليق بأن أطلب فيه يد أميرةٍ بهذا القلب». وبنى بالمصباح قصرًا جميلًا حديقته مفتوحة لأطفال المدينة كلّها، وذهب إلى السلطان بثقةٍ وصدق. ضحك السلطان أوّلًا، لكن حين رأى القصر وسمع أهل المدينة يمدحون طيبة علاء الدين، وافق. وتزوّج علاء الدين والأميرة، وعاشا في القصر الذي صارت أبوابه لا تُغلق في وجه ضيفٍ أبدًا.", "لكنّ الساحر لم ينسَ المصباح! فجاء متنكّرًا في زيّ بائع مصابيح، وصار ينادي تحت شبّاك القصر: «مصابيح جديدة لامعة… مقابل مصابيحكم القديمة!». ووقعت عينا الأميرة — التي لم تعرف سرّ المصباح — على المصباح القديم، فبدّلته بمصباحٍ جديد يلمع. وفي الليل، فرك الساحر المصباح وأمر الجنّيّ أن ينقل القصر كلّه — بالأميرة وكلّ ما فيه — إلى بلادٍ بعيدة! استيقظ علاء الدين فلم يجد القصر ولا الأميرة. لكنّه تذكّر شيئًا: خاتمًا صغيرًا كان الساحر قد أعطاه إيّاه في الكهف ليحميه. فرك الخاتم، فظهرت جنّيّةٌ صغيرة لطيفة وقالت: «أنا جنّيّة الخاتم، قوّتي صغيرة… لكنّي أستطيع أن آخذك إلى حيث القصر».", "وصل علاء الدين إلى القصر المسروق، وتسلّل إليه ليلًا فوجد الأميرة سالمة. وهمس لها بخطّته. وفي الليلة التالية، دعت الأميرة الساحر إلى العشاء، وجلست تحكي له الحكايات المشوّقة حتى غلبه النعاس فنام نومًا عميقًا. فأخذ علاء الدين المصباح من جيبه بهدوء، وفركه، فظهر الجنّيّ العظيم. قال علاء الدين: «أعد القصر إلى مكانه، وخذ الساحر إلى جزيرةٍ بعيدة لا يؤذي فيها أحدًا أبدًا». وفي الصباح، استيقظت المدينة كلّها على قصرها عائدًا يلمع في الشمس! ومنذ ذلك اليوم، صار علاء الدين لا يستخدم المصباح في التباهي أبدًا: حفر به بئر ماءٍ للمدينة، وبنى مكتبةً للأطفال، وزرع حدائق. وحين سأله الجنّيّ يومًا: «ألا تطلب كنزًا آخر؟» ضحك علاء الدين وقال: «لقد وجدتُ الكنز الحقيقيّ يا صديقي: قلبٌ يعرف كيف يستعمل القوّة في الخير». النهاية."], "imgs": ["assets/img/b9-p1.webp", "assets/img/b9-p2.webp", "assets/img/b9-p3.webp", "assets/img/b9-p4.webp", "assets/img/b9-p5.webp", "assets/img/b9-p6.webp"], "audio": "assets/audio/b9.mp3", "dur": 326}, {"id": 10, "title": "علي بابا والأربعون لصًّا", "desc": "«افتح يا سمسم!» — الحكاية التراثية المشهورة في نسخة أصلية كتبها Muse بكلماته ورسومه الخاصة، ومخفّفة للأطفال: لا عنف هنا، فاللصوص يُقبَض عليهم في النهاية، والبطلة الحقيقية هي مرجانة، الخادمة الذكية التي أنقذت البيت بخططها. عن الطمع الذي يُعمي، والذكاء الذي يحمي، والخير الذي يُتقاسَم. كتاب مصوّر طويل برسمة كبيرة في كلّ صفحة.", "ageMin": 8, "ageMax": 12, "topic": "حكايات مشهورة", "color": "#A05A2C", "cover": "assets/img/b10-cover.webp", "pages": ["في مدينةٍ من مدن الشرق، عاش أخوان: قاسم التاجر الغنيّ الذي لا يفكّر إلا في الذهب، وعلي بابا الحطّاب الفقير الذي يخرج كلّ صباحٍ بحماره إلى الغابة يجمع الحطب، ويعود مساءً سعيدًا بما قسمه الله له. وكان في بيت علي بابا فتاةٌ ذكية اسمها مرجانة، تعمل عندهم منذ صغرها، عيناها تلاحظان كلّ شيء، وعقلها يسبق الجميع بخطوتين. وفي صباحٍ من الأيّام، وبينما علي بابا يجمع الحطب في قلب الغابة، سمع وقع حوافر خيلٍ كثيرة يقترب، فاختبأ فوق شجرةٍ عالية وأمسك أنفاسه.", "توقّف أربعون فارسًا أمام صخرةٍ عملاقة، ونزل زعيمهم ووقف أمامها وصاح بصوتٍ قويّ: «افتح يا سمسم!». فانشقّت الصخرة وظهر بابٌ يقود إلى كهفٍ عظيم! دخل اللصوص وخرجوا بأكياسٍ ثقيلة، ثم صاح الزعيم: «أغلق يا سمسم!» فانغلق الباب. وحين رحلوا، نزل علي بابا وقلبه يرتجف، ووقف أمام الصخرة وقال بصوتٍ خافت: «افتح يا سمسم». فانفتح الباب! وفي الداخل، رأى كنوزًا لا تُحصى: أكياس ذهبٍ وجواهر جمعها اللصوص من سرقة القوافل سنين طويلة. لم يأخذ علي بابا إلا كيسًا صغيرًا واحدًا — بقدر حاجته فقط — وقال: «ما سُرق من الناس يجب أن يعود للناس يومًا… أما أنا فيكفيني القليل».", "في البيت، أرادت زوجة علي بابا أن تزن الذهب، فاستعارت ميزانًا من بيت قاسم. فدهنت زوجة قاسم قاع الميزان بالشحم لتكتشف السرّ، وحين عاد الميزان وجدت عملةً ذهبية عالقةً فيه! فطار قاسم إلى بيت أخيه وحسده وهدّده حتى أخبره بالسرّ على مضض، وحذّره: «إيّاك والطمع يا قاسم». لكنّ قاسم لم يسمع. ففي الفجر، أخذ عشرة بغالٍ إلى الكهف، ودخل وجمع أكياسًا كثيرة… وحين أراد الخروج، نسي من شدّة الطمع كلمة السرّ! صار يصرخ: «افتح يا شعير! افتح يا قمح!» وباب الكهف لا يتحرّك. وبقي محبوسًا في الداخل يرتجف.", "حين تأخّر قاسم، ذهب علي بابا قلقًا إلى الكهف، فوجده محبوسًا يبكي من الخوف والندم. فقال كلمة السرّ وأخرجه قبل أن يعود اللصوص، وعانق قاسم أخاه وقال: «الطمع كاد يضيّعني يا أخي… سامحني». لكنّ الخطر لم ينتهِ؛ فقد عاد اللصوص فوجدوا أثرًا في الكهف، فعرفوا أنّ أحدًا اكتشف سرّهم. وخرج أحدهم متنكّرًا يبحث في المدينة حتى عرف بيت علي بابا، فرسم على بابه علامةً بيضاء صغيرة وقال: «الليلة نعرف صاحبنا». لكنّ مرجانة — التي لا يفوتها شيء — رأت العلامة، فأخذت طبشورةً ورسمت العلامة نفسها على أبواب الحيّ كلّها! وحين جاء اللصوص ليلًا، وجدوا عشرين بابًا بالعلامة نفسها… فرحلوا خائبين.", "لم يستسلم زعيم اللصوص؛ فتنكّر في زيّ تاجر زيتٍ غريب، وجاء إلى بيت علي بابا بعربةٍ عليها أربعون جرّةً كبيرة، وطلب أن يبيت عنده ليلةً واحدة. رحّب علي بابا الطيّب بالضيف كما يرحّب بكلّ غريب. لكنّ مرجانة، وهي تعدّ العشاء، مرّت بجوار الجرّات فسمعت من داخل إحداها همسًا: «متى نخرج يا زعيم؟». ففهمت كلّ شيء في لحظة: في كلّ جرّةٍ لصٌّ مختبئ، والزعيم ينتظر نوم أهل البيت! لم تصرخ مرجانة ولم تخف؛ بل ركضت بهدوء إلى بيت حرس السلطان في آخر الحيّ وأخبرتهم بكلّ شيء.", "وفي منتصف الليل، حين خرج زعيم اللصوص من غرفته ليوقظ رجاله، وجد فناء البيت مليئًا بحرس السلطان! وقبض الحرس على اللصوص الأربعين واحدًا واحدًا وهم نائمون في جرّاتهم، واقتادوهم إلى سجن المدينة، وعادت القوافل تسير في الصحراء آمنةً من جديد. وشكر السلطان نفسه علي بابا ومرجانة، وسألها: «ما أجركِ يا مرجانة؟». فقالت بابتسامة: «أن يعيش بيتنا في أمان… وأن يتعلّم الناس أنّ الذكاء يحمي أكثر من السيوف».", "أمّا الكنز، ففعل علي بابا ما وعد به نفسه يوم دخوله الكهف أوّل مرّة: أعاد منه للقوافل التي سُرقت، وبنى بباقيه مدرسةً ومكتبةً لأطفال المدينة، وحوض ماءٍ في السوق يشرب منه الجميع. وتعلّم قاسم درسه أخيرًا، فصار يتصدّق من ماله ويقول ضاحكًا: «الذهب في اليد نعمة… وفي القلب سجن». وعاش علي بابا ومرجانة وأهل الحيّ كلّهم في أمانٍ وسعادة، وصارت حكايتهم تُروى لكلّ من يسمع كلمة «افتح يا سمسم»… ليعرف أنّ الباب لا يفتحه الذهب، بل تفتحه الطيبة والذكاء. النهاية."], "imgs": ["assets/img/b10-p1.webp", "assets/img/b10-p2.webp", "assets/img/b10-p3.webp", "assets/img/b10-p4.webp", "assets/img/b10-p5.webp", "assets/img/b10-p6.webp", "assets/img/b10-p7.webp"], "audio": "assets/audio/b10.mp3", "dur": 345}, {"id": 11, "title": "ليلى والذئب", "desc": "حكاية ليلى ذات القبّعة الحمراء كما يحبّها الأطفال، في نسخة أصلية كتبها Muse بكلماته ورسومه الخاصة ومخفّفة للصغار: الذئب ماكر لكنّه يهرب في النهاية ولا يصيب أحدًا أذى، والجدّة بخير من أوّل لحظة. درسٌ لطيف عن سماع كلام الأمّ وعدم التحدّث مع الغرباء. كتاب مصوّر قصير برسمة كبيرة في كلّ صفحة، مناسب قبل النوم ولأطفال الروضة.", "ageMin": 3, "ageMax": 7, "topic": "قبل النوم", "color": "#C0392B", "cover": "assets/img/b11-cover.webp", "pages": ["في قريةٍ صغيرة على حافّة الغابة، عاشت بنتٌ لطيفة اسمها ليلى. خاطت لها جدّتها قبّعةً حمراء جميلة بقبّعة رأس، فصار أهل القرية كلّهم ينادونها: «ليلى ذات القبّعة الحمراء». وفي يومٍ من الأيّام، قالت لها أمّها: «جدّتكِ مريضة قليلًا يا ليلى. خذي لها هذه السلّة فيها فطائر ساخنة وبرطمان عسل. وامشي في الطريق المستقيم، ولا تتوقّفي، ولا تتكلّمي مع الغرباء». فقالت ليلى: «حاضر يا أمّي!» وقبّلت أمّها وانطلقت.", "مشيت ليلى في الطريق وهي تغنّي، وفجأةً خرج من بين الأشجار ذئبٌ كبير رماديّ، وابتسم ابتسامةً ماكرة وقال: «صباح الخير يا صغيرة! إلى أين تذهبين بهذه السلّة الشهيّة؟». نسيت ليلى كلام أمّها وقالت: «إلى بيت جدّتي عند آخر الغابة، فهي مريضة». فقال الذئب وهو يشير إلى مرجٍ بعيد: «انظري! ما أجمل الزهور هناك! اقطفي لجدّتكِ باقةً تُسعدها». وجرى الذئب بأسرع ما يستطيع في الطريق المختصر… بينما انشغلت ليلى بقطف الزهور زهرةً بعد زهرة.", "وصل الذئب إلى بيت الجدّة وطرق الباب وقال بصوتٍ ناعمٍ مقلّدًا ليلى: «أنا ليلى يا جدّتي، جئتكِ بالفطائر». لكنّ الجدّة كانت ذكية؛ فقد عرفت من أوّل كلمةٍ أنّ الصوت ليس صوت حفيدتها! فاختبأت بسرعةٍ في الخزانة الكبيرة وأغلقت بابها من الداخل. دخل الذئب فلم يجد أحدًا، فلبس قبّعة الجدّة ونظّارتها ونام في سريرها ينتظر ليلى، وهو يقول: «سأخدع الصغيرة حين تأتي».", "وصلت ليلى أخيرًا وطرقت الباب ودخلت، فرأت «جدّتها» في السرير بشكلٍ غريب. قالت ليلى: «يا جدّتي، ما أكبر أذنيكِ!». فقال الذئب بصوتٍ خشن: «لكي أسمعكِ جيّدًا يا عزيزتي». قالت: «وما أكبر عينيكِ!». قال: «لكي أراكِ جيّدًا». قالت ليلى وهي ترتجف: «وما أكبر أسنانكِ!». فقفز الذئب من السرير وصرخ: «لكي أخيفكِ بهااا!». فصرخت ليلى بأعلى صوتها: «النجدة! النجدة!».", "سمع صراخها الحطّاب الطيّب الذي كان يقطع الخشب قريبًا، فجرى مسرعًا ولوّح بفأسه في الهواء وصاح: «ابتعد عن الصغيرة أيّها الذئب!». فخاف الذئب خوفًا شديدًا وقفز من النافذة وجرى في الغابة بأقصى سرعته ولم يعد إلى القرية أبدًا! وخرجت الجدّة من الخزانة سالمةً تضحك، وحضنت ليلى وقالت: «رأيتِ يا حبيبتي؟ سمعُ الكلام يحمينا». فأكلتا الفطائر والعسل مع الحطّاب الطيّب، وعادت ليلى إلى بيتها وهي تعد أمّها وعدًا لا تنساه: «من اليوم، أمشي في الطريق المستقيم… ولا أتكلّم مع الغرباء أبدًا». النهاية."], "imgs": ["assets/img/b11-p1.webp", "assets/img/b11-p2.webp", "assets/img/b11-p3.webp", "assets/img/b11-p4.webp", "assets/img/b11-p5.webp"], "audio": "assets/audio/b11.mp3", "dur": 205}, {"id": 12, "title": "الأميرة النائمة", "desc": "حكاية الحسناء النائمة الشهيرة في نسخة أصلية كتبها Muse بكلماته ورسومه الخاصة: أميرة تنام مئة عامٍ في قصرٍ تغطّيه الورود، ولا يوقظها إلا صوتُ من يحبّها حقًّا وهو يقرأ لها حكايتها المفضّلة. قصة هادئة دافئة مثالية قبل النوم ولأطفال الروضة، برسمة كبيرة في كلّ صفحة.", "ageMin": 3, "ageMax": 7, "topic": "قبل النوم", "color": "#B06AB3", "cover": "assets/img/b12-cover.webp", "pages": ["في مملكةٍ بعيدة، وُلدت أميرةٌ صغيرة أسماها الملك والملكة «وَرد» لجمالها. وأقاما حفلًا كبيرًا دعوا إليه كلّ جنّيّات المملكة الطيّبات، فأهدتها كلّ جنّيّةٍ هديةً سحرية: الجمال، والغناء، والطيبة، والذكاء. وفجأة، دخلت جنّيّةٌ عجوز لم يدعُها أحد، وقالت غاضبة: «هديّتي أنا: حين تبلغ الأميرة السادسة عشرة، ستلمس مغزلًا وتنام نومًا عميقًا لا تستيقظ منه!». فتقدّمت أصغر الجنّيّات — التي لم تكن قد قدّمت هديّتها بعد — وقالت بلطف: «لا أستطيع إلغاء التعويذة… لكنّي أستطيع تخفيفها: سيكون نومًا هادئًا مليئًا بالأحلام الجميلة، ولن يدوم إلى الأبد؛ ستستيقظ الأميرة حين يقرأ لها من يحبّها بصدقٍ حكايتها المفضّلة بصوتٍ عالٍ».", "أمر الملك بحرق كلّ المغازل في المملكة، وكبرت الأميرة ورد محبوبةً من الجميع: تطعم الطيور، وتقرأ الحكايات، وتضحك من قلبها. وفي عيد ميلادها السادس عشر، وبينما تتجوّل في القصر، وجدت بابًا صغيرًا لم تره من قبل، يقود إلى برجٍ قديم. وهناك، جلست امرأةٌ عجوز تغزل على مغزلٍ قديم — كانت الجنّيّة العجوز متنكّرة! قالت الأميرة بأدب: «ما هذا الشيء الجميل الذي يدور؟». فقالت العجوز: «جرّبيه بنفسك». ولمّا لمست الأميرة المغزل… شعرت بنعاسٍ عميق، ونامت على الكرسيّ وهي تبتسم. ونام القصر كلّه معها: الملك والملكة والخدم والطيور في الحديقة، في نومٍ هادئٍ عميق. ونمت حول القصر ورودٌ وشجيراتٌ كثيفة حتى اختفى خلفها تمامًا.", "مرّت سنواتٌ وسنوات، وصارت حكاية «الأميرة النائمة خلف الورود» تُروى في كلّ القرى. وحين سمع بها الأمير سامي — أميرٌ شابّ طيّب يحبّ الحكايات أكثر من الصيد — قرّر أن يذهب بنفسه. وحين وصل إلى سياج الورود الكثيف، حدث شيءٌ عجيب: تفتّحت الورود أمامه وانفرجت الأغصان كأنّها تفسح له الطريق؛ فالحكايات تقول إنّ الورود لا تنفرج إلا لقلبٍ صادق. دخل سامي القصر الصامت، يمشي على أطراف أصابعه بين النائمين، حتى وصل إلى غرفة البرج… فوجد الأميرة نائمةً نومًا هادئًا، وبجانبها كتابٌ مفتوح: كتاب حكاياتٍ قديم كانت تقرؤه قبل أن تنام.", "جلس الأمير سامي بجوارها، وأخذ الكتاب بلطف، وبدأ يقرأ لها بصوتٍ عالٍ وواضح حكايتها المفضّلة — كما كُتب في صفحته الأولى: «حكاية الأميرة التي أحبّت النجوم». قرأ صفحةً بعد صفحة، بصوتٍ دافئٍ صادق. وحين وصل إلى آخر سطرٍ في الحكاية… فتحت الأميرة ورد عينيها ببطء وابتسمت وقالت: «كنتُ أسمعك في حلمي… أكمل، أرجوك». وفي اللحظة نفسها، استيقظ القصر كلّه: تثاءب الملك، وغنّت الطيور، وعاد الخدم يتحرّكون كأنّما ناموا ليلةً واحدةً فقط!", "وأقام الملك حفلًا عظيمًا لم تشهد المملكة مثله، وصار الأمير سامي والأميرة ورد أعزّ صديقين، يقرآن الحكايات معًا كلّ مساء في حديقة القصر. أمّا الجنّيّة العجوز، فحين رأت سعادة الجميع، ندمت على غضبها، وأرسلت للأميرة هدية: منديلًا مطرّزًا كتبت عليه «سامحيني». فسامحتها الأميرة ودعتها إلى شرب الشاي. ومنذ ذلك اليوم، صار قصر الورود أشهر قصرٍ في العالم… وصارت حكايته أحلى حكايةٍ تُروى قبل النوم. والآن، أغمضوا عيونكم مثل الأميرة ورد… وتصبحون على ألف خير. النهاية."], "imgs": ["assets/img/b12-p1.webp", "assets/img/b12-p2.webp", "assets/img/b12-p3.webp", "assets/img/b12-p4.webp", "assets/img/b12-p5.webp"], "audio": "assets/audio/b12.mp3", "dur": 276}, {"id": 13, "title": "القط ذو الحذاء", "desc": "حكاية القطّ الماكر صاحب الحذاء الطويل والقبّعة ذات الريشة، في نسخة أصلية كتبها Muse بكلماته ورسومه الخاصة: قطٌّ يتكلّم ويخطّط ويحوّل ابن الطحّان الفقير إلى شابٍّ يعرفه الملك نفسه… لكنّ النهاية هنا تحمل درسًا أجمل: فحين يقول سامر الحقيقة بصدق، يحبّه الملك أكثر. قصة ذكاء ووفاء برسمة كبيرة في كلّ صفحة.", "ageMin": 5, "ageMax": 8, "topic": "حكايات مشهورة", "color": "#D35400", "cover": "assets/img/b13-cover.webp", "pages": ["كان لطحّانٍ عجوز ثلاثة أبناء. وحين كبروا، قسّم بينهم ما يملك: الطاحونة للابن الأكبر، والحمار للأوسط، ولم يبقَ للأصغر سامر إلا القطّ! جلس سامر حزينًا يقول: «ماذا أفعل بقطٍّ يا أبي؟». فإذا بالقطّ يرفع رأسه ويتكلّم — نعم، يتكلّم! — وقال: «لا تحزن يا سيّدي. أعطني فقط حذاءً طويلًا وقبّعةً جميلة وكيسًا صغيرًا… وسترى أنّ قطًّا ذكيًّا قد يكون أغلى من طاحونة!». ضحك سامر من المفاجأة، واشترى لقطّه من آخر نقوده حذاءً بنّيًّا لامعًا وقبّعةً بريشةٍ خضراء. فوقف القطّ على قدميه كالفرسان ولوّح بقبّعته: «والآن… تبدأ الخطة!».", "في الصباح، وضع القطّ في كيسه خسًّا وجزرًا وانتظر في الحقل حتى دخل أرنبٌ سمين في الكيس، فأغلقه بسرعة وحمله إلى قصر الملك وقدّمه بانحناءةٍ عميقة: «هدية لجلالتكم من سيّدي الأمير سامر». تعجّب الملك وقال: «أميرٌ يرسل الهدايا ولا نعرفه؟ اشكره يا قطّي الشجاع». وصار القطّ يأتي كلّ أسبوعٍ بهدية: مرّةً طيورًا، ومرّةً سمكًا من النهر، ومرّةً سلّة فاكهة، ويقول دائمًا: «من الأمير سامر». حتى صار الملك يقول لحاشيته: «لا بدّ أن أرى هذا الأمير الكريم بنفسي!».", "وذات يومٍ صيفيّ، عرف القطّ أنّ الملك سيمرّ بعربته مع الأميرة على طريق النهر. فركض إلى سامر وقال: «اسمعني جيّدًا: اذهب الآن واسبح في النهر، وافعل ما أقول ولا تسأل!». وحين اقتربت عربة الملك، صرخ القطّ بأعلى صوته: «النجدة! النجدة! الأمير سامر يغرق!». فأوقف الملك العربة وأرسل خدمه فأخرجوا سامر، وألبسوه ثيابًا جميلة من ثياب القصر. وقال القطّ للملك بحزنٍ مصطنع: «لصوصٌ سرقوا ثياب سيّدي وهو يسبح يا مولاي!». فدعاه الملك للركوب معه في العربة، وجلست الأميرة بجانبه، وصار سامر يحكي لهما عن قريته وأبيه الطحّان بصدقٍ ولطف… دون أن يعرف الملك من هو حقًّا.", "في هذه الأثناء، ركض القطّ أمام العربة بأقصى سرعته حتى وصل إلى قصرٍ عظيم يسكنه عملاقٌ ظالم كان قد أخذ حقول القرية كلّها لنفسه ويخيف أهلها. دخل القطّ على العملاق وقال بإعجاب: «سمعتُ أنّك تستطيع أن تتحوّل إلى أيّ حيوان! أهذا صحيح؟». فانتفخ العملاق فخرًا وتحوّل إلى أسدٍ عظيم يزأر. فقال القطّ وهو يرتجف تمثيلًا: «مدهش! لكنّ التحوّل إلى حيوانٍ صغيرٍ جدًّا — كعصفورٍ مثلًا — هو الأصعب على الإطلاق!». فصرخ العملاق: «أصعب؟ انظر إليّ!» وتحوّل في لحظةٍ إلى عصفورٍ صغير. فأمسك به القطّ برفقٍ ووضعه في قفصٍ ذهبيّ وقال: «ستبقى هنا ضيفًا عند الملك، حتى تتعلم أنّ القوّة بلا طيبة لا تساوي شيئًا». وخرج الفلّاحون من بيوتهم فرحين، فقد عادت إليهم حقولهم أخيرًا.", "وصلت عربة الملك إلى القصر العظيم، فاستقبلهم القطّ على الباب بانحناءةٍ كبيرة: «أهلًا بجلالتكم في قصر الأمير سامر!». وأُعجب الملك بالقصر والحقول، لكنّ سامر وقف فجأةً وقال بصوتٍ ثابت: «يا مولاي، لا أستطيع أن أقبل إعجابك وأنا أخفي الحقيقة: أنا لست أميرًا. أنا سامر، ابن طحّانٍ فقير، وهذا القطّ صديقي الوفيّ الذي فعل كلّ شيءٍ من أجلي. القصر كان للعملاق الظالم، والفضل كلّه لقطّي… وليس لي». ساد صمتٌ طويل… ثم ضحك الملك من قلبه وقال: «شابٌّ يقول الحقيقة وهو يخسر كلّ شيء؟ هذا أنبل من ألف أمير!». وأمر الملك بأن يعيش سامر في القصر حارسًا له ومشرفًا على حقول القرية، وصارت الأميرة تزور القرية كثيرًا لتسمع حكايات سامر الصادقة.", "ومرّت الأيّام، وصار سامر محبوبًا في القرية كلّها لعدله وصدقه، وتزوّج بعد سنواتٍ من الأميرة التي أحبّت فيه قلبه قبل قصره. أمّا القطّ ذو الحذاء، فقد عاش عمره كلّه في القصر، ينام بجانب المدفأة على وسادةٍ مخمليّة، وحذاؤه الطويل مصقولٌ دائمًا بجانبه… ولا يصطاد إلا في مخيّلته وهو يحكي للمهر الصغير مغامراته. وحين يسأله أحدٌ عن سرّه، يغمز بعينه الخضراء ويقول: «الحذاء جميل… لكنّ السرّ الحقيقيّ ليس في الحذاء. السرّ في عقلٍ يخطّط، وقلبٍ وفيّ، ولسانٍ لا يعرف إلا الصدق في النهاية». النهاية."], "imgs": ["assets/img/b13-p1.webp", "assets/img/b13-p2.webp", "assets/img/b13-p3.webp", "assets/img/b13-p4.webp", "assets/img/b13-p5.webp", "assets/img/b13-p6.webp"], "audio": "assets/audio/b13.mp3", "dur": 338}, {"id": 14, "title": "سندريلا", "desc": "حكاية سندريلا المحبوبة في نسخة أصلية كتبها Muse بكلماته ورسومه الخاصة: فتاة طيّبة تعمل وتخدم وتبقى لطيفةً مع الجميع، وجنّيّة عرّابة طيّبة، ويقطينة تتحوّل إلى عربة، وحذاء زجاجيّ يغيّر كلّ شيء عند منتصف الليل. درسٌ دافئ: الطيبة لا تضيع أبدًا. كتاب مصوّر برسمة كبيرة في كلّ صفحة، مناسب قبل النوم وللروضة.", "ageMin": 4, "ageMax": 8, "topic": "قبل النوم", "color": "#4A90C4", "cover": "assets/img/b14-cover.webp", "pages": ["عاشت فتاةٌ طيّبة اسمها سندريلا في بيتٍ كبيرٍ مع زوجة أبيها واثنتين من بناتها. وكانت زوجة الأب قاسية؛ فجعلت سندريلا تفعل كلّ أعمال البيت: تكنس وتطبخ وتغسل، وتنام في غرفةٍ صغيرة بجانب الموقد. ورغم ذلك، بقيت سندريلا لطيفةً تبتسم وتغنّي وهي تعمل، وكانت أصدقاؤها العصافير على النافذة وفأرٌ صغير يسكن بجانب الموقد ويشاركها فتات الخبز. وكانت تقول دائمًا: «القلب الطيّب لا يغلبه التعب».", "وذات يوم، وصلت دعوةٌ من القصر: الأمير يقيم حفلًا كبيرًا ويدعو إليه كلّ فتيات المدينة! طارت الأختان فرحًا، وقضت سندريلا أيّامًا تخيط لهما الفساتين وتكوي الشرائط وتساعد في كلّ شيء. وفي ليلة الحفل، وقفت تنظر إليهما وهما تخرجان بفساتينهما اللامعة، ثم جلست بجانب الموقد ودمعةٌ صغيرة في عينها: «كنتُ أتمنّى أن أرى القصر مرّةً واحدةً فقط».", "وفجأة، أضاءت الغرفة بنورٍ فضّيّ لطيف، وظهرت سيّدةٌ عجوز طيّبة بعصا نجميّة — إنّها الجنّيّة العرّابة! قالت وهي تبتسم: «امسحي دموعكِ يا عزيزتي. ستذهبين إلى الحفل!». ولمست بعصاها يقطينةً كبيرة فصارت عربةً ذهبية، ولمست الفئران الصغيرة فصارت خيولًا بيضاء، ثم لمست سندريلا فصار فستانها العتيق فستانًا أزرق يلمع كالنجوم، وفي قدميها حذاءان صغيران من الزجاج الصافي! وقالت الجنّيّة محذّرة: «لكن تذكّري: عند منتصف الليل بالضبط، ينتهي السحر ويعود كلّ شيءٍ كما كان. لا تنسي!».", "حين دخلت سندريلا قاعة القصر، صمت الجميع من جمالها وطيبتها. واقترب الأمير وطلب أن يرقص معها، فرقصا طوال الليل، وحكت له عن بيتها وعصافيرها فأحبّ حديثها الصادق. ومرّ الوقت كالحلم… وفجأة دقّت ساعة القصر: دونغ! دونغ! فتذكّرت سندريلا الوعد وجرت نحو الباب وهي تهتف: «يجب أن أذهب الآن!». وعلى الدرج الكبير، انزلق حذاؤها الزجاجيّ الصغير من قدمها، فلم تستطع التوقّف، واختفت في الليل قبل أن يعرف الأمير حتى اسمها. فأخذ الأمير الحذاء الزجاجيّ بحزنٍ وقال: «سأجد صاحبة هذا الحذاء مهما كلّفني الأمر».", "وفي الصباح، أعلن القصر: «من يناسبها الحذاء الزجاجيّ ستصير أميرة القصر». وطاف خادم الأمير بالحذاء على بيوت المدينة كلّها. وحين وصل إلى بيت سندريلا، جرّبت الأختان الحذاء بكلّ الطرق — تشدّان وتدفعان وتقفزان — لكنّ الحذاء كان صغيرًا عليهما تمامًا. ثم قال الخادم: «ألا توجد فتاةٌ أخرى في هذا البيت؟». فقالت زوجة الأب بسرعة: «لا أحد!». لكنّ صوتًا خافتًا جاء من بجانب الموقد: «أنا هنا… هل أجرّب؟». ومدّت سندريلا قدمها الصغيرة… فدخلت في الحذاء الزجاجيّ كأنّه صُنع لها وحدها! ثم أخرجت من جيبها الفردة الثانية وهي تبتسم.", "وصل الأمير بنفسه، وحين رأى سندريلا بثيابها العادية ووجهها الطيّب عرفها فورًا، وقال: «ها أنتِ! لم يكن الفستان هو الجميل… بل كنتِ أنتِ». وغفرت سندريلا لزوجة أبيها وأختيها ودعتهنّ جميعًا إلى القصر، فتعلّمن منها أنّ الطيبة أجمل من كلّ الفساتين. وعاشت سندريلا في القصر سعيدة، ولم تنسَ أصدقاءها القدامى أبدًا: فبنت للعصافير بيوتًا صغيرة في حديقة القصر، وللفأر الصغير ركنًا دافئًا بجانب موقد القصر الكبير. وصارت حكايتها تُروى لكلّ فتاةٍ طيّبة تحلم: «اصبري وكوني لطيفة… فالطيبة لا تضيع أبدًا». النهاية."], "imgs": ["assets/img/b14-p1.webp", "assets/img/b14-p2.webp", "assets/img/b14-p3.webp", "assets/img/b14-p4.webp", "assets/img/b14-p5.webp", "assets/img/b14-p6.webp"], "audio": "assets/audio/b14.mp3", "dur": 279}, {"id": 15, "title": "بياض الثلج والأقزام السبعة", "desc": "حكاية بياض الثلج الشهيرة في نسخة أصلية كتبها Muse بكلماته ورسومه الخاصة ومخفّفة للأطفال: أميرة طيّبة، وملكة غيورة ومرآتها المتكلّمة، وسبعة أقزامٍ لطفاء يعملون في منجمٍ ويحبّونها كأختهم، ونومٌ عميق بسبب تفّاحة مسحورة ينتهي بسلام. عن الغيرة التي تُتعب صاحبها، والأصدقاء الذين يحموننا. كتاب مصوّر برسمة كبيرة في كلّ صفحة.", "ageMin": 5, "ageMax": 9, "topic": "حكايات مشهورة", "color": "#7FB3D5", "cover": null, "pages": ["في قصرٍ عالٍ، عاشت أميرةٌ صغيرة شعرها أسود كالليل، وبشرتها بيضاء كالثلج، وخدّاها ورديّان كالتفّاح، فسمّاها الناس «بياض الثلج». وكانت طيّبةً تغنّي للطيور وتساعد خدم القصر. أمّا الملكة الجديدة، زوجة أبيها، فكانت جميلةً لكنّ قلبها مليء بالغيرة؛ ولديها مرآةٌ سحرية تسألها كلّ صباح: «يا مرآتي، من أجمل فتيات البلاد؟». فتجيب المرآة بصدق: «أنتِ جميلة يا مولاتي… لكنّ بياض الثلج أجمل منكِ». فتغضب الملكة غضبًا شديدًا، حتى جاء يومٌ لم تحتمل فيه، فأمرت صيّاد القصر أن يأخذ الأميرة إلى الغابة البعيدة وألا يعود بها.", "لكنّ الصيّاد كان رجلًا طيّبًا؛ فحين وصل مع الأميرة إلى قلب الغابة، قال لها وهو يبكي: «اهربي يا صغيرتي ولا تعودي إلى القصر أبدًا، فالملكة غاضبة. الغابة أرحم منها». جرت بياض الثلج بين الأشجار حتى تعبت، وفجأة رأت بين الأغصان بيتًا صغيرًا لطيفًا: نوافذه صغيرة، وبابه صغير، وكلّ شيءٍ فيه صغير! دخلت فوجدت سبعة أسرّة صغيرة مصطفّة، وسبعة كراسٍ صغيرة، وسبعة أطباقٍ صغيرة. وكان البيت متّسخًا قليلًا، فشمّرت عن ذراعيها ونظّفته ورتّبته وطبخت حساءً ساخنًا، ثم نامت من التعب على الأسرّة الصغيرة مجتمعة.", "عند الغروب، عاد أصحاب البيت: سبعة أقزامٍ إخوة يعملون طوال النهار في منجمٍ قريب يستخرجون الحجارة اللامعة. وحين رأوا البيت نظيفًا والحساء ساخنًا وأميرةً نائمة، تعجّبوا! استيقظت بياض الثلج وحكت لهم قصّتها، فقال أكبرهم: «ابقَي معنا يا أختنا الصغيرة. بيتنا بيتكِ، وقلوبنا سبعة تحرسكِ». فعاشت معهم سعيدة: ترتّب وتطبخ وتغنّي، وهم يعودون كلّ مساءٍ بحكايات المنجم وحجارةٍ لامعة يهدونها إليها. وحذّروها دائمًا: «لا تفتحي الباب لأيّ غريبٍ مهما حدث!».", "لكنّ مرآة الملكة أخبرتها أنّ بياض الثلج ما زالت حيّة وسعيدة! فغضبت وتنكّرت في زيّ عجوزٍ تبيع التفّاح، وحملت سلّة تفّاحٍ أحمر لامع، وفي أعلاها تفّاحةٌ واحدة مسحورة بتعويذة نومٍ عميق. وطرقت باب البيت الصغير وقالت بصوتٍ متعب: «تفّاح حلو يا ابنتي… ذوقي واحدة». نسيت بياض الثلج تحذير الأقزام من طيبة قلبها، وأخذت التفّاحة وقضمت منها قضمةً واحدة… فسقطت في نومٍ عميقٍ هادئ لا تؤذيها فيه الأحلام.", "عاد الأقزام فوجدوها نائمةً لا تستيقظ، فحزنوا حزنًا شديدًا. وصنعوا لها صندوقًا زجاجيًّا جميلًا وضعوها فيه بين زهور الغابة، وصاروا يتناوبون على الجلوس بجانبها يحرسون نومها ويحكون لها حكاياتهم كلّ مساء. وذات يوم، مرّ بالغابة أميرٌ شابّ، فرأى الصندوق الزجاجيّ والأقزام الحزانى، وسمع قصّتها كاملة. فقال: «دعوني أنقلها إلى قصري؛ فعندنا أطبّاء كثيرون». وحين رفع الخدم الصندوق بحذر، اهتزّ قليلًا… فخرجت قطعة التفّاحة المسحورة من يد بياض الثلج وسقطت على العشب! وفي اللحظة نفسها، فتحت الأميرة عينيها وتثاءبت وقالت: «ما أطول هذه القيلولة!».", "قفز الأقزام من الفرح ورقصوا حول الصندوق، وشكر الأميرُ الأقزامَ على وفائهم. وعادت بياض الثلج — لا إلى قصر الملكة الغيورة — بل بقيت تعيش بين بيت الأقزام وقصر الأمير الصديق، تزور إخوتها السبعة كلّ أسبوعٍ وتطبخ لهم حساءهم المفضّل. أمّا الملكة، فحين سمعت أنّ بياض الثلج سعيدة وأنّ أحدًا لم يعد يسأل مرآتها عن الجمال، تعبت من غيرتها أخيرًا وكسرت المرآة بنفسها، وسافرت إلى بلادٍ بعيدة تبدأ من جديد. وهكذا تعلّم الجميع: الغيرة تُتعب صاحبها قبل أيّ أحد… أمّا القلب الطيّب فيجد له في كلّ مكانٍ بيتًا وأصدقاء. النهاية."], "imgs": [null, null, null, null, null, null], "audio": "assets/audio/b15.mp3", "dur": 298}, {"id": 16, "title": "جاك وشجرة الفاصوليا العملاقة", "desc": "حكاية جاك الذي باع بقرته مقابل حفنة فاصوليا سحرية، في نسخة أصلية كتبها Muse بكلماته ورسومه الخاصة: شجرة تصل إلى الغيوم، وقصر عملاقٍ ظالم سرق كنوز القرية، ودجاجة تبيض بيضًا ذهبيًّا، ونهاية يعيد فيها جاك الكنوز لأصحابها. عن الشجاعة حين تكون من أجل الناس. كتاب مصوّر برسمة كبيرة في كلّ صفحة.", "ageMin": 5, "ageMax": 8, "topic": "مغامرات", "color": "#229954", "cover": "assets/img/b16-cover.webp", "pages": ["عاش فتًى شجاع اسمه جاك مع أمّه في كوخٍ صغير، ولم يكن لديهما من الدنيا إلا بقرةٌ عجوز يحبّانها. وذات شتاءٍ قاسٍ، لم يعد لديهما طعام، فقالت الأمّ بحزن: «خذ البقرة إلى السوق وبعها يا جاك، فنشتري بثمنها دقيقًا وبذورًا للربيع». وفي الطريق، قابل جاك رجلًا عجوزًا غريبًا قال له: «أعطيك مقابل بقرتك هذه الحبوب الخمس… إنّها حبوب فاصوليا سحرية! ازرعها الليلة وسترى». وصدّق جاك الرجل من طيبة قلبه، وعاد إلى البيت بالحبوب الخمس يلمع في عينيه الأمل.", "غضبت أمّ جاك غضبًا شديدًا حين رأت الحبوب وقالت: «بعتَ بقرتنا مقابل هذا؟!» ورمت الحبوب من النافذة، وذهب جاك إلى فراشه حزينًا جائعًا. لكن في الصباح… لم يصدّق عينيه! فقد نمت من الحبوب شجرة فاصوليا عملاقة، جذعها أعرض من البيت، وأغصانها تصعد وتصعد حتى تختفي في الغيوم! لم يتردّد جاك لحظة؛ فتسلّق الشجرة صاعدًا بين الأوراق العملاقة، أعلى وأعلى، حتى وصل إلى أرضٍ عجيبة فوق الغيوم: سهولٌ بيضاء ناعمة، وفي آخرها قصرٌ ضخم أبوابه كالجبال.", "دخل جاك القصر على أطراف أصابعه، فوجد سيّدةً عملاقة طيّبة — زوجة العملاق — فقال لها: «أنا جائع يا خالتي، هل عندكِ كسرة خبز؟». فأطعمته وحذّرته: «كل بسرعة واهرب، فزوجي العملاق ظالمٌ سرق كنوز القرى كلّها، وهو يعود الآن!». وفجأة اهتزّ القصر: بوم! بوم! إنه العملاق يعود ويشمّ الهواء ويقول: «أشمّ رائحة غريب!». فخبّأت الزوجة جاك في الفرن الكبير، وراقب منها العملاق وهو يعدّ أكياس ذهبه المسروق ويضحك، ثم نام وشخيره كالرعد. فخرج جاك بهدوء وحمل كيس ذهبٍ واحدًا — من ذهب قريته المسروق — ونزل الشجرة بأسرع ما يستطيع.", "فرحت أمّ جاك بالذهب وأصلحتا الكوخ واشتريا طعامًا وبقرةً جديدة، ووزّع جاك على جيرانه الجائعين نصيبهم. لكن بقي في القصر كنوز قرىً أخرى كثيرة! فتسلّق جاك الشجرة مرّةً ثانية، واختبأ، ورأى العملاق يخرج دجاجةً عجيبة ويصيح: «ابضي!» فتبيض الدجاجة بيضةً من الذهب الخالص! وحين نام العملاق، حمل جاك الدجاجة الذهبية ونزل بها إلى قريته، فصارت تبيض كلّ يومٍ بيضةً ذهبية توزَّع على المحتاجين بالعدل.", "وفي المرّة الثالثة، تسلّق جاك ليأخذ القيثارة الذهبية التي تعزف وحدها — وكانت أغلى كنوز قريته المسروقة. لكن حين لمسها، صاحت القيثارة بصوتٍ غنائيّ: «سيّدي! سيّدي! لصٌّ في القصر!». فاستيقظ العملاق وجرى خلف جاك بأقصى سرعته، والقصر يهتزّ تحت قدميه. نزل جاك الشجرة منزلقًا بسرعة البرق، والعملاق ينزل خلفه وهو يصرخ. وحين وصل جاك إلى الأرض، أمسك فأس أبيه القديمة وضرب جذع الشجرة العملاقة ضرباتٍ سريعة… فمالت الشجرة ووقعت ببطءٍ على كومة القشّ العملاقة بجانب القرية، وسقط العملاق فوقها سالمًا لكنّه مهزوم، فنهض ونفض القشّ عن ثيابه وجرى عائدًا إلى بلاد العمالقة البعيدة ولم يجرؤ على الاقتراب من القرية أبدًا!", "وزّع جاك الكنوز المستعادة على كلّ القرى التي سرقها العملاق، واحتفظ لأسرته بنصيبٍ عادل، وزرع في حديقة الكوخ فاصوليا عادية هذه المرّة. وصارت القيثارة الذهبية تعزف في ساحة القرية في الأعياد، والدجاجة تبيض للجميع. وحين سألته أمّه: «ألم تخف يا جاك؟» قال وهو يبتسم: «خفتُ كثيرًا يا أمّي… لكنّ الخوف لا يمنع الشجاع؛ الشجاع هو من يفعل الصواب وهو خائف». ومنذ ذلك اليوم، صار أطفال القرية يزرعون الفاصوليا كلّ ربيعٍ وينظرون إلى الغيوم… يحلمون بمغامراتهم الخاصة. النهاية."], "imgs": ["assets/img/b16-p1.webp", "assets/img/b16-p2.webp", "assets/img/b16-p3.webp", "assets/img/b16-p4.webp", "assets/img/b16-p5.webp", "assets/img/b16-p6.webp"], "audio": "assets/audio/b16.mp3", "dur": 292}, {"id": 17, "title": "سندباد ورحلة الجزيرة العجيبة", "desc": "أولى رحلات سندباد البحري في نسخة أصلية كتبها Muse بكلماته ورسومه الخاصة: جزيرة تتحرّك لأنّها حوتٌ عملاق، وطائر الرخّ الأسطوري، ووادي الألماس الذي لا يصل إليه إنسان. مغامرة بحرية مشوّقة لأطفال الابتدائي، برسمة كبيرة في كلّ صفحة، تنتهي بدرس سندباد نفسه: الغنى الحقيقي في ما نعطيه لا ما نأخذه.", "ageMin": 8, "ageMax": 12, "topic": "مغامرات", "color": "#148F77", "cover": "assets/img/b17-cover.webp", "pages": ["في مدينة بغداد، عاش تاجرٌ شابّ اسمه سندباد، ورث عن أبيه مالًا طيّبًا وبيتًا جميلًا. لكنّ قلب سندباد كان معلّقًا بالبحر؛ فكلّما رأى سفينةً ترفع شراعها قال: «يومًا ما سأبحر إلى بلادٍ لم يصلها أحد، وأسمع حكاياتٍ لم تُروَ من قبل». وباع سندباد بيته واشترى بضاعةً من حريرٍ وبهارات، وحملها على سفينةٍ كبيرة مع تجّارٍ من بغداد، وودّع الشاطئ وقلبه يرقص: فاليوم تبدأ أوّل رحلاته العظيمة!", "أبحرت السفينة أيّامًا وليالي، حتى رأى البحّارة جزيرةً خضراء جميلة في وسط البحر، عليها أشجارٌ وعشبٌ ناعم. فنزل التجّار فرحين، وأشعلوا نارًا لطهو الطعام، وغرسوا أوتاد خيامهم في الأرض. وفجأة… اهتزّت الجزيرة كلّها! وصرخ القبطان من السفينة: «ارجعوا! ارجعوا! هذه ليست جزيرة… إنّه حوتٌ عملاق كان نائمًا، وأيقظته ناركم!». وغاص الحوت إلى الأعماق بجزيرته الخضراء، وتفرّق التجّار بين السفينة والأمواج. أمّا سندباد، فقد تعلّق بلوحٍ خشبيٍّ كبير، وحملته الأمواج بعيدًا… بعيدًا جدًّا.", "رماه الموج في الصباح على شاطئ جزيرةٍ مجهولة، فمشى فيها حتى وجد شيئًا أبيض عملاقًا كالقبّة! اقترب فإذا بها بيضةٌ هائلة — بيضة طائر الرخّ الأسطوريّ. وما هي إلا لحظات حتى حجبت الشمسَ أجنحةٌ عظيمة: إنه الرخّ نفسه يحطّ بجانب بيضته وينام! فكّر سندباد بسرعة، وفكّ عمامته وربط نفسه بساق الطائر العملاقة ربطًا محكمًا، وانتظر. ومع الفجر، طار الرخّ عاليًا فوق البحر والجبال، وسندباد معلّقٌ بساقه لا يجرؤ على النظر إلى أسفل… حتى حطّ الطائر أخيرًا في وادٍ عميقٍ غريب.", "فكّ سندباد عمامته ونظر حوله فشهق: الوادي كلّه يلمع! إنّه وادي الألماس الذي تحكي عنه الأساطير: ألماسٌ متناثر بين الصخور كالحصى، لكنّ الوادي مليءٌ بالأفاعي الضخمة ولا مخرج منه لإنسان. تذكّر سندباد حيلة التجّار القدماء: كانوا يرمون من أعلى الجبل قطع لحمٍ كبيرة، فتلتصق بها الألماسات، ثم تأتي النسور فتحمل اللحم إلى أعشاشها في الأعلى، فيأخذ التجّار الألماس. فملأ سندباد جيوبه وحزامه بأكبر الألماسات، وربط نفسه بإحدى قطع اللحم الكبيرة، وانتظر… فانقضّ نسرٌ عظيم وحمل اللحم — وسندباد معه — إلى عشّه في القمّة!", "أخاف سندباد النسرَ بصراخه وتلويحه حتى طار، ونزل من الجبل إلى وادٍ آمن، فوجد قافلة تجّارٍ دهشوا من حكايته أيّما دهشة. وركب معهم سفينة العودة، وفي الطريق باع بعض ألماساته واشترى بضائع من بلادٍ بعيدة، وحين وصلت السفينة إلى ميناء البصرة ثم بغداد، كان سندباد قد صار من أغنى تجّار المدينة. لكنّه لم ينسَ درس البحر الأوّل.", "في بغداد، وزّع سندباد من ماله على الفقراء الذين ساعدوه في بدايته، وبنى بقصرِه الجديد مكتبةً سمّاها «مكتبة البحّارة الصغار» يقرأ فيها الأطفال حكايات البحر مجّانًا. وصار أهل الحيّ يجتمعون في بيته كلّ جمعةٍ ليسمعوا حكاية الجزيرة التي كانت حوتًا، والرخّ، ووادي الألماس. وحين سأله طفلٌ يومًا: «ما أغلى ما جلبته من رحلتك يا عمّ سندباد؟» أخرج من جيبه ألماسةً واحدة صغيرة وقال: «هذه جميلة… لكنّ أغلى ما جلبتُه هو الحكاية نفسها. فالألماس يُنفَق وينتهي، أمّا الحكايات فتكبر كلّما رويناها». وفي الصباح التالي، كان سندباد يقف على الشاطئ ينظر إلى سفينةٍ ترفع شراعها… فالرحلة الثانية تناديه. النهاية."], "imgs": ["assets/img/b17-p1.webp", "assets/img/b17-p2.webp", "assets/img/b17-p3.webp", "assets/img/b17-p4.webp", "assets/img/b17-p5.webp", "assets/img/b17-p6.webp"], "audio": "assets/audio/b17.mp3", "dur": 283}, {"id": 18, "title": "الأرنب والسلحفاة", "desc": "الحكاية المشهورة عن السباق الأشهر في عالم الحيوان، في نسخة أصلية كتبها Muse بكلماته ورسومه الخاصة: أرنب سريع مغرور، وسلحفاة هادئة لا تتوقّف أبدًا. قصة قصيرة جدًّا بجملٍ بسيطة وإيقاعٍ محبّب، مثالية لأطفال الروضة وأوّل قصة يقرؤها الطفل بنفسه. الدرس الأشهر: خطوة ثابتة كلّ يوم تنتصر على سرعةٍ تتكبّر وتنام.", "ageMin": 3, "ageMax": 6, "topic": "قيم وأخلاق", "color": "#27AE60", "cover": "assets/img/b18-cover.webp", "pages": ["في غابةٍ خضراء جميلة، عاش أرنبٌ بنّيّ سريع، له أذنان طويلتان ورجلان كالبرق. وكان الأرنب مغرورًا جدًّا؛ يقفز هنا وهناك ويضحك على الحيوانات البطيئة ويقول: «أنا أسرع واحدٍ في الغابة كلّها!». وكانت تعيش في الغابة نفسها سلحفاةٌ خضراء هادئة، تمشي خطوةً… خطوةً… خطوة، ولا تتوقّف أبدًا حتى تصل. وفي يومٍ من الأيّام، ضحك الأرنب عليها وقال: «ها ها! أنتِ بطيئةٌ جدًّا يا سلحفاة! سأصل إلى آخر الغابة وأعود قبل أن تصلي إلى الشجرة!».", "نظرت السلحفاة إلى الأرنب بهدوء وقالت بابتسامةٍ واثقة: «ما رأيك أن نتسابق إذن؟ من النهر الكبير إلى التلّة العالية. ويرى الجميع من يصل أوّلًا». ضحك الأرنب حتى اهتزّت أذناه: «أنتِ؟ تتسابقين معي؟ حسنًا! سيكون أمتع سباقٍ في حياتي!». واجتمعت حيوانات الغابة كلّها عند خطّ البداية: العصافير والسناجب والقنافذ، ورفع البوم الحكيم راية السباق وصاح: «استعدّوا… واحد… اثنان… انطلقوااا!».", "انطلق الأرنب كالسهم! في لحظةٍ واحدة صار بعيدًا جدًّا، والتفت خلفه فلم يرَ السلحفاة إلا نقطةً صغيرة تمشي خطوةً… خطوة. فقال وهو يتثاءب: «السباق محسوم! سأنام قليلًا تحت هذه الشجرة الظليلة، وحين أستيقظ سألحق بها وأسبقها بسهولة». وتمدد في الظلّ، وغطّ في نومٍ عميييق. أمّا السلحفاة، فكانت تمشي: خطوة… خطوة… خطوة. الشمس حارّة؟ خطوة. الطريق طويل؟ خطوة. لم تتوقّف لتشكو، ولم تنظر خلفها، ولم تستعجل. خطوةً بعد خطوةٍ بعد خطوة.", "مرّت السلحفاة بالشجرة الظليلة فرأت الأرنب نائمًا يشخر، فابتسمت وأكملت طريقها بهدوء: خطوة… خطوة… خطوة، حتى وصلت إلى خطّ النهاية عند التلّة العالية، فصفّقت حيوانات الغابة كلّها وصرخت: «فازت السلحفاة! فازت السلحفاة!». وعلى صوت الفرح، استيقظ الأرنب مذعورًا وجرى بأقصى سرعته… لكنّه وصل متأخّرًا! وقف يلهث وينظر إلى السلحفاة بدهشة: «كيف سبقتِني وأنتِ بطيئة؟». فقالت السلحفاة بلطف: «أنت سريعٌ يا صديقي، لكنّك نمتَ في الطريق. وأنا بطيئة… لكنّي لم أتوقّف أبدًا». فمدّ الأرنب يده وصافحها وقال بصدق: «علّمتِني درسًا لن أنساه: خطوةٌ ثابتة كلّ يوم… تنتصر». ومنذ ذلك اليوم، صار الأرنب والسلحفاة أعزّ صديقين: يمشيان معًا في الغابة، هو يقفز حولها وهي تضحك… ويصلان دائمًا معًا. النهاية."], "imgs": ["assets/img/b18-p1.webp", "assets/img/b18-p2.webp", "assets/img/b18-p3.webp", "assets/img/b18-p4.webp"], "audio": "assets/audio/b18.mp3", "dur": 200}];
+
+var grid = document.getElementById('grid');
+var searchInput = document.getElementById('search');
+var ageChips = document.getElementById('ageChips');
+var topicChips = document.getElementById('topicChips');
+var state = { q:'', age:null, topic:null, bundle:null, bundleName:'' };
+
+function arNum(n){ return Number(n).toLocaleString('ar-EG'); }
+function fmtDur(sec){
+  var m = Math.round(sec/60);
+  return arNum(m) + ' دقيقة';
+}
+function esc(s){
+  return String(s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+var speakerSvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9v6h4l6 5V4L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+var bookSvg = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.5-4.5-2-8-2v14c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2V4c-3.5 0-6 .5-8 2z"/><path d="M12 6v14"/></svg>';
+var playSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+var dlSvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6 11 6 6 6-6"/><path d="M4 21h16"/></svg>';
+function dlRowHtml(b){
+  return '<div class="card-dl">'
+    + '<a class="dl-link" href="'+b.audio+'" download="lino-story-'+b.id+'.mp3">'+dlSvg+'تحميل الصوت MP3</a>'
+    + '<button class="dl-link" type="button" data-offline="'+b.id+'">'+dlSvg+'<span>حفظ دون اتصال</span></button>'
+    + '</div>';
+}
+
+function coverHtml(book, cls){
+  if (book.cover) return '<img src="'+book.cover+'" alt="غلاف قصة '+esc(book.title)+'" loading="lazy" />';
+  return '<div class="cover-type" style="background:linear-gradient(160deg,'+book.color+',#5d4fa3)">'
+    + '<svg width="44" height="44" viewBox="0 0 24 24" fill="#ffd97a" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>'
+    + '<div class="ct-title">'+esc(book.title)+'</div>'
+    + '<div class="ct-sub">قصة مصوّرة وصوتية</div></div>';
+}
+
+function renderGrid(){
+  var list = BOOKS.filter(function(b){
+    if (state.bundle && state.bundle.indexOf(b.id) === -1) return false;
+    if (state.q && (b.title+' '+b.topic+' '+b.desc).indexOf(state.q) === -1) return false;
+    if (state.topic && b.topic !== state.topic) return false;
+    if (state.age && !(b.ageMin <= state.age[1] && b.ageMax >= state.age[0])) return false;
+    return true;
+  });
+  if (!list.length){
+    grid.innerHTML = '<div class="empty">لا توجد قصة مطابقة… جرّب كلمة أخرى أو امسح التصفية.</div>';
+    return;
+  }
+  grid.innerHTML = list.map(function(b){
+    return '<article class="card">'
+      + '<div class="cover"><span class="audio-pill">'+speakerSvg+'قصة صوتية</span>'+coverHtml(b)+'</div>'
+      + '<div class="card-body"><h3>'+esc(b.title)+'</h3>'
+      + '<div class="meta"><span class="m-age">من '+arNum(b.ageMin)+' إلى '+arNum(b.ageMax)+' سنوات</span>'
+      + '<span class="m-topic">'+esc(b.topic)+'</span>'
+      + '<span class="m-dur">'+fmtDur(b.dur)+' استماع</span></div>'
+      + '<p class="desc">'+esc(b.desc)+'</p>'
+      + '<div class="card-actions">'
+      + '<button class="btn btn-read" type="button" data-read="'+b.id+'">'+bookSvg+'اقرأ القصة</button>'
+      + '<button class="btn btn-listen" type="button" data-listen="'+b.id+'">'+playSvg+'اسمع القصة</button>'
+      + '</div>' + dlRowHtml(b) + '</div></article>';
+  }).join('');
+}
+
+/* Filters */
+var AGES = [null,[3,5],[6,8],[9,12]];
+var AGE_LABELS = ['كل الأعمار','٣ – ٥ سنوات','٦ – ٨ سنوات','٩ – ١٢ سنة'];
+ageChips.innerHTML = '<span class="chips-label">العمر:</span>' + AGES.map(function(a,i){
+  return '<button class="chip age" type="button" data-age="'+i+'" aria-pressed="'+(i===0)+'">'+AGE_LABELS[i]+'</button>';
+}).join('');
+var topics = [];
+BOOKS.forEach(function(b){ if (topics.indexOf(b.topic)===-1) topics.push(b.topic); });
+topicChips.innerHTML = '<span class="chips-label">الموضوع:</span>'
+  + '<button class="chip" type="button" data-topic="" aria-pressed="true">الكل</button>'
+  + topics.map(function(t){ return '<button class="chip" type="button" data-topic="'+esc(t)+'" aria-pressed="false">'+esc(t)+'</button>'; }).join('');
+
+ageChips.addEventListener('click', function(e){
+  var btn = e.target.closest('[data-age]'); if(!btn) return;
+  state.age = AGES[Number(btn.dataset.age)]; clearBundle(false);
+  ageChips.querySelectorAll('.chip').forEach(function(c){ c.setAttribute('aria-pressed', c===btn ? 'true':'false'); });
+  renderGrid();
+});
+topicChips.addEventListener('click', function(e){
+  var btn = e.target.closest('[data-topic]'); if(!btn) return;
+  state.topic = btn.dataset.topic || null; clearBundle(false);
+  topicChips.querySelectorAll('.chip').forEach(function(c){ c.setAttribute('aria-pressed', c===btn ? 'true':'false'); });
+  renderGrid();
+});
+searchInput.addEventListener('input', function(){ state.q = searchInput.value.trim(); if (state.q) clearBundle(false); renderGrid(); });
+
+/* Reader */
+var reader = document.getElementById('reader');
+var readerTitle = document.getElementById('readerTitle');
+var readerBody = document.getElementById('readerBody');
+var currentBook = null, currentPage = 0;
+
+function pageHtml(book, i){
+  var img = book.imgs[i];
+  var visual = img
+    ? '<img class="page-img" src="'+img+'" alt="رسمة الصفحة '+arNum(i+1)+' من قصة '+esc(book.title)+'" />'
+    : '<div class="page-orn" style="background:linear-gradient(150deg,'+book.color+',#5d4fa3)">'
+      + '<svg class="orn-star" style="top:14%;inset-inline-start:8%" width="54" height="54" viewBox="0 0 24 24" fill="#fff"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>'
+      + '<svg class="orn-star" style="bottom:12%;inset-inline-end:10%" width="36" height="36" viewBox="0 0 24 24" fill="#fff"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>'
+      + '<span class="orn-num">'+arNum(i+1)+'</span></div>';
+  return '<div class="page-card">'+visual
+    + '<div class="page-text"><span class="pnum">الصفحة '+arNum(i+1)+' من '+arNum(book.pages.length)+'</span>'
+    + '<p>'+esc(book.pages[i])+'</p></div></div>';
+}
+
+function renderReader(){
+  var b = currentBook;
+  readerTitle.textContent = b.title;
+  var dots = b.pages.map(function(_,i){
+    return '<button type="button" data-page="'+i+'" aria-current="'+(i===currentPage)+'" aria-label="الصفحة '+arNum(i+1)+'">'+arNum(i+1)+'</button>';
+  }).join('');
+  readerBody.innerHTML =
+      '<div class="reader-hero"><div class="cover">'+coverHtml(b)+'</div><div>'
+    + '<div class="meta"><span class="m-age">من '+arNum(b.ageMin)+' إلى '+arNum(b.ageMax)+' سنوات</span>'
+    + '<span class="m-topic">'+esc(b.topic)+'</span>'
+    + '<span class="m-dur">'+arNum(b.pages.length)+' صفحات مصوّرة</span></div>'
+    + '<p>'+esc(b.desc)+'</p>'
+    + '<button class="btn btn-primary" type="button" data-listen="'+b.id+'">'+playSvg+'اسمع القصة بصوت الراوي</button>'
+    + '<div class="reader-dl">'
+    + '<a class="dl-link" href="'+b.audio+'" download="lino-story-'+b.id+'.mp3">'+dlSvg+'تحميل الصوت MP3</a>'
+    + '<button class="dl-link" type="button" data-offline="'+b.id+'">'+dlSvg+'<span>حفظ القصة دون اتصال</span></button>'
+    + '</div>'
+    + '</div></div>'
+    + '<div id="pageSlot">'+pageHtml(b, currentPage)+'</div>'
+    + (currentPage === b.pages.length-1 ? '<div class="the-end">النهاية… نومًا هنيئًا وأحلامًا سعيدة</div>' : '')
+    + '<div class="reader-nav">'
+    + '<button class="nav-btn" type="button" id="prevPage" '+(currentPage===0?'disabled':'')+'>الصفحة السابقة</button>'
+    + '<div class="dots">'+dots+'</div>'
+    + '<button class="nav-btn" type="button" id="nextPage" '+(currentPage===b.pages.length-1?'disabled':'')+'>الصفحة التالية</button>'
+    + '</div>';
+  var prev = document.getElementById('prevPage'), next = document.getElementById('nextPage');
+  if (prev) prev.addEventListener('click', function(){ goPage(currentPage-1); });
+  if (next) next.addEventListener('click', function(){ goPage(currentPage+1); });
+  readerBody.querySelectorAll('[data-page]').forEach(function(d){
+    d.addEventListener('click', function(){ goPage(Number(d.dataset.page)); });
+  });
+  var lb = readerBody.querySelector('[data-listen]');
+  if (lb) lb.addEventListener('click', function(){ playBook(b); });
+  if (window.refreshOfflineButtons) refreshOfflineButtons();
+}
+function goPage(i){
+  if (!currentBook || i < 0 || i >= currentBook.pages.length) return;
+  currentPage = i;
+  renderReader();
+  var slot = document.getElementById('pageSlot');
+  if (slot) slot.scrollIntoView({behavior:'smooth', block:'start'});
+  /* preload next page image */
+  var nx = currentBook.imgs[i+1];
+  if (nx) { var im = new Image(); im.src = nx; }
+}
+function openBook(book){
+  currentBook = book; currentPage = 0;
+  renderReader();
+  reader.classList.add('open');
+  reader.scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+}
+function closeBook(){
+  reader.classList.remove('open');
+  document.body.style.overflow = '';
+  currentBook = null;
+}
+document.getElementById('backBtn').addEventListener('click', closeBook);
+document.addEventListener('keydown', function(e){
+  if (!reader.classList.contains('open')) return;
+  if (e.key === 'Escape') closeBook();
+  if (e.key === 'ArrowLeft') goPage(currentPage+1);
+  if (e.key === 'ArrowRight') goPage(currentPage-1);
+});
+/* swipe between pages */
+var touchX = null;
+reader.addEventListener('touchstart', function(e){ touchX = e.changedTouches[0].clientX; }, {passive:true});
+reader.addEventListener('touchend', function(e){
+  if (touchX === null) return;
+  var dx = e.changedTouches[0].clientX - touchX;
+  if (Math.abs(dx) > 70) goPage(currentPage + (dx > 0 ? 1 : -1));
+  touchX = null;
+}, {passive:true});
+
+/* Audio player */
+var audio = document.getElementById('audio');
+var player = document.getElementById('player');
+var pTitle = document.getElementById('pTitle');
+var pThumb = document.getElementById('pThumb');
+var playIcon = document.getElementById('playIcon');
+var pauseIcon = document.getElementById('pauseIcon');
+var seek = document.getElementById('seek');
+var curTime = document.getElementById('curTime');
+var durTime = document.getElementById('durTime');
+var playingId = null;
+
+function fmtTime(s){
+  if (!isFinite(s)) return '0:00';
+  s = Math.floor(s);
+  return Math.floor(s/60) + ':' + ('0'+(s%60)).slice(-2);
+}
+function playBook(book){
+  if (playingId === book.id && audio.src) {
+    if (audio.paused) audio.play(); else audio.pause();
+    return;
+  }
+  playingId = book.id;
+  audio.src = book.audio;
+  pTitle.textContent = book.title;
+  pThumb.src = book.cover || 'assets/logo.webp';
+  pThumb.alt = 'غلاف قصة ' + book.title;
+  durTime.textContent = fmtTime(book.dur);
+  seek.value = 0; curTime.textContent = '0:00';
+  player.classList.add('open');
+  document.body.classList.add('player-open');
+  audio.play();
+}
+document.getElementById('playBtn').addEventListener('click', function(){
+  if (!audio.src) return;
+  if (audio.paused) audio.play(); else audio.pause();
+});
+document.getElementById('fwdBtn').addEventListener('click', function(){ audio.currentTime = Math.min(audio.duration||0, audio.currentTime+10); });
+document.getElementById('back10Btn').addEventListener('click', function(){ audio.currentTime = Math.max(0, audio.currentTime-10); });
+document.getElementById('closePlayer').addEventListener('click', function(){
+  audio.pause(); audio.removeAttribute('src'); audio.load();
+  playingId = null;
+  player.classList.remove('open');
+  document.body.classList.remove('player-open');
+});
+audio.addEventListener('play', function(){ playIcon.style.display='none'; pauseIcon.style.display=''; });
+audio.addEventListener('pause', function(){ playIcon.style.display=''; pauseIcon.style.display='none'; });
+audio.addEventListener('loadedmetadata', function(){ durTime.textContent = fmtTime(audio.duration); });
+audio.addEventListener('timeupdate', function(){
+  curTime.textContent = fmtTime(audio.currentTime);
+  if (audio.duration) seek.value = (audio.currentTime/audio.duration)*100;
+});
+seek.addEventListener('input', function(){
+  if (audio.duration) audio.currentTime = (Number(seek.value)/100)*audio.duration;
+});
+
+/* Grid actions + surprise */
+grid.addEventListener('click', function(e){
+  var r = e.target.closest('[data-read]');
+  var l = e.target.closest('[data-listen]');
+  if (r) openBook(BOOKS.filter(function(b){return b.id===Number(r.dataset.read);})[0]);
+  if (l) playBook(BOOKS.filter(function(b){return b.id===Number(l.dataset.listen);})[0]);
+});
+document.getElementById('surpriseBtn').addEventListener('click', function(){
+  openBook(BOOKS[Math.floor(Math.random()*BOOKS.length)]);
+});
+
+/* ---------- Toast ---------- */
+var toastEl = document.getElementById('toast'), toastTimer = null;
+function toast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 4200);
+}
+function bookById(id){ return BOOKS.filter(function(b){ return b.id === Number(id); })[0]; }
+
+/* ---------- Audio stories section ---------- */
+var audioList = document.getElementById('audioList');
+var audioMore = document.getElementById('audioMore');
+var audioExpanded = false;
+function renderAudioList(){
+  var list = audioExpanded ? BOOKS : BOOKS.slice(0, 6);
+  audioList.innerHTML = list.map(function(b){
+    return '<div class="audio-row">'
+      + '<img src="'+(b.cover || 'assets/logo.webp')+'" alt="" loading="lazy" />'
+      + '<div class="a-info"><div class="a-title">'+esc(b.title)+'</div>'
+      + '<div class="a-meta">'+esc(b.topic)+' · من '+arNum(b.ageMin)+' إلى '+arNum(b.ageMax)+' سنوات · '+fmtDur(b.dur)+'</div></div>'
+      + '<a class="a-dl" href="'+b.audio+'" download="lino-story-'+b.id+'.mp3" aria-label="تحميل صوت قصة '+esc(b.title)+' MP3">'+dlSvg+'</a>'
+      + '<button class="a-play" type="button" data-listen="'+b.id+'" aria-label="استمع إلى قصة '+esc(b.title)+'">'+playSvg+'</button>'
+      + '</div>';
+  }).join('');
+  audioMore.textContent = audioExpanded ? 'عرض قصص صوتية أقل' : 'عرض كل القصص الصوتية (١٨)';
+}
+audioMore.addEventListener('click', function(){ audioExpanded = !audioExpanded; renderAudioList(); });
+audioList.addEventListener('click', function(e){
+  var l = e.target.closest('[data-listen]');
+  if (l) playBook(bookById(l.dataset.listen));
+});
+
+/* ---------- Bundles ---------- */
+var BUNDLES = [
+  { name:'باقة قبل النوم', ids:[5,11,12,14], desc:'حكايات هادئة قبل النوم: القمر الصغير، ليلى والذئب، الأميرة النائمة وسندريلا.' },
+  { name:'باقة الحكايات المشهورة', ids:[9,10,13,15], desc:'علاء الدين وعلي بابا والقط ذو الحذاء وبياض الثلج — الحكايات التي يعرفها كل طفل.' },
+  { name:'باقة المغامرات والفضاء', ids:[2,4,16,17], desc:'خريطة تُرسم وحدها، رحلة إلى محطة القمر، شجرة فاصوليا عملاقة وسندباد.' },
+  { name:'باقة الصغار والقيم', ids:[3,6,7,18], desc:'الأرنبة رورو، ردّ الأمانة، قطرة ندى والأرنب والسلحفاة — قيم وتعليم للصغار.' }
+];
+var bundleGrid = document.getElementById('bundleGrid');
+var bundleBanner = document.getElementById('bundleBanner');
+function renderBundles(){
+  bundleGrid.innerHTML = BUNDLES.map(function(bundle, i){
+    var books = bundle.ids.map(bookById);
+    var totalDur = books.reduce(function(sum,b){ return sum + b.dur; }, 0);
+    var ageMin = Math.min.apply(null, books.map(function(b){ return b.ageMin; }));
+    var ageMax = Math.max.apply(null, books.map(function(b){ return b.ageMax; }));
+    return '<article class="bundle">'
+      + '<div class="bundle-collage">' + books.map(function(b){
+          return '<img src="'+(b.cover || 'assets/logo.webp')+'" alt="غلاف قصة '+esc(b.title)+'" loading="lazy" />';
+        }).join('') + '</div>'
+      + '<div class="bundle-body"><h3>'+esc(bundle.name)+'</h3>'
+      + '<div class="meta"><span class="m-age">من '+arNum(ageMin)+' إلى '+arNum(ageMax)+' سنوات</span>'
+      + '<span class="m-topic">'+arNum(books.length)+' قصص</span>'
+      + '<span class="m-dur">'+fmtDur(totalDur)+' استماع</span></div>'
+      + '<p>'+esc(bundle.desc)+'</p>'
+      + '<div class="bundle-actions">'
+      + '<button class="btn btn-primary" type="button" data-bundle="'+i+'">عرض قصص الباقة</button>'
+      + '<button class="btn btn-listen" type="button" data-bundle-save="'+i+'">'+dlSvg+'حفظ الباقة دون اتصال</button>'
+      + '</div></div></article>';
+  }).join('');
+}
+function clearBundle(rerender){
+  if (!state.bundle) return;
+  state.bundle = null; state.bundleName = '';
+  bundleBanner.innerHTML = '';
+  if (rerender) renderGrid();
+}
+function showBundle(bundle){
+  state.bundle = bundle.ids.slice();
+  state.bundleName = bundle.name;
+  bundleBanner.innerHTML = '<div class="bundle-banner"><span>تعرض الآن: '+esc(bundle.name)+' ('+arNum(bundle.ids.length)+' قصص)</span>'
+    + '<button type="button" id="clearBundleBtn">عرض كل المكتبة</button></div>';
+  document.getElementById('clearBundleBtn').addEventListener('click', function(){ clearBundle(true); });
+  renderGrid();
+  document.getElementById('library').scrollIntoView({ behavior:'smooth', block:'start' });
+}
+bundleGrid.addEventListener('click', function(e){
+  var show = e.target.closest('[data-bundle]');
+  var save = e.target.closest('[data-bundle-save]');
+  if (show) showBundle(BUNDLES[Number(show.dataset.bundle)]);
+  if (save) saveBundleOffline(BUNDLES[Number(save.dataset.bundleSave)], save);
+});
+
+/* ---------- Save books for offline (Cache API) ---------- */
+var BOOK_CACHE = 'lino-books-v1';
+function bookUrls(b){
+  var urls = [];
+  if (b.cover) urls.push(b.cover);
+  (b.imgs || []).forEach(function(u){ if (u) urls.push(u); });
+  if (b.audio) urls.push(b.audio);
+  return urls;
+}
+function saveBookOffline(b){
+  if (!('caches' in window)) return Promise.reject(new Error('no-cache'));
+  return caches.open(BOOK_CACHE).then(function(cache){
+    return Promise.all(bookUrls(b).map(function(url){
+      return cache.match(url).then(function(hit){
+        if (hit) return;
+        return fetch(url).then(function(res){
+          if (!res.ok) throw new Error(url);
+          return cache.put(url, res);
+        });
+      });
+    }));
+  });
+}
+function markSaved(btn, saved){
+  btn.classList.toggle('saved', !!saved);
+  var label = btn.querySelector('span');
+  if (label) label.textContent = saved ? 'محفوظة دون اتصال ✓' : 'حفظ دون اتصال';
+}
+function refreshOfflineButtons(){
+  if (!('caches' in window)) return;
+  caches.open(BOOK_CACHE).then(function(cache){
+    document.querySelectorAll('[data-offline]').forEach(function(btn){
+      var b = bookById(btn.dataset.offline);
+      if (!b) return;
+      cache.match(b.audio).then(function(hit){ markSaved(btn, !!hit); });
+    });
+  }).catch(function(){});
+}
+window.refreshOfflineButtons = refreshOfflineButtons;
+document.addEventListener('click', function(e){
+  var btn = e.target.closest('[data-offline]');
+  if (!btn || btn.disabled) return;
+  var b = bookById(btn.dataset.offline);
+  if (!b) return;
+  btn.disabled = true;
+  var label = btn.querySelector('span');
+  if (label) label.textContent = 'جارٍ الحفظ…';
+  saveBookOffline(b).then(function(){
+    markSaved(btn, true);
+    toast('تم حفظ «' + b.title + '» — ستعمل قراءةً واستماعًا دون اتصال.');
+  }).catch(function(){
+    markSaved(btn, false);
+    toast('تعذّر الحفظ دون اتصال هنا — حمّل ملف الصوت MP3 بدلًا من ذلك.');
+  }).then(function(){ btn.disabled = false; refreshOfflineButtons(); });
+});
+function saveBundleOffline(bundle, btn){
+  if (btn.disabled) return;
+  btn.disabled = true;
+  var original = btn.innerHTML;
+  btn.textContent = 'جارٍ حفظ الباقة…';
+  var chain = Promise.resolve();
+  bundle.ids.forEach(function(id){
+    chain = chain.then(function(){ return saveBookOffline(bookById(id)); });
+  });
+  chain.then(function(){
+    toast('تم حفظ ' + bundle.name + ' كاملة للعمل دون اتصال.');
+    refreshOfflineButtons();
+  }).catch(function(){
+    toast('تعذّر حفظ الباقة دون اتصال هنا — حمّل أصوات القصص MP3 من قسم القصص الصوتية.');
+  }).then(function(){ btn.disabled = false; btn.innerHTML = original; });
+}
+
+/* ---------- Install app (PWA) ---------- */
+var deferredInstall = null;
+var installModal = document.getElementById('installModal');
+var installSteps = document.getElementById('installSteps');
+function isStandalone(){
+  return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+}
+function markInstalled(){
+  document.querySelectorAll('[data-install]').forEach(function(btn){
+    btn.disabled = true;
+    btn.textContent = 'التطبيق مثبّت على جهازك ✓';
+  });
+}
+window.addEventListener('beforeinstallprompt', function(e){
+  e.preventDefault();
+  deferredInstall = e;
+});
+window.addEventListener('appinstalled', function(){
+  deferredInstall = null;
+  markInstalled();
+  toast('تم تثبيت تطبيق لينو ستوري — افتحه من الشاشة الرئيسية.');
+});
+function openInstallHelp(){
+  var ua = navigator.userAgent || '';
+  var steps;
+  if (/iPhone|iPad|iPod/i.test(ua)) {
+    steps = ['افتح هذه الصفحة في متصفح سفاري.', 'دوس زر المشاركة أسفل الشاشة.', 'اختر «إضافة إلى الشاشة الرئيسية».', 'دوس «إضافة» وستظهر أيقونة لينو ستوري على جهازك.'];
+  } else if (/Android/i.test(ua)) {
+    steps = ['افتح هذه الصفحة في متصفح كروم.', 'دوس قائمة النقاط الثلاث أعلى الشاشة.', 'اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».', 'أكّد التثبيت وستظهر أيقونة لينو ستوري على جهازك.'];
+  } else {
+    steps = ['افتح هذه الصفحة في متصفح كروم أو إيدج.', 'ابحث عن أيقونة التثبيت في شريط العنوان، أو افتح قائمة المتصفح.', 'اختر «تثبيت لينو ستوري».', 'سيُفتح التطبيق في نافذته الخاصة بأيقونته وشاشة بدايته.'];
+  }
+  installSteps.innerHTML = steps.map(function(s){ return '<li>'+esc(s)+'</li>'; }).join('');
+  installModal.classList.add('open');
+  document.getElementById('installModalClose').focus();
+}
+document.querySelectorAll('[data-install]').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    if (isStandalone()) { toast('أنت تستخدم تطبيق لينو ستوري الآن.'); return; }
+    if (deferredInstall) {
+      deferredInstall.prompt();
+      deferredInstall.userChoice.then(function(choice){
+        if (choice && choice.outcome === 'accepted') markInstalled();
+        deferredInstall = null;
+      });
+    } else {
+      openInstallHelp();
+    }
+  });
+});
+document.getElementById('installModalClose').addEventListener('click', function(){
+  installModal.classList.remove('open');
+});
+installModal.addEventListener('click', function(e){
+  if (e.target === installModal) installModal.classList.remove('open');
+});
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape') installModal.classList.remove('open');
+});
+if (isStandalone()) markInstalled();
+
+/* Splash screen inside the installed app */
+if (isStandalone()) {
+  var splash = document.getElementById('splash');
+  splash.classList.add('show');
+  var hideSplash = function(){ splash.classList.remove('show'); };
+  splash.addEventListener('click', hideSplash);
+  setTimeout(hideSplash, 1400);
+}
+
+/* Offline service worker: active once sw.js sits next to index.html
+   (GitHub Pages / APK build); silently skipped where it is not served. */
+if ('serviceWorker' in navigator && window.isSecureContext) {
+  window.addEventListener('load', function(){
+    navigator.serviceWorker.register('sw.js').catch(function(){ /* not published yet */ });
+  });
+}
+
+renderAudioList();
+renderBundles();
+renderGrid();
+refreshOfflineButtons();
+</script>
+</body>
+</html>
