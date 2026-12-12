@@ -1,0 +1,36 @@
+/* Lino Story v2 additions: continue reading, share, bedtime queue,
+   sentence highlighting, comprehension questions, privacy. Mobile-first,
+   large touch targets for children. */
+.continue-card{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center;
+  background:linear-gradient(135deg,#fff,var(--violet-soft,#efe9fb));border:2.5px solid #d9c8f2;
+  border-radius:24px;padding:16px;margin:18px 0;box-shadow:0 10px 26px rgba(93,79,163,.14)}
+.continue-card img{width:96px;height:120px;object-fit:cover;border-radius:14px;border:3px solid #fff}
+.continue-card h3{font-size:1.3rem;margin:0 0 4px}
+.continue-card p{margin:0 0 10px;color:var(--dim);font-weight:700}
+.sentence{border-radius:6px;padding:0 2px;transition:background .25s}
+.sentence.now{background:#ffe9a8;box-shadow:0 0 0 2px #ffe9a8}
+.reader.night .sentence.now{background:#6b5a1e;color:#fff;box-shadow:0 0 0 2px #6b5a1e}
+.v2-tools{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.v2-tools .btn{min-height:52px}
+.quiz2{background:#fff;border:2px solid var(--border);border-radius:20px;padding:18px;margin:18px 0}
+.reader.night .quiz2{background:#2a2342}
+.quiz2 h3{margin:0 0 12px;font-size:1.25rem}
+.quiz2 .q{margin:0 0 16px}
+.quiz2 .q p{font-weight:800;margin:0 0 8px}
+.quiz2 .opts{display:grid;gap:8px}
+.quiz2 .opts button{min-height:52px;font:inherit;font-weight:800;text-align:start;
+  background:var(--bg,#fff8f2);border:2px solid var(--border);border-radius:14px;padding:10px 14px;cursor:pointer}
+.quiz2 .opts button.right{background:#dff5df;border-color:#57a65a}
+.quiz2 .opts button.try{background:#fff3d6;border-color:#e8b84b}
+.quiz2 .fb{font-weight:800;margin-top:8px;min-height:1.4em}
+.bedtime-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.privacy-sec{background:#fff;border:2px solid var(--border);border-radius:24px;padding:22px;margin:18px 0}
+.privacy-sec p{line-height:1.9}
+.update-bar{position:fixed;inset-inline:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px));
+  z-index:90;background:#2c2340;color:#fff;border-radius:18px;padding:14px 16px;
+  display:flex;gap:12px;align-items:center;justify-content:space-between;
+  box-shadow:0 14px 34px rgba(0,0,0,.3);font-weight:800}
+.update-bar button{min-height:48px;font:inherit;font-weight:800;border:0;border-radius:12px;
+  background:#ffd97a;color:#4a3200;padding:8px 18px;cursor:pointer}
+@media (max-width:560px){.continue-card{grid-template-columns:76px 1fr}
+  .continue-card img{width:76px;height:96px}}

@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
-<meta name="description" content="لينو ستوري: مكتبة قصص أطفال عربية فيها ١٨ قصة مصوّرة وصوتية و١٠٠ صفحة مرسومة للأعمار من ٣ إلى ١٢ سنة، مولّد قصص باسم طفلك، ألعاب ونجوم، وقراءة واستماع دون اتصال بعد الحفظ." />
+<meta name="description" content="لينو ستوري: مكتبة قصص أطفال عربية فيها ١٨ قصة مصوّرة وصوتية و١٠٠ صفحة مرسومة للأعمار من ٣ إلى ١٢ سنة، اصنع قصتك باسم طفلك، ألعاب ونجوم، وقراءة واستماع دون اتصال بعد الحفظ." />
 <meta name="keywords" content="قصص أطفال, قصص مصورة, قصص صوتية, حكايات قبل النوم, قصص عربية للأطفال, لينو ستوري, سندريلا, سندباد, علاء الدين" />
 <meta name="author" content="لينو ستوري" />
 <meta name="robots" content="index, follow" />
@@ -14,7 +14,7 @@
 <meta property="og:site_name" content="لينو ستوري" />
 <meta property="og:locale" content="ar_EG" />
 <meta property="og:title" content="لينو ستوري — قصص مصوّرة وصوتية للأطفال" />
-<meta property="og:description" content="١٨ قصة مصوّرة وصوتية و١٠٠ صفحة مرسومة للأطفال من ٣ إلى ١٢ سنة، مع مولّد قصص باسم طفلك وألعاب ونجوم." />
+<meta property="og:description" content="١٨ قصة مصوّرة وصوتية و١٠٠ صفحة مرسومة للأطفال من ٣ إلى ١٢ سنة، مع اصنع قصتك باسم طفلك وألعاب ونجوم." />
 <meta property="og:url" content="https://marco1992x-bit.github.io/Lino-store/" />
 <meta property="og:image" content="https://marco1992x-bit.github.io/Lino-store/assets/icon-512.png" />
 <meta property="og:image:width" content="512" />
@@ -520,6 +520,9 @@
     .thinking .wand{animation:none}
   }
 </style>
+<link rel="stylesheet" href="assets/lino-v2.css" />
+<link rel="stylesheet" href="assets/lino-games.css" />
+<link rel="stylesheet" href="assets/lino-coloring.css" />
 </head>
 <body>
 <a class="skip-link" href="#library">تخطَّ إلى مكتبة القصص</a>
@@ -553,10 +556,10 @@
   <section class="hero">
     <div>
       <h1>أهلاً! أنا <span class="hl">لينو</span>…<br />يلا نقرأ ونسمع ونصنع الحكايات</h1>
-      <p class="lead">في مكتبتي ١٨ قصة مصوّرة وصوتية، وأقدر كمان أصنع لك قصة جديدة باسمك بالذكاء الاصطناعي! اقرأ، اسمع، العب، واجمع النجوم والشارات معايا.</p>
+      <p class="lead">في مكتبتي قصص مصوّرة وصوتية، وأقدر كمان أصنع لك قصة جديدة باسمك من اختياراتك! اقرأ، اسمع، العب، واجمع النجوم والشارات معايا.</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="#library">تصفّح المكتبة</a>
-        <a class="btn btn-magic" href="#ai-studio">✨ اصنع قصتي بالذكاء الاصطناعي</a>
+        <a class="btn btn-magic" href="#ai-studio">✨ اصنع قصتي</a>
         <button class="btn btn-install" type="button" data-install>
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M12 18h.01"/></svg>
           ثبّت تطبيق لينو ستوري
@@ -564,8 +567,8 @@
         <button class="btn btn-ghost" id="surpriseBtn" type="button">قصة على ذوقك؟ جرّب حظك</button>
       </div>
       <div class="stats">
-        <div class="stat"><b>١٨</b><span>قصة مصوّرة وصوتية</span></div>
-        <div class="stat"><b>١٠٠</b><span>صفحة مرسومة</span></div>
+        <div class="stat"><b id="statBooks">…</b><span>قصة مصوّرة وصوتية</span></div>
+        <div class="stat"><b id="statPages">…</b><span>صفحة قصة</span></div>
         <div class="stat"><b>٣ – ١٢</b><span>سنة</span></div>
       </div>
     </div>
@@ -586,11 +589,11 @@
     <div class="ai-panel">
       <div class="ai-head">
         <div>
-          <span class="ai-badge">✨ ذكاء اصطناعي × خيال لينو</span>
-          <h2>اصنع قصتك مع لينو AI</h2>
-          <p class="sec-lead">اكتب اسم البطل واختر المكان والصديق والأداة السحرية والدرس، ولينو هتولّد لك قصة مصوّرة جديدة من ٦ صفحات باسمك — تقرأها، تسمعها بصوت، وتنزّلها على جهازك.</p>
+          <span class="ai-badge">✨ خيال لينو × اختياراتك</span>
+          <h2>اصنع قصتك مع لينو</h2>
+          <p class="sec-lead">اكتب اسم البطل واختر المكان والصديق والأداة السحرية والدرس، ولينو هتركّب لك قصة مصوّرة جديدة من ٦ صفحات باسمك — تقرأها، تسمعها بصوت، وتنزّلها على جهازك.</p>
           <div class="ai-actions">
-            <button class="btn btn-magic" type="button" id="aiGenerateTop">🪄 ولّد قصتي الآن</button>
+            <button class="btn btn-magic" type="button" id="aiGenerateTop">🪄 اصنع قصتي الآن</button>
             <button class="btn btn-on-dark" type="button" id="aiSurprise">🎲 اختر لي على ذوقك</button>
           </div>
         </div>
@@ -598,6 +601,7 @@
       </div>
       <form class="ai-form" id="aiForm">
         <div class="ai-field"><label for="aiName">اسم البطل أو البطلة</label><input id="aiName" type="text" maxlength="24" placeholder="مثال: لين، عمر، نور…" autocomplete="off" /></div>
+        <div class="ai-field"><label for="aiGender">البطل ولد أم بنت؟</label><select id="aiGender"><option value="girl" selected>بنت</option><option value="boy">ولد</option></select></div>
         <div class="ai-field"><label for="aiAge">العمر</label><select id="aiAge"><option value="4">٤ سنوات</option><option value="6" selected>٦ سنوات</option><option value="8">٨ سنوات</option><option value="10">١٠ سنوات</option></select></div>
         <div class="ai-field"><label for="aiHero">من البطل؟</label><select id="aiHero"><option value="lino">لينو بالجاكيت الوردي</option><option value="child">أنا البطل بنفسي</option><option value="rabbit">أرنب شجاع</option><option value="astronaut">رائد فضاء صغير</option><option value="princess">أميرة ذكية</option><option value="dragon">تنين لطيف</option></select></div>
         <div class="ai-field"><label for="aiPlace">مكان المغامرة</label><select id="aiPlace"><option value="castle">قلعة فوق السحاب</option><option value="forest">غابة تتكلم فيها الأشجار</option><option value="sea">جزيرة وسفينة عجيبة</option><option value="moon">محطة القمر</option><option value="desert">واحة وسفينة رمال</option><option value="garden">حديقة تنمو فيها الكلمات</option></select></div>
@@ -608,7 +612,7 @@
         <div class="ai-field"><label for="aiIdea">فكرة من عندك (اختياري)</label><input id="aiIdea" type="text" maxlength="80" placeholder="مثال: يبحث عن كنز مخبأ تحت الشجرة" autocomplete="off" /></div>
       </form>
       <div class="ai-actions">
-        <button class="btn btn-magic" type="button" id="aiGenerate">🪄 ولّد القصة</button>
+        <button class="btn btn-magic" type="button" id="aiGenerate">🪄 اصنع القصة</button>
       </div>
       <div class="ai-output" id="aiOutput" aria-live="polite"></div>
     </div>
@@ -620,7 +624,7 @@
       <div class="audio-banner"><img src="assets/lino-reading.webp" alt="لينو تقرأ وتستمع إلى قصة قبل النوم تحت الهلال والنجوم" loading="lazy" /></div>
       <p class="sec-lead">كل قصة في المكتبة لها صوت يرويها. دوس زر التشغيل واستمع فورًا، أو حمّل ملف الصوت MP3 على جهازك واسمعه في أي وقت حتى دون اتصال.</p>
       <div class="audio-list" id="audioList"></div>
-      <button class="btn btn-primary audio-more" id="audioMore" type="button">عرض كل القصص الصوتية (١٨)</button>
+      <button class="btn btn-primary audio-more" id="audioMore" type="button">عرض كل القصص الصوتية</button>
     </div>
   </section>
 
@@ -683,7 +687,7 @@
         <div class="parent-grid">
           <div class="parent-tip"><h3>👨‍👩‍👧 ركن الأهل</h3><p>اسألوا طفلكم بعد القصة: ما أكثر مشهد أعجبك؟ وستجدون سؤالًا جاهزًا في نهاية كل قصة.</p></div>
           <div class="parent-tip"><h3>🌙 قبل النوم</h3><p>فعّلوا الوضع الليلي داخل القصة، واضبطوا مؤقّت النوم في مشغّل الصوت ليتوقف وحده.</p></div>
-          <div class="parent-tip"><h3>✨ قصة باسم طفلكم</h3><p>جرّبوا مولّد لينو AI: قصة جديدة باسم البطل الصغير، تُقرأ وتُسمَع وتُنزَّل على الجهاز.</p></div>
+          <div class="parent-tip"><h3>✨ قصة باسم طفلكم</h3><p>جرّبوا «اصنع قصتك»: قصة جديدة باسم البطل الصغير، تُقرأ وتُسمَع وتُنزَّل على الجهاز.</p></div>
         </div>
       </div>
       <div class="install-card" id="install">
@@ -708,7 +712,7 @@
   <div class="display">لينو ستوري</div>
   <div>قصص مصوّرة وصوتية للأطفال — قراءة واستماع في أي وقت</div>
   <nav aria-label="روابط سريعة">
-    <a href="#ai-studio">اصنع قصة AI</a>
+    <a href="#ai-studio">اصنع قصتك</a>
     <a href="#audio">القصص الصوتية</a>
     <a href="#play">العب واكسب</a>
     <a href="#bundles">الباقات</a>
@@ -1145,7 +1149,7 @@ function renderAudioList(){
       + '<button class="a-play" type="button" data-listen="'+b.id+'" aria-label="استمع إلى قصة '+esc(b.title)+'">'+playSvg+'</button>'
       + '</div>';
   }).join('');
-  audioMore.textContent = audioExpanded ? 'عرض قصص صوتية أقل' : 'عرض كل القصص الصوتية (١٨)';
+  audioMore.textContent = audioExpanded ? 'عرض قصص صوتية أقل' : 'عرض كل القصص الصوتية';
 }
 audioMore.addEventListener('click', function(){ audioExpanded = !audioExpanded; renderAudioList(); });
 audioList.addEventListener('click', function(e){
@@ -1363,7 +1367,7 @@ var BADGES = [
   { key:'read', ico:'📖', name:'القارئ الصغير', desc:'افتح أول قصة' },
   { key:'listen', ico:'🎧', name:'المستمع النشيط', desc:'شغّل قصة صوتية' },
   { key:'fav', ico:'❤️', name:'القلب المحب', desc:'اختر قصة مفضلة' },
-  { key:'ai', ico:'🪄', name:'صانع الحكايات', desc:'ولّد قصتك بالذكاء الاصطناعي' },
+  { key:'ai', ico:'🪄', name:'صانع الحكايات', desc:'اصنع قصتك بنفسك' },
   { key:'memory', ico:'🧠', name:'ذاكرة الأبطال', desc:'أكمل لعبة الذاكرة' },
   { key:'quiz', ico:'💬', name:'المفكّر الصغير', desc:'أجب عن سؤال نهاية القصة' }
 ];
@@ -1594,12 +1598,12 @@ var AI_MAGIC = {
   book:'الكتاب المتكلم الذي يقلب صفحاته بنفسه'
 };
 var AI_LESSONS = {
-  courage:{ name:'الشجاعة', line:'تعلّم أن الشجاعة ليست ألا نخاف، بل أن نمضي قدمًا ونحن خائفون قليلًا، وقلبنا مليء بالأمل.' },
-  kindness:{ name:'اللطف', line:'اكتشف أن كلمة لطيفة واحدة قد تفتح بابًا لا تفتحه أقوى المفاتيح، وأن مساعدة الآخرين تجعل الفرح أكبر.' },
-  honesty:{ name:'الصدق والأمانة', line:'فهم أن الصدق نورٌ يدلّ صاحبه على الطريق، وأن الأمانة كنز لا يصدأ أبدًا.' },
-  patience:{ name:'الصبر والمثابرة', line:'عرف أن الأشياء الجميلة تحتاج وقتًا، وأن من يثابر خطوة بعد خطوة يصل مهما طال الطريق.' },
-  friendship:{ name:'الصداقة', line:'أدرك أن الصديق الحقيقي هو من يمشي بجانبك في الفرح والتعب، وأن الأصدقاء معًا أقوى من أي عاصفة.' },
-  curiosity:{ name:'حب الاستكشاف', line:'تعلّم أن كل سؤال بابٌ جديد، وأن من يسأل ويجرّب يكتشف عوالم لم يرها أحد قبله.' }
+  courage:{ name:'الشجاعة', line:'الشجاعة ليست ألا نخاف، بل أن نمضي قدمًا ونحن خائفون قليلًا، وقلبنا مليء بالأمل.' },
+  kindness:{ name:'اللطف', line:'كلمة لطيفة واحدة قد تفتح بابًا لا تفتحه أقوى المفاتيح، وأن مساعدة الآخرين تجعل الفرح أكبر.' },
+  honesty:{ name:'الصدق والأمانة', line:'الصدق نورٌ يدلّ صاحبه على الطريق، وأن الأمانة كنز لا يصدأ أبدًا.' },
+  patience:{ name:'الصبر والمثابرة', line:'الأشياء الجميلة تحتاج وقتًا، وأن من يثابر خطوة بعد خطوة يصل مهما طال الطريق.' },
+  friendship:{ name:'الصداقة', line:'الصديق الحقيقي هو من يمشي بجانبك في الفرح والتعب، وأن الأصدقاء معًا أقوى من أي عاصفة.' },
+  curiosity:{ name:'حب الاستكشاف', line:'كل سؤال بابٌ جديد، وأن من يسأل ويجرّب يكتشف عوالم لم يرها أحد قبله.' }
 };
 var aiSeed = 1, lastAiStory = null;
 function aiRand(){ aiSeed = (aiSeed*9301 + 49297) % 233280; return aiSeed/233280; }
@@ -1608,6 +1612,7 @@ function aiPick(arr){ return arr[Math.floor(aiRand()*arr.length)]; }
 function generateAiStory(){
   var name = document.getElementById('aiName').value.trim() || 'لينو';
   var age = document.getElementById('aiAge').value;
+  var girl = document.getElementById('aiGender').value !== 'boy';
   var heroKey = document.getElementById('aiHero').value;
   var place = AI_PLACES[document.getElementById('aiPlace').value];
   var friend = AI_FRIENDS[document.getElementById('aiFriend').value];
@@ -1616,8 +1621,13 @@ function generateAiStory(){
   var mood = document.getElementById('aiMood').value;
   var idea = document.getElementById('aiIdea').value.trim();
   aiSeed = Math.floor(Math.random()*100000) + 7;
-  var heroDesc = heroKey === 'child' ? name + '، البطل الصغير ذو القلب الكبير'
-    : (heroKey === 'lino' && name !== 'لينو' ? AI_HEROES.lino + ' وصديقها ' + name : AI_HEROES[heroKey] + ' ' + name);
+  /* Gender-correct Arabic forms for the hero throughout the story. */
+  var G = girl
+    ? { hero:'بطلة', lives:'تعيش', ageOf:'عمرها', loves:'تحب', she:'هي', said:'قالت', smiled:'ابتسمت', went:'تقدّمت', helped:'ساعدت', tired:'تعبت', gaveUp:'استسلمت', sat:'جلست', closed:'أغمضت', brave:'شجاعة', alone:'وحدها', can:'تستطيع', friendOf:'صديقتها', dream:'حلمها', learned:'تعلّمت', found:'وجدت', asked:'سألت', ran:'ركضت', carried:'حملت', opened:'فتحت' }
+    : { hero:'بطل', lives:'يعيش', ageOf:'عمره', loves:'يحب', she:'هو', said:'قال', smiled:'ابتسم', went:'تقدّم', helped:'ساعد', tired:'تعب', gaveUp:'استسلم', sat:'جلس', closed:'أغمض', brave:'شجاع', alone:'وحده', can:'يستطيع', friendOf:'صديقه', dream:'حلمه', learned:'تعلّم', found:'وجد', asked:'سأل', ran:'ركض', carried:'حمل', opened:'فتح' };
+  var heroDesc = heroKey === 'child' ? name + '، ' + (girl ? 'البطلة الصغيرة ذات القلب الكبير' : 'البطل الصغير ذو القلب الكبير')
+    : (heroKey === 'lino' ? AI_HEROES.lino + (name !== 'لينو' ? ' و' + G.friendOf + ' ' + name : '')
+    : AI_HEROES[heroKey] + ' ' + name);
   var title = aiPick([
     name + ' وسرّ ' + place.name,
     'مغامرة ' + name + ' في ' + place.name,
@@ -1628,34 +1638,46 @@ function generateAiStory(){
     : mood === 'funny' ? 'ومنذ اللحظة الأولى، كان الضحك يسبق الجميع بخطوة!'
     : 'وكان قلب المغامرة يدقّ بسرعة: تُرى ماذا سيحدث بعد قليل؟';
   var ideaLine = idea ? 'وكان في بال ' + name + ' حلمٌ خاص: ' + idea + '. ' : '';
+  var plot = Math.floor(aiRand()*3);
+  var middle, climax;
+  if (plot === 0) {
+    middle = 'في الطريق قابلت خطواتُ ' + name + ' صديقًا جديدًا: ' + friend + '. ' + G.said + ' ' + name + ': «هل تساعدني؟» فأجاب الصديق: «أنا أعرف نصف الطريق، وأنت تعرف النصف الآخر، ومعًا سنصل!»';
+    climax = 'وعند أصعب لحظة، ' + (girl?'أخرجت':'أخرج') + ' ' + name + ' ' + magic + '، فلمعت الأداة ورسمت في الهواء طريقًا من النجوم يقود إلى الحل. لكن السحر وحده لم يكن كافيًا؛ كان لا بد من قلب ' + G.brave + ' وعقل يفكّر.';
+  } else if (plot === 1) {
+    middle = 'وبينما ' + G.she + ' ' + (girl?'تبحث':'يبحث') + ' عن أول خيط، ' + G.found + ' ' + name + ' أثرًا صغيرًا لم ينتبه له أحد، فتبعه بهدوء حتى قابل ' + friend + '، الذي كان ينتظر من يسأله بلطف.';
+    climax = 'وحين أغلق بابٌ كبير الطريق، لم ' + (girl?'تدفع':'يدفع') + ' ' + name + ' الباب بقوة، بل ' + G.asked + ' و' + G.carried + ' ' + magic + ' إلى النور، فانفتح الباب على مهل كأنه كان ينتظر كلمة طيبة.';
+  } else {
+    middle = 'قرر ' + name + ' أن ' + (girl?'تساعد':'يساعد') + ' أهل المكان واحدًا واحدًا، وفي كل مرة كان يقترب من السرّ خطوة. وهناك ظهر ' + friend + ' و' + G.said + ' ' + name + ': «من يساعد غيره، يجد من يساعده».';
+    climax = 'وفي اللحظة الأخيرة، ' + G.ran + ' ' + name + ' و' + G.opened + ' الطريق بـ' + magic + '، لكن الذي أنقذ المكان حقًّا لم يكن السحر، بل ما تمّ بقلب ' + name + ' طوال الطريق.';
+  }
   var pages = [
-    'كان يا ما كان، في ' + place.name + '، يعيش ' + heroDesc + '، عمره ' + arNum(age) + ' سنوات ويحب الحكايات أكثر من أي شيء. ' + place.open + ' ' + moodLine,
-    place.trouble + ' نظر الجميع إلى ' + name + ' وقالوا: «أنت وحدك تستطيع المساعدة!» فابتسم ' + name + ' رغم أن قلبه كان يدقّ بسرعة. ' + ideaLine,
-    'في الطريق قابل ' + name + ' صديقًا جديدًا: ' + friend + '. قال الصديق: «أنا أعرف نصف الطريق، وأنت تعرف النصف الآخر، ومعًا سنصل!» وهكذا بدأت الصداقة التي غيّرت كل شيء.',
-    'وعند أصعب لحظة، أخرج ' + name + ' ' + magic + '. ' + aiPick([
-        'لمعت الأداة السحرية ورسمت في الهواء طريقًا من النجوم يقود إلى الحل.',
-        'اهتزّت الأداة السحرية بلطف وهمست: «جرّب مرة أخرى، أنت قريب جدًّا!»',
-        'توهّجت الأداة السحرية فظهر باب صغير لم يره أحد من قبل.'
-      ]) + ' لكن السحر وحده لم يكن كافيًا؛ كان لا بد من قلب شجاع وعقل يفكّر.',
-    'تقدّم ' + name + ' خطوة… ثم خطوة أخرى، وساعد صديقه حين تعب، ولم يستسلم حين بدا الطريق طويلًا. وفجأة، عاد النور واللون والضحك إلى ' + place.name + '، وهتف الجميع: «نجح ' + name + '! نجح البطل!»',
-    'وفي نهاية اليوم، جلس ' + name + ' مع صديقه تحت النجوم وقال: «' + lesson.line + '» ثم أغمض عينيه مبتسمًا، لأن أجمل الحكايات هي التي نعيشها بقلوبنا. النهاية… ونومًا هنيئًا يا ' + name + '.'
+    'كان يا ما كان، في ' + place.name + '، ' + G.lives + ' ' + heroDesc + '، ' + G.ageOf + ' ' + arNum(age) + ' سنوات و' + G.loves + ' الحكايات أكثر من أي شيء. ' + place.open + ' ' + moodLine,
+    place.trouble + ' نظر الجميع إلى ' + name + ' وقالوا: «أنت ' + G.alone + ' ' + G.can + ' المساعدة!» ف' + G.smiled + ' ' + name + ' رغم أن القلب كان يدقّ بسرعة. ' + ideaLine,
+    middle,
+    climax,
+    G.went + ' ' + name + ' خطوة… ثم خطوة أخرى، و' + G.helped + ' الصديق حين تعب، ولم ' + G.gaveUp + ' حين بدا الطريق طويلًا. وفجأة، عاد النور واللون والضحك إلى ' + place.name + '، وهتف الجميع فرحًا.',
+    'وفي نهاية اليوم، ' + G.sat + ' ' + name + ' مع صديقه تحت النجوم و' + G.said + ': «' + lesson.line + '» ثم ' + G.closed + ' العينين بابتسامة، لأن أجمل الحكايات هي التي نعيشها بقلوبنا. النهاية.'
   ];
   lastAiStory = { title:title, name:name, pages:pages, lesson:lesson.name, place:place.name };
   var out = document.getElementById('aiOutput');
-  out.innerHTML = '<div class="thinking"><span class="wand">🪄</span><br>لينو بتولّد قصتك بالذكاء الاصطناعي… بتختار الأبطال وترسم الصفحات</div>';
+  out.innerHTML = '<div class="thinking"><span class="wand">🪄</span><br>لينو بتركّب قصتك من اختياراتك… بتختار الأبطال والصفحات</div>';
   setTimeout(function(){
     out.innerHTML = '<article class="ai-story"><h3>' + esc(title) + '</h3>'
-      + '<div class="byline">قصة جديدة من لينو AI لبطلنا ' + esc(name) + ' · درسها: ' + esc(lesson.name) + '</div>'
+      + '<div class="byline">قصة جديدة من «اصنع قصتك» لـ' + esc(name) + ' · درسها: ' + esc(lesson.name) + '</div>'
       + pages.map(function(pg, i){
           return '<div class="ai-page"><img src="' + place.imgs[i % place.imgs.length] + '" alt="رسمة الصفحة ' + arNum(i+1) + ' من قصة ' + esc(title) + '" loading="lazy">'
             + '<div><span class="pnum">الصفحة ' + arNum(i+1) + ' من ' + arNum(pages.length) + '</span><p>' + esc(pg) + '</p></div></div>';
         }).join('')
       + '<div class="ai-story-actions">'
-      + '<button class="btn btn-primary" type="button" id="aiListen">🔊 اسمع القصة بصوت لينو</button>'
+      + '<button class="btn btn-primary" type="button" id="aiListen">🔊 اسمع القصة بصوت الجهاز</button>'
+      + '<button class="btn btn-ghost" type="button" id="aiStopListen">⏹️ أوقف القراءة</button>'
       + '<button class="btn btn-ghost" type="button" id="aiDownload">⬇️ نزّل القصة</button>'
       + '<button class="btn btn-ghost" type="button" id="aiAgain">🪄 نسخة أخرى</button></div></article>';
     document.getElementById('aiListen').addEventListener('click', function(){
       speakText(title + '. ' + pages.join(' '));
+    });
+    document.getElementById('aiStopListen').addEventListener('click', function(){
+      if ('speechSynthesis' in window) speechSynthesis.cancel();
     });
     document.getElementById('aiDownload').addEventListener('click', downloadAiStory);
     document.getElementById('aiAgain').addEventListener('click', generateAiStory);
@@ -1665,7 +1687,7 @@ function generateAiStory(){
 }
 function downloadAiStory(){
   if (!lastAiStory) return;
-  var text = lastAiStory.title + '\nقصة من لينو ستوري — لينو AI\n\n'
+  var text = lastAiStory.title + '\nقصة من لينو ستوري — اصنع قصتك\n\n'
     + lastAiStory.pages.map(function(pg,i){ return 'الصفحة ' + (i+1) + ':\n' + pg; }).join('\n\n')
     + '\n\nدرس القصة: ' + lastAiStory.lesson;
   var blob = new Blob([text], { type:'text/plain;charset=utf-8' });
@@ -1684,7 +1706,7 @@ document.getElementById('aiSurprise').addEventListener('click', function(){
     var sel = document.getElementById(id);
     sel.selectedIndex = Math.floor(Math.random()*sel.options.length);
   });
-  toast('لينو اختارت لك مغامرة على ذوقها 🎲 دوس «ولّد القصة»');
+  toast('لينو اختارت لك مغامرة على ذوقها 🎲 دوس «اصنع القصة»');
   generateAiStory();
 });
 
@@ -1739,5 +1761,9 @@ refreshOfflineButtons();
   });
 })();
 </script>
+<script src="assets/lino-v2.js" defer></script>
+<script src="assets/lino-games.js" defer></script>
+<script src="assets/lino-coloring-pack.js" defer></script>
+<script src="assets/lino-coloring.js" defer></script>
 </body>
 </html>
