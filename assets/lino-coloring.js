@@ -1,13 +1,9 @@
-/* Lino Story — phase 4: coloring studio ENGINE.
-   Plates come from lino-coloring-pack.js: the 124-page, 8-section original
-   pack ported from the main Lino store (touch coloring, save image/PDF,
-   download page/section/full pack as A4 PDF).
-   We deliberately do NOT auto-trace story images into fake outlines and do
-   NOT present primitive shapes as finished book plates. When real plates are
-   drawn, drop the files in assets/coloring/ and set each plate's src
-   (SVG/PNG/WebP, clean closed black lines on white/transparent) — the studio
-   picks them up with no other code change. A clearly-labelled test plate is
-   included only so the tools can be tried today.
+/* Lino Story — coloring studio: 24 story-scene plates drawn with an image
+   generator (clean closed black lines on white), approved from 3 samples by
+   the store owner. The rejected geometric 124-page pack
+   (lino-coloring-pack.js) is NOT loaded. Tools: leak-proof bucket fill,
+   brush/pencil/eraser, gradients, stickers, undo/redo, pinch zoom,
+   autosave, PNG/PDF download and A4 print. 3 detail levels by age.
    No ads/tracking/network. Autosave is localStorage only (lino2_ keys). */
 (function () {
   'use strict';
@@ -31,55 +27,55 @@
      Full illustrator briefs live in docs/games-coloring-notes.md */
   var DEFAULT_PLATES = [
     /* level 1 — big simple areas */
-    { id: 'c01', level: 1, story: 'لينو', title: 'لينو تلوّح لك', src: null,
+    { id: 'c01', level: 1, story: 'لينو', title: 'لينو تلوّح لك', src: 'assets/coloring/c01-lino-book.webp',
       desc: 'لينو بشعرها الداكن المفروق من المنتصف وجاكيتها الوردي المنتفخ، تلوّح بيد وتمسك كتابًا بالأخرى.' },
-    { id: 'c02', level: 1, story: 'الأرنبة رورو والجزرة العملاقة', title: 'رورو والجزرة العملاقة', src: null,
+    { id: 'c02', level: 1, story: 'الأرنبة رورو والجزرة العملاقة', title: 'رورو والجزرة العملاقة', src: 'assets/coloring/c02-roro-carrot.webp',
       desc: 'الأرنبة رورو بجانب جزرة أطول منها، وأصدقاؤها يشدّونها معًا.' },
-    { id: 'c03', level: 1, story: 'القمر الصغير يتعلم النوم', title: 'القمر الصغير ينام', src: null,
+    { id: 'c03', level: 1, story: 'القمر الصغير يتعلم النوم', title: 'القمر الصغير ينام', src: 'assets/coloring/c03-little-moon.webp',
       desc: 'قمر صغير مبتسم بعينين ناعستين فوق سحابة، وحوله نجوم كبيرة.' },
-    { id: 'c04', level: 1, story: 'الأرنب والسلحفاة', title: 'الأرنب والسلحفاة صديقان', src: null,
+    { id: 'c04', level: 1, story: 'الأرنب والسلحفاة', title: 'الأرنب والسلحفاة صديقان', src: 'assets/coloring/c04-rabbit-tortoise.webp',
       desc: 'الأرنب والسلحفاة يتصافحان عند خط النهاية تحت شجرة.' },
-    { id: 'c05', level: 1, story: 'ليلى والذئب', title: 'ليلى في طريق الغابة', src: null,
+    { id: 'c05', level: 1, story: 'ليلى والذئب', title: 'ليلى في طريق الغابة', src: 'assets/coloring/c05-layla-forest.webp',
       desc: 'ليلى بسلتها تمشي بين أشجار كبيرة وزهور، من دون الذئب — مشهد آمن للصغار.' },
-    { id: 'c06', level: 1, story: 'سندريلا', title: 'حذاء سندريلا الزجاجي', src: null,
+    { id: 'c06', level: 1, story: 'سندريلا', title: 'حذاء سندريلا الزجاجي', src: 'assets/coloring/c06-cinderella-shoe.webp',
       desc: 'الحذاء الزجاجي اللامع على وسادة، وحوله نجوم وعصا الجنية الطيبة.' },
-    { id: 'c07', level: 1, story: 'لينو', title: 'لينو تقرأ قبل النوم', src: null,
+    { id: 'c07', level: 1, story: 'لينو', title: 'لينو تقرأ قبل النوم', src: 'assets/coloring/c07-lino-bedtime.webp',
       desc: 'لينو في سريرها تقرأ كتابًا كبيرًا، وهلال يطل من النافذة.' },
-    { id: 'c08', level: 1, story: 'قطرة ندى تسافر حول العالم', title: 'قطرة ندى تبتسم', src: null,
+    { id: 'c08', level: 1, story: 'قطرة ندى تسافر حول العالم', title: 'قطرة ندى تبتسم', src: 'assets/coloring/c08-dew-drop.webp',
       desc: 'قطرة ماء بوجه مبتسم تقفز فوق ورقة شجر كبيرة.' },
     /* level 2 — medium detail */
-    { id: 'c09', level: 2, story: 'علاء الدين والمصباح العجيب', title: 'علاء الدين والمصباح', src: null,
+    { id: 'c09', level: 2, story: 'علاء الدين والمصباح العجيب', title: 'علاء الدين والمصباح', src: 'assets/coloring/c09-aladdin-lamp.webp',
       desc: 'علاء الدين يمسك المصباح الذهبي والدخان يتصاعد منه على شكل نجوم.' },
-    { id: 'c10', level: 2, story: 'سندريلا', title: 'سندريلا والعربة اليقطينية', src: null,
+    { id: 'c10', level: 2, story: 'سندريلا', title: 'سندريلا والعربة اليقطينية', src: 'assets/coloring/c10-cinderella-carriage.webp',
       desc: 'عربة اليقطين الكبيرة بخيولها وسندريلا بفستان الحفلة تنزل الدرج.' },
-    { id: 'c11', level: 2, story: 'القط ذو الحذاء', title: 'القط ذو الحذاء', src: null,
+    { id: 'c11', level: 2, story: 'القط ذو الحذاء', title: 'القط ذو الحذاء', src: 'assets/coloring/c11-puss-boots.webp',
       desc: 'القط بحذائه الطويل وقبعته ذات الريشة ينحني باحترام.' },
-    { id: 'c12', level: 2, story: 'جاك وشجرة الفاصوليا العملاقة', title: 'جاك يتسلق الشجرة', src: null,
+    { id: 'c12', level: 2, story: 'جاك وشجرة الفاصوليا العملاقة', title: 'جاك يتسلق الشجرة', src: 'assets/coloring/c12-jack-beanstalk.webp',
       desc: 'جاك يتسلق ساق الفاصوليا العملاقة بين السحب والطيور.' },
-    { id: 'c13', level: 2, story: 'الأميرة النائمة', title: 'قصر الأميرة النائمة', src: null,
+    { id: 'c13', level: 2, story: 'الأميرة النائمة', title: 'قصر الأميرة النائمة', src: 'assets/coloring/c13-sleeping-palace.webp',
       desc: 'القصر بأبراجه والورود المتسلقة حوله والأميرة في النافذة.' },
-    { id: 'c14', level: 2, story: 'بياض الثلج والأقزام السبعة', title: 'بيت الأقزام السبعة', src: null,
+    { id: 'c14', level: 2, story: 'بياض الثلج والأقزام السبعة', title: 'بيت الأقزام السبعة', src: 'assets/coloring/c14-dwarfs-cottage.webp',
       desc: 'الكوخ الصغير في الغابة والأقزام السبعة عائدون بفوانيسهم.' },
-    { id: 'c15', level: 2, story: 'سليم والخريطة التي تُرسم وحدها', title: 'سليم والخريطة العجيبة', src: null,
+    { id: 'c15', level: 2, story: 'سليم والخريطة التي تُرسم وحدها', title: 'سليم والخريطة العجيبة', src: 'assets/coloring/c15-salim-map.webp',
       desc: 'سليم يفتح خريطة كبيرة ترسم نفسها بخطوط ونجوم وبوصلة.' },
-    { id: 'c16', level: 2, story: 'ليلى تردّ الأمانة', title: 'ليلى تردّ الأمانة', src: null,
+    { id: 'c16', level: 2, story: 'ليلى تردّ الأمانة', title: 'ليلى تردّ الأمانة', src: 'assets/coloring/c16-layla-honesty.webp',
       desc: 'ليلى تعيد المحفظة لصاحبتها العجوز في السوق، ووجوه مبتسمة حولهما.' },
     /* level 3 — fine detail */
-    { id: 'c17', level: 3, story: 'زينة وسفينة الرمال', title: 'سفينة الرمال', src: null,
+    { id: 'c17', level: 3, story: 'زينة وسفينة الرمال', title: 'سفينة الرمال', src: 'assets/coloring/c17-sand-ship.webp',
       desc: 'مقدمة السفينة الخشبية العظيمة تبرز من الكثبان، وزينة وصقرها برق في المقدمة.' },
-    { id: 'c18', level: 3, story: 'زينة وسفينة الرمال', title: 'زينة وإسطرلاب الجد سالم', src: null,
+    { id: 'c18', level: 3, story: 'زينة وسفينة الرمال', title: 'زينة وإسطرلاب الجد سالم', src: 'assets/coloring/c18-zina-astrolabe.webp',
       desc: 'زينة والجد سالم تحت نجوم الصحراء يقرآن الإسطرلاب قرب النخيل.' },
-    { id: 'c19', level: 3, story: 'فارس ورحلة إلى محطة القمر', title: 'فارس في محطة القمر', src: null,
+    { id: 'c19', level: 3, story: 'فارس ورحلة إلى محطة القمر', title: 'فارس في محطة القمر', src: 'assets/coloring/c19-faris-moon-station.webp',
       desc: 'فارس ببدلة الفضاء ينظر من نافذة المحطة إلى الأرض والقمر.' },
-    { id: 'c20', level: 3, story: 'الحديقة التي تنمو فيها الكلمات', title: 'حديقة الكلمات', src: null,
+    { id: 'c20', level: 3, story: 'الحديقة التي تنمو فيها الكلمات', title: 'حديقة الكلمات', src: 'assets/coloring/c20-word-garden.webp',
       desc: 'أشجار أوراقها حروف وكلمات، وطفلة تسقيها من إبريق على شكل كتاب.' },
-    { id: 'c21', level: 3, story: 'سندباد ورحلة الجزيرة العجيبة', title: 'سفينة سندباد', src: null,
+    { id: 'c21', level: 3, story: 'سندباد ورحلة الجزيرة العجيبة', title: 'سفينة سندباد', src: 'assets/coloring/c21-sindbad-ship.webp',
       desc: 'سفينة سندباد بأشرعتها المزخرفة تقترب من جزيرة عجيبة الأشجار.' },
-    { id: 'c22', level: 3, story: 'علي بابا والأربعون لصًّا', title: 'باب المغارة السري', src: null,
+    { id: 'c22', level: 3, story: 'علي بابا والأربعون لصًّا', title: 'باب المغارة السري', src: 'assets/coloring/c22-ali-baba-cave.webp',
       desc: 'باب المغارة الصخري يفتح على كنوز وجرار ذهبية، وعلي بابا وحماره في الخارج.' },
-    { id: 'c23', level: 3, story: 'قطرة ندى تسافر حول العالم', title: 'رحلة قطرة ندى حول العالم', src: null,
+    { id: 'c23', level: 3, story: 'قطرة ندى تسافر حول العالم', title: 'رحلة قطرة ندى حول العالم', src: 'assets/coloring/c23-dew-world.webp',
       desc: 'خريطة عالم مبسطة تتبعها قطرة ندى عبر السحاب والمطر والنهر والبحر.' },
-    { id: 'c24', level: 3, story: 'لينو', title: 'لينو وكل الأصدقاء', src: null,
+    { id: 'c24', level: 3, story: 'لينو', title: 'لينو وكل الأصدقاء', src: 'assets/coloring/c24-lino-friends.webp',
       desc: 'لوحة جماعية ختامية: لينو في المنتصف وحولها أبطال القصص كلهم في المكتبة.' }
   ];
   /* A parent page may pre-define window.LINO_COLORING_PLATES to inject real art. */
@@ -98,7 +94,7 @@
   var STICKERS = ['⭐', '💗', '🌸', '🦋', '🌈', '☀️', '🌙', '🍓', '🎈', '🐱', '🌻', '✨'];
   var W = 900, H = 1273; /* A4 ratio, big enough to print, light enough to fill */
 
-  var root = null, studio = null, currentLevel = 0, currentSection = 'all', shownCount = 24;
+  var root = null, studio = null, currentLevel = 0;
   var state = {
     plate: null, tool: 'fill', color: '#f06292', gradient: GRADIENTS[0],
     sticker: '⭐', size: 26, scale: 1, tx: 0, ty: 0,
@@ -112,26 +108,16 @@
     root.className = 'sec lc-sec';
     root.id = 'lino-coloring';
     root.setAttribute('aria-label', 'استوديو تلوين لينو');
-    var ready = PLATES.filter(function (p) { return p.src; }).length;
-    var pack = window.LINO_COLORING_PACK;
-    var sections = pack ? pack.sections : [];
     root.innerHTML =
-      '<h2><span class="bar"></span>🎨 حقيبة تلوين لينو ستوري</h2>' +
-      '<p class="lc-lead">' + arNum(PLATES.length) + ' صفحة رسم وتلوين وأنشطة أصلية مستوحاة من قصص لينو، في ' +
-      arNum(sections.length) + ' أقسام لأعمار ٣–١٢ سنة. لوّن باللمس بـ' + arNum(18) + ' لونًا، واحفظ رسمتك صورة أو PDF، ' +
-      'أو نزّل صفحة أو قسمًا كاملًا أو الحقيبة كلها PDF بمقاس A4 جاهز للطباعة في البيت.</p>' +
+      '<h2><span class="bar"></span>🎨 كتاب تلوين لينو ستوري</h2>' +
+      '<p class="lc-lead">' + arNum(PLATES.length) + ' لوحة تلوين من مشاهد القصص، بخطوط سوداء نظيفة مغلقة، ' +
+      'في ٣ مستويات تفاصيل حسب العمر (٣–٥، ٦–٨، ٩–١٢ سنة). لوّن باللمس بالدلو والفرشاة والتدرّجات والملصقات، ' +
+      'واحفظ رسمتك صورة أو PDF، أو نزّل لوحة أو الكتاب كله PDF بمقاس A4 جاهز للطباعة في البيت.</p>' +
       '<div class="lc-pack-actions">' +
-        '<button type="button" class="lc-btn lc-btn-primary" id="lcDownloadPack">⬇️ تنزيل الحقيبة كاملة PDF (' + arNum(PLATES.length) + ' صفحة)</button>' +
+        '<button type="button" class="lc-btn lc-btn-primary" id="lcDownloadPack">⬇️ تنزيل كتاب التلوين كله PDF (' + arNum(PLATES.length) + ' لوحة)</button>' +
         '<span class="lc-save-state" id="lcPackStatus" role="status"></span>' +
       '</div>' +
-      '<div class="lc-filters" role="group" aria-label="أقسام الحقيبة">' +
-        '<button type="button" class="lc-btn" data-lc-section="all" aria-pressed="true">كل الأقسام (' + arNum(PLATES.length) + ')</button>' +
-        sections.map(function (sec) {
-          return '<button type="button" class="lc-btn" data-lc-section="' + sec.id + '" aria-pressed="false">' +
-            esc(sec.name) + ' (' + arNum(sec.count) + ')</button>';
-        }).join('') +
-      '</div>' +
-      '<div class="lc-filters" role="group" aria-label="مستوى التفاصيل">' +
+      '<div class="lc-filters" role="group" aria-label="مستوى التفاصيل حسب العمر">' +
         '<button type="button" class="lc-btn" data-lc-level="0" aria-pressed="true">كل المستويات</button>' +
         [1, 2, 3].map(function (l) {
           return '<button type="button" class="lc-btn" data-lc-level="' + l + '" aria-pressed="false">' + LEVEL_LABELS[l] + '</button>';
@@ -139,7 +125,6 @@
       '</div>' +
       '<div class="lc-section-bar" id="lcSectionBar"></div>' +
       '<div class="lc-grid" id="lcGrid"></div>' +
-      '<div class="lc-pack-actions"><button type="button" class="lc-btn" id="lcMore" hidden>عرض صفحات أكثر</button></div>' +
       '<div class="lc-studio" id="lcStudio" hidden></div>';
     var games = document.getElementById('lino-games');
     var play = document.getElementById('play');
@@ -158,62 +143,100 @@
         renderGrid();
       });
     });
-    root.querySelectorAll('[data-lc-section]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        currentSection = btn.dataset.lcSection; shownCount = 24;
-        root.querySelectorAll('[data-lc-section]').forEach(function (x) {
-          x.setAttribute('aria-pressed', x === btn ? 'true' : 'false');
-        });
-        renderGrid();
-      });
-    });
-    root.querySelector('#lcMore').addEventListener('click', function () { shownCount += 24; renderGrid(); });
     root.querySelector('#lcDownloadPack').addEventListener('click', function () {
-      downloadPages(PLATES, 'lino-coloring-pack-124.pdf', root.querySelector('#lcPackStatus'), this);
+      downloadPages(PLATES, 'lino-coloring-book-24.pdf', root.querySelector('#lcPackStatus'), this);
     });
     renderGrid();
   }
 
-  function packPages(list) {
-    var pack = window.LINO_COLORING_PACK;
-    if (!pack) return [];
-    var ids = {};
-    list.forEach(function (p) { ids[p.id] = true; });
-    return pack.pages.filter(function (p) { return ids[p.id]; });
+  /* Local A4 PDF builder (no libraries, no network): each plate image is
+     drawn on a 900x1273 white canvas, encoded JPEG, embedded full-page. */
+  function buildPdf(jpegs) {
+    var enc = new TextEncoder(), parts = [], offsets = [], len = 0;
+    function push(x) { var b = typeof x === 'string' ? enc.encode(x) : x; parts.push(b); len += b.length; }
+    function obj(n, body) { offsets[n] = len; push(n + ' 0 obj\n'); if (typeof body === 'function') body(); else push(body); push('\nendobj\n'); }
+    push('%PDF-1.4\n');
+    var pageIds = jpegs.map(function (_, i) { return 4 + i * 3; });
+    obj(1, '<< /Type /Catalog /Pages 2 0 R >>');
+    obj(2, '<< /Type /Pages /Kids [' + pageIds.map(function (id) { return id + ' 0 R'; }).join(' ') + '] /Count ' + jpegs.length + ' >>');
+    obj(3, '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>');
+    jpegs.forEach(function (jpeg, i) {
+      var pageId = 4 + i * 3, contentId = pageId + 1, imageId = pageId + 2;
+      obj(pageId, '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im' + i + ' ' + imageId + ' 0 R >> >> /Contents ' + contentId + ' 0 R >>');
+      var content = 'q 595.28 0 0 841.89 0 0 cm /Im' + i + ' Do Q';
+      obj(contentId, '<< /Length ' + content.length + ' >>\nstream\n' + content + '\nendstream');
+      obj(imageId, function () { push('<< /Type /XObject /Subtype /Image /Width 900 /Height 1273 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + jpeg.length + ' >>\nstream\n'); push(jpeg); push('\nendstream'); });
+    });
+    var xref = len, total = 4 + jpegs.length * 3;
+    push('xref\n0 ' + total + '\n0000000000 65535 f \n');
+    for (var n = 1; n < total; n++) push(String(offsets[n]).padStart(10, '0') + ' 00000 n \n');
+    push('trailer\n<< /Size ' + total + ' /Root 1 0 R >>\nstartxref\n' + xref + '\n%%EOF');
+    return new Blob(parts, { type: 'application/pdf' });
+  }
+  function downloadBlob(blob, name) {
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+  }
+  function plateToJpeg(plate) {
+    return new Promise(function (resolve, reject) {
+      var img = new Image();
+      img.onload = function () {
+        var c = document.createElement('canvas'); c.width = W; c.height = H;
+        var ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
+        var scale = Math.min(W / img.naturalWidth, H / img.naturalHeight);
+        var dw = img.naturalWidth * scale, dh = img.naturalHeight * scale;
+        ctx.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
+        c.toBlob(function (b) {
+          if (!b) { reject(new Error('pdf-image')); return; }
+          b.arrayBuffer().then(function (buf) { resolve(new Uint8Array(buf)); });
+        }, 'image/jpeg', 0.88);
+      };
+      img.onerror = function () { reject(new Error('plate-load')); };
+      img.src = plate.src;
+    });
   }
   function downloadPages(list, name, statusNode, btn) {
-    var pack = window.LINO_COLORING_PACK;
-    if (!pack || !list.length) return;
+    var ready = list.filter(function (p) { return p.src; });
+    if (!ready.length) return;
     if (btn) btn.disabled = true;
-    pack.downloadPdf(packPages(list), name, function (done, total) {
-      if (statusNode) statusNode.textContent = 'جارٍ تجهيز PDF… ' + arNum(done) + ' من ' + arNum(total);
-    }).then(function (count) {
-      if (statusNode) statusNode.textContent = '✔ نزّلنا ' + arNum(count) + ' صفحة PDF بمقاس A4';
+    var jpegs = [], i = 0;
+    function next() {
+      if (i >= ready.length) { downloadBlob(buildPdf(jpegs), name); return Promise.resolve(jpegs.length); }
+      if (statusNode) statusNode.textContent = 'جارٍ تجهيز PDF… ' + arNum(i + 1) + ' من ' + arNum(ready.length);
+      return plateToJpeg(ready[i]).then(function (j) { jpegs.push(j); i++; return next(); });
+    }
+    next().then(function (count) {
+      if (statusNode) statusNode.textContent = '✔ نزّلنا ' + arNum(count) + ' لوحة PDF بمقاس A4';
       toast('نزّلنا ملف PDF 🎨');
     }).catch(function () {
-      if (statusNode) statusNode.textContent = 'تعذّر تجهيز PDF على هذا الجهاز — جرّب تنزيل قسم واحد.';
+      if (statusNode) statusNode.textContent = 'تعذّر تجهيز PDF على هذا الجهاز — جرّب تنزيل لوحة واحدة.';
     }).then(function () { if (btn) btn.disabled = false; });
+  }
+  function canvasPdf(canvas, name) {
+    return new Promise(function (resolve) {
+      canvas.toBlob(function (b) {
+        b.arrayBuffer().then(function (buf) {
+          downloadBlob(buildPdf([new Uint8Array(buf)]), name); resolve();
+        });
+      }, 'image/jpeg', 0.9);
+    });
   }
 
   function renderGrid() {
     if (!root) return;
     var grid = root.querySelector('#lcGrid');
-    var list = PLATES.filter(function (p) { return (!currentLevel || p.level === currentLevel) && (currentSection === 'all' || p.section === currentSection); });
+    var list = PLATES.filter(function (p) { return !currentLevel || p.level === currentLevel; });
     var bar = root.querySelector('#lcSectionBar');
-    var pack = window.LINO_COLORING_PACK;
-    var sec = pack && currentSection !== 'all' ? pack.sections.filter(function (x) { return x.id === currentSection; })[0] : null;
-    bar.innerHTML = sec
-      ? '<strong>' + esc(sec.name) + ' — ' + arNum(list.length) + ' صفحة</strong>' +
-        '<button type="button" class="lc-btn lc-btn-primary" id="lcDownloadSection">⬇️ تنزيل القسم كاملًا PDF</button>' +
-        '<span class="lc-save-state" id="lcSectionStatus" role="status"></span>'
-      : '<strong>كل أقسام الحقيبة — ' + arNum(list.length) + ' صفحة</strong>';
-    var dlSec = bar.querySelector('#lcDownloadSection');
-    if (dlSec) dlSec.addEventListener('click', function () {
-      downloadPages(list, 'lino-coloring-' + sec.id + '.pdf', bar.querySelector('#lcSectionStatus'), dlSec);
+    bar.innerHTML = '<strong>' + (currentLevel ? LEVEL_LABELS[currentLevel] : 'كل لوحات الكتاب') +
+      ' — ' + arNum(list.length) + ' لوحة</strong>' +
+      (currentLevel ? '<button type="button" class="lc-btn lc-btn-primary" id="lcDownloadLevel">⬇️ تنزيل هذا المستوى PDF</button>' +
+        '<span class="lc-save-state" id="lcLevelStatus" role="status"></span>' : '');
+    var dlLevel = bar.querySelector('#lcDownloadLevel');
+    if (dlLevel) dlLevel.addEventListener('click', function () {
+      downloadPages(list, 'lino-coloring-level-' + currentLevel + '.pdf', bar.querySelector('#lcLevelStatus'), dlLevel);
     });
-    var more = root.querySelector('#lcMore');
-    if (more) { more.hidden = list.length <= shownCount; more.textContent = 'عرض صفحات أكثر (' + arNum(Math.min(shownCount, list.length)) + ' من ' + arNum(list.length) + ')'; }
-    grid.innerHTML = list.slice(0, shownCount).map(function (p) {
+    grid.innerHTML = list.map(function (p) {
       var saved = false;
       try { saved = !!localStorage.getItem('lino2_coloring_' + p.id); } catch (e) { /* ignore */ }
       return '<article class="lc-card">' +
@@ -225,7 +248,7 @@
         (p.src
           ? '<button type="button" class="lc-btn lc-btn-primary" data-lc-open="' + esc(p.id) + '">' +
             (saved ? '🎨 أكمل تلوينك المحفوظ' : '🎨 لوّن الآن') + '</button>' +
-            '<button type="button" class="lc-btn" data-lc-pdf="' + esc(p.id) + '">⬇️ الصفحة PDF</button>'
+            '<button type="button" class="lc-btn" data-lc-pdf="' + esc(p.id) + '">⬇️ اللوحة PDF</button>'
           : '<span class="lc-soon">قيد الرسم — قريبًا بإذن الله</span>') +
         '</article>';
     }).join('');
@@ -389,11 +412,9 @@
   function openPlate(id) {
     if (!root) buildSection();
     if (!studio.querySelector('#lcBase')) buildStudio();
-    var plate = id === '__test__'
-      ? { id: '__test__', title: 'لوحة تجربة الأدوات (ليست من الكتاب النهائي)', src: null, test: true }
-      : PLATES.filter(function (p) { return p.id === id; })[0];
+    var plate = PLATES.filter(function (p) { return p.id === id; })[0];
     if (!plate) return;
-    if (!plate.test && !plate.src) { toast('هذه اللوحة قيد الرسم 🖌️ جرّب لوحة تجربة الأدوات الآن'); return; }
+    if (!plate.src) { toast('هذه اللوحة قيد الرسم 🖌️'); return; }
     state.plate = plate; state.undo = []; state.redo = [];
     state.tx = 0; state.ty = 0; setZoom(1);
     studio.hidden = false;
@@ -405,10 +426,8 @@
     var ready = function () {
       restoreSaved();
       setTool(state.tool);
-      if (plate.test) setStatus('هذه لوحة تجربة أدوات فقط وليست من الكتاب النهائي. جرّب الدلو والفرشاة والتدرّج والملصقات 🧪');
       studio.scrollIntoView({ behavior: 'smooth', block: 'start' });
     };
-    if (plate.test) { drawTestPlate(lineCtx); ready(); return; }
     var img = new Image();
     img.crossOrigin = 'anonymous';
     img.onload = function () {
@@ -438,51 +457,6 @@
     }
     ctx.putImageData(data, 0, 0);
   }
-  /* Test plate ONLY (labelled in UI + on the sheet). Simple closed outlines
-     so every tool can be exercised before real plates are drawn. */
-  function drawTestPlate(ctx) {
-    ctx.strokeStyle = '#14101c'; ctx.lineWidth = 11; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-    function circle(x, y, r) { ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.stroke(); }
-    /* sun */
-    circle(170, 190, 95);
-    for (var i = 0; i < 8; i++) {
-      var a = i * Math.PI / 4;
-      ctx.beginPath();
-      ctx.moveTo(170 + Math.cos(a) * 120, 190 + Math.sin(a) * 120);
-      ctx.lineTo(170 + Math.cos(a) * 165, 190 + Math.sin(a) * 165);
-      ctx.stroke();
-    }
-    /* balloon */
-    ctx.beginPath(); ctx.ellipse(660, 300, 150, 185, 0, 0, Math.PI * 2); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(630, 478); ctx.lineTo(690, 478); ctx.lineTo(660, 530); ctx.closePath(); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(660, 530); ctx.bezierCurveTo(600, 620, 720, 690, 660, 790); ctx.stroke();
-    /* star */
-    ctx.beginPath();
-    for (var s = 0; s < 10; s++) {
-      var ang = -Math.PI / 2 + s * Math.PI / 5, rad = s % 2 ? 70 : 155;
-      var px = 240 + Math.cos(ang) * rad, py = 640 + Math.sin(ang) * rad;
-      if (s === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-    }
-    ctx.closePath(); ctx.stroke();
-    /* heart */
-    ctx.beginPath();
-    ctx.moveTo(660, 1010);
-    ctx.bezierCurveTo(520, 880, 500, 720, 590, 700);
-    ctx.bezierCurveTo(640, 690, 660, 730, 660, 760);
-    ctx.bezierCurveTo(660, 730, 680, 690, 730, 700);
-    ctx.bezierCurveTo(820, 720, 800, 880, 660, 1010);
-    ctx.stroke();
-    /* flower */
-    for (var p = 0; p < 6; p++) {
-      var pa = p * Math.PI / 3;
-      circle(230 + Math.cos(pa) * 95, 1010 + Math.sin(pa) * 95, 72);
-    }
-    circle(230, 1010, 58);
-    ctx.fillStyle = '#14101c';
-    ctx.font = 'bold 40px sans-serif'; ctx.textAlign = 'center';
-    ctx.fillText('لوحة تجربة الأدوات — ليست من الكتاب النهائي', W / 2, H - 42);
-  }
-
   /* ---------- flood fill (scanline, barrier-aware, threshold) ---------- */
   function hexRgb(hex) {
     var n = parseInt(String(hex).replace('#', ''), 16);
@@ -685,7 +659,7 @@
     restore(state.redo.pop());
     setStatus('أعدنا الخطوة ↪');
   }
-  function saveKey() { return 'lino2_coloring_' + (state.plate.id === '__test__' ? 'test' : state.plate.id); }
+  function saveKey() { return 'lino2_coloring_' + state.plate.id; }
   var saveTimer = null;
   function autosave(now) {
     if (!state.plate) return;
@@ -722,7 +696,7 @@
     return out;
   }
   function maybeAward() {
-    if (!state.plate || state.plate.test) return;
+    if (!state.plate) return;
     try {
       var key = 'lino2_coloring_awarded';
       var done = JSON.parse(localStorage.getItem(key) || '{}');
@@ -743,9 +717,7 @@
   }
   function downloadColoredPdf() {
     autosave(true);
-    var pack = window.LINO_COLORING_PACK;
-    if (!pack) { downloadPng(); return; }
-    pack.canvasPdf(composite(), 'lino-coloring-' + state.plate.id.replace(/[^a-z0-9_-]/gi, '') + '.pdf')
+    canvasPdf(composite(), 'lino-coloring-' + state.plate.id.replace(/[^a-z0-9_-]/gi, '') + '.pdf')
       .then(function () { maybeAward(); setStatus('نزّلنا رسمتك PDF بمقاس A4 🎉'); });
   }
   function printA4() {

@@ -1,10 +1,10 @@
-/* Lino Story service worker v4: updates reach returning visitors
+/* Lino Story service worker v6: updates reach returning visitors
    (network-first code + immediate activation), user-saved books/audio in
    lino-books-v1 are never deleted, and audio Range requests (iPhone
    seeking) are served by slicing the cached full response. */
-var SHELL_CACHE = 'lino-shell-v4';
+var SHELL_CACHE = 'lino-shell-v6';
 var BOOK_CACHE = 'lino-books-v1';
-var RUNTIME_CACHE = 'lino-runtime-v4';
+var RUNTIME_CACHE = 'lino-runtime-v6';
 
 self.addEventListener('install', function (event) {
   var scope = self.registration.scope;
@@ -12,7 +12,6 @@ self.addEventListener('install', function (event) {
     scope + 'assets/manifest.webmanifest', scope + 'assets/lino-v2.css',
     scope + 'assets/lino-v2.js', scope + 'assets/lino-games.css',
     scope + 'assets/lino-games.js', scope + 'assets/lino-coloring.css',
-    scope + 'assets/lino-coloring-pack.js',
     scope + 'assets/lino-coloring.js', scope + 'assets/logo.webp',
     scope + 'assets/lino-hero.webp', scope + 'assets/favicon-32.png',
     scope + 'assets/icon-192.png', scope + 'assets/icon-512.png',
