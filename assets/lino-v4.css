@@ -75,3 +75,12 @@ footer a{color:#ffd54f;font-weight:800}
 html[dir="ltr"] body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 @media (max-width:640px){body{font-size:17px}.hero{padding:22px 16px;border-radius:30px}.v4-node{width:84px;height:84px}.reader.together .page-text{font-size:1.25rem}}
 @media (prefers-reduced-motion:reduce){.v4-node.current{animation:none}.btn:active{transform:none}}
+
+/* header must wrap so language/admin buttons stay on screen at phone width */
+.top-in{flex-wrap:wrap}
+.top-nav{flex-wrap:wrap;min-width:0}
+.v4-head-btn{white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center}
+@media (max-width:640px){.v4-head-btn{padding:8px 12px;font-size:.95rem}.brand-sub{display:none}}
+
+/* compact hero on phones so its buttons clear the bottom nav */
+@media (max-width:640px){.hero{padding:18px 16px}.hero h1{font-size:1.9rem}.hero .lead{line-height:1.65}}
