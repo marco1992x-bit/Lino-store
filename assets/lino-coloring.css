@@ -76,3 +76,10 @@
 @media(prefers-reduced-motion:reduce){.lc-swatch{transition:none}}
 
 .lc-sec [hidden]{display:none !important}
+
+/* Coloring mega-pack (124 pages / 8 sections, ported from main store) */
+.lc-pack-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 16px}
+.lc-section-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px;font-weight:900}
+.lc-card .lc-btn{width:100%}
+.lc-thumb{aspect-ratio:900/1273}
+@media(max-width:560px){.lc-grid{grid-template-columns:1fr 1fr}.lc-card{padding:10px}.lc-card p{display:none}}

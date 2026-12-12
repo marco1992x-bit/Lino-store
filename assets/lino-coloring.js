@@ -1,6 +1,7 @@
 /* Lino Story — phase 4: coloring studio ENGINE.
-   Honest state: no professional line-art plates exist yet, so every plate in
-   the manifest below has src:null and is shown as «اللوحات قيد الرسم».
+   Plates come from lino-coloring-pack.js: the 124-page, 8-section original
+   pack ported from the main Lino store (touch coloring, save image/PDF,
+   download page/section/full pack as A4 PDF).
    We deliberately do NOT auto-trace story images into fake outlines and do
    NOT present primitive shapes as finished book plates. When real plates are
    drawn, drop the files in assets/coloring/ and set each plate's src
@@ -88,8 +89,8 @@
   var LEVEL_LABELS = { 1: 'المستوى ١ — ٣–٥ سنوات', 2: 'المستوى ٢ — ٦–٨ سنوات', 3: 'المستوى ٣ — ٩–١٢ سنة' };
 
   var PALETTE = ['#e53935', '#fb8c00', '#fdd835', '#43a047', '#00acc1', '#1e88e5', '#5e35b1', '#d81b60',
-    '#f8bbd0', '#ffccbc', '#fff9c4', '#c8e6c9', '#b2ebf2', '#bbdefb', '#d1c4e9', '#f3e5f5',
-    '#8d6e63', '#5d4037', '#ffb74d', '#aed581', '#4db6ac', '#7986cb', '#f06292', '#37474f'];
+    '#f8bbd0', '#ffccbc', '#fff9c4', '#c8e6c9', '#b2ebf2', '#bbdefb', '#d1c4e9', '#8d6e63',
+    '#f06292', '#37474f']; /* 18 colours, as in the main-store pack (+ custom picker) */
   var GRADIENTS = [
     ['#f06292', '#7c6bc4'], ['#fdd835', '#fb8c00'], ['#4db6ac', '#1e88e5'],
     ['#aed581', '#00897b'], ['#ba68c8', '#f06292'], ['#4fc3f7', '#283593']
@@ -97,7 +98,7 @@
   var STICKERS = ['⭐', '💗', '🌸', '🦋', '🌈', '☀️', '🌙', '🍓', '🎈', '🐱', '🌻', '✨'];
   var W = 900, H = 1273; /* A4 ratio, big enough to print, light enough to fill */
 
-  var root = null, studio = null, currentLevel = 0; /* 0 = all */
+  var root = null, studio = null, currentLevel = 0, currentSection = 'all', shownCount = 24;
   var state = {
     plate: null, tool: 'fill', color: '#f06292', gradient: GRADIENTS[0],
     sticker: '⭐', size: 26, scale: 1, tx: 0, ty: 0,
@@ -112,21 +113,33 @@
     root.id = 'lino-coloring';
     root.setAttribute('aria-label', 'استوديو تلوين لينو');
     var ready = PLATES.filter(function (p) { return p.src; }).length;
+    var pack = window.LINO_COLORING_PACK;
+    var sections = pack ? pack.sections : [];
     root.innerHTML =
-      '<h2><span class="bar"></span>🎨 استوديو تلوين لينو</h2>' +
-      '<p class="lc-lead">لوحات تلوين من قصص لينو بثلاثة مستويات حسب العمر: دلو تعبئة وفرشاة وتدرجات وملصقات، ' +
-      'وحفظ تلقائي على جهازك، وتنزيل وطباعة A4.</p>' +
-      (ready === 0
-        ? '<div class="lc-test-note">🖌️ اللوحات الاحترافية قيد الرسم الآن عند رسّامة لينو — لن نقدّم لك صورًا محوّلة آليًا ولا أشكالًا بدائية على أنها لوحات الكتاب. ' +
-          'حتى تجهز، جرّب كل الأدوات على «لوحة تجربة الأدوات» أسفل القائمة، وهي موسومة بوضوح أنها للتجربة فقط وليست من الكتاب النهائي.</div>'
-        : '') +
+      '<h2><span class="bar"></span>🎨 حقيبة تلوين لينو ستوري</h2>' +
+      '<p class="lc-lead">' + arNum(PLATES.length) + ' صفحة رسم وتلوين وأنشطة أصلية مستوحاة من قصص لينو، في ' +
+      arNum(sections.length) + ' أقسام لأعمار ٣–١٢ سنة. لوّن باللمس بـ' + arNum(18) + ' لونًا، واحفظ رسمتك صورة أو PDF، ' +
+      'أو نزّل صفحة أو قسمًا كاملًا أو الحقيبة كلها PDF بمقاس A4 جاهز للطباعة في البيت.</p>' +
+      '<div class="lc-pack-actions">' +
+        '<button type="button" class="lc-btn lc-btn-primary" id="lcDownloadPack">⬇️ تنزيل الحقيبة كاملة PDF (' + arNum(PLATES.length) + ' صفحة)</button>' +
+        '<span class="lc-save-state" id="lcPackStatus" role="status"></span>' +
+      '</div>' +
+      '<div class="lc-filters" role="group" aria-label="أقسام الحقيبة">' +
+        '<button type="button" class="lc-btn" data-lc-section="all" aria-pressed="true">كل الأقسام (' + arNum(PLATES.length) + ')</button>' +
+        sections.map(function (sec) {
+          return '<button type="button" class="lc-btn" data-lc-section="' + sec.id + '" aria-pressed="false">' +
+            esc(sec.name) + ' (' + arNum(sec.count) + ')</button>';
+        }).join('') +
+      '</div>' +
       '<div class="lc-filters" role="group" aria-label="مستوى التفاصيل">' +
-        '<button type="button" class="lc-btn" data-lc-level="0" aria-pressed="true">كل اللوحات (' + arNum(PLATES.length) + ')</button>' +
+        '<button type="button" class="lc-btn" data-lc-level="0" aria-pressed="true">كل المستويات</button>' +
         [1, 2, 3].map(function (l) {
           return '<button type="button" class="lc-btn" data-lc-level="' + l + '" aria-pressed="false">' + LEVEL_LABELS[l] + '</button>';
         }).join('') +
       '</div>' +
+      '<div class="lc-section-bar" id="lcSectionBar"></div>' +
       '<div class="lc-grid" id="lcGrid"></div>' +
+      '<div class="lc-pack-actions"><button type="button" class="lc-btn" id="lcMore" hidden>عرض صفحات أكثر</button></div>' +
       '<div class="lc-studio" id="lcStudio" hidden></div>';
     var games = document.getElementById('lino-games');
     var play = document.getElementById('play');
@@ -145,14 +158,62 @@
         renderGrid();
       });
     });
+    root.querySelectorAll('[data-lc-section]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        currentSection = btn.dataset.lcSection; shownCount = 24;
+        root.querySelectorAll('[data-lc-section]').forEach(function (x) {
+          x.setAttribute('aria-pressed', x === btn ? 'true' : 'false');
+        });
+        renderGrid();
+      });
+    });
+    root.querySelector('#lcMore').addEventListener('click', function () { shownCount += 24; renderGrid(); });
+    root.querySelector('#lcDownloadPack').addEventListener('click', function () {
+      downloadPages(PLATES, 'lino-coloring-pack-124.pdf', root.querySelector('#lcPackStatus'), this);
+    });
     renderGrid();
+  }
+
+  function packPages(list) {
+    var pack = window.LINO_COLORING_PACK;
+    if (!pack) return [];
+    var ids = {};
+    list.forEach(function (p) { ids[p.id] = true; });
+    return pack.pages.filter(function (p) { return ids[p.id]; });
+  }
+  function downloadPages(list, name, statusNode, btn) {
+    var pack = window.LINO_COLORING_PACK;
+    if (!pack || !list.length) return;
+    if (btn) btn.disabled = true;
+    pack.downloadPdf(packPages(list), name, function (done, total) {
+      if (statusNode) statusNode.textContent = 'جارٍ تجهيز PDF… ' + arNum(done) + ' من ' + arNum(total);
+    }).then(function (count) {
+      if (statusNode) statusNode.textContent = '✔ نزّلنا ' + arNum(count) + ' صفحة PDF بمقاس A4';
+      toast('نزّلنا ملف PDF 🎨');
+    }).catch(function () {
+      if (statusNode) statusNode.textContent = 'تعذّر تجهيز PDF على هذا الجهاز — جرّب تنزيل قسم واحد.';
+    }).then(function () { if (btn) btn.disabled = false; });
   }
 
   function renderGrid() {
     if (!root) return;
     var grid = root.querySelector('#lcGrid');
-    var list = PLATES.filter(function (p) { return !currentLevel || p.level === currentLevel; });
-    grid.innerHTML = list.map(function (p) {
+    var list = PLATES.filter(function (p) { return (!currentLevel || p.level === currentLevel) && (currentSection === 'all' || p.section === currentSection); });
+    var bar = root.querySelector('#lcSectionBar');
+    var pack = window.LINO_COLORING_PACK;
+    var sec = pack && currentSection !== 'all' ? pack.sections.filter(function (x) { return x.id === currentSection; })[0] : null;
+    bar.innerHTML = sec
+      ? '<strong>' + esc(sec.name) + ' — ' + arNum(list.length) + ' صفحة</strong>' +
+        '<button type="button" class="lc-btn lc-btn-primary" id="lcDownloadSection">⬇️ تنزيل القسم كاملًا PDF</button>' +
+        '<span class="lc-save-state" id="lcSectionStatus" role="status"></span>'
+      : '<strong>كل أقسام الحقيبة — ' + arNum(list.length) + ' صفحة</strong>';
+    var dlSec = bar.querySelector('#lcDownloadSection');
+    if (dlSec) dlSec.addEventListener('click', function () {
+      downloadPages(list, 'lino-coloring-' + sec.id + '.pdf', bar.querySelector('#lcSectionStatus'), dlSec);
+    });
+    var more = root.querySelector('#lcMore');
+    if (more) { more.hidden = list.length <= shownCount; more.textContent = 'عرض صفحات أكثر (' + arNum(Math.min(shownCount, list.length)) + ' من ' + arNum(list.length) + ')'; }
+    grid.innerHTML = list.slice(0, shownCount).map(function (p) {
       var saved = false;
       try { saved = !!localStorage.getItem('lino2_coloring_' + p.id); } catch (e) { /* ignore */ }
       return '<article class="lc-card">' +
@@ -163,20 +224,19 @@
         '<div class="lc-meta">من قصة: ' + esc(p.story) + ' — ' + LEVEL_LABELS[p.level] + '</div>' +
         (p.src
           ? '<button type="button" class="lc-btn lc-btn-primary" data-lc-open="' + esc(p.id) + '">' +
-            (saved ? '🎨 أكمل تلوينك المحفوظ' : '🎨 لوّن الآن') + '</button>'
+            (saved ? '🎨 أكمل تلوينك المحفوظ' : '🎨 لوّن الآن') + '</button>' +
+            '<button type="button" class="lc-btn" data-lc-pdf="' + esc(p.id) + '">⬇️ الصفحة PDF</button>'
           : '<span class="lc-soon">قيد الرسم — قريبًا بإذن الله</span>') +
         '</article>';
-    }).join('') +
-      '<article class="lc-card">' +
-        '<div class="lc-thumb"><span class="lc-thumb-ico" aria-hidden="true">🧪</span>' +
-        '<span>لوحة تجربة الأدوات</span><span style="font-size:.9rem">للتجربة فقط — ليست من الكتاب النهائي</span></div>' +
-        '<h3>جرّب أدوات التلوين</h3>' +
-        '<p>لوحة اختبار بسيطة لتجربة الدلو والفرشاة والتدرجات والملصقات والطباعة، حتى تجهز لوحات القصص المرسومة خصيصًا.</p>' +
-        '<div class="lc-meta">كل الأعمار — تجربة أدوات</div>' +
-        '<button type="button" class="lc-btn lc-btn-primary" data-lc-open="__test__">🧪 افتح لوحة التجربة</button>' +
-      '</article>';
+    }).join('');
     grid.querySelectorAll('[data-lc-open]').forEach(function (btn) {
       btn.addEventListener('click', function () { openPlate(btn.dataset.lcOpen); });
+    });
+    grid.querySelectorAll('[data-lc-pdf]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var plate = PLATES.filter(function (p) { return p.id === btn.dataset.lcPdf; })[0];
+        if (plate) downloadPages([plate], 'lino-coloring-' + plate.id + '.pdf', null, btn);
+      });
     });
   }
 
@@ -214,7 +274,8 @@
         '<button type="button" class="lc-btn" id="lcZoomReset">🔍 الحجم الطبيعي</button>' +
         '<button type="button" class="lc-btn" id="lcZoomIn" aria-label="تكبير">➕</button>' +
         '<button type="button" class="lc-btn" id="lcClear">🗑️ ابدأ من جديد</button>' +
-        '<button type="button" class="lc-btn lc-btn-primary" id="lcDownload">⬇️ تنزيل PNG</button>' +
+        '<button type="button" class="lc-btn lc-btn-primary" id="lcDownload">⬇️ حفظ صورة PNG</button>' +
+        '<button type="button" class="lc-btn lc-btn-primary" id="lcDownloadPdf">⬇️ حفظ رسمتي PDF</button>' +
         '<button type="button" class="lc-btn lc-btn-primary" id="lcPrint">🖨️ طباعة A4</button>' +
       '</div>' +
       '<div class="lc-status" id="lcStatus" role="status" aria-live="polite"></div>' +
@@ -297,6 +358,7 @@
       setStatus('لوحة بيضاء جديدة جاهزة لألوانك 🎨');
     });
     studio.querySelector('#lcDownload').addEventListener('click', downloadPng);
+    studio.querySelector('#lcDownloadPdf').addEventListener('click', downloadColoredPdf);
     studio.querySelector('#lcPrint').addEventListener('click', printA4);
     bindPointer();
   }
@@ -678,6 +740,13 @@
     document.body.appendChild(a); a.click(); a.remove();
     maybeAward();
     setStatus('نزّلنا لوحتك PNG 🎉 شاركها مع من تحب!');
+  }
+  function downloadColoredPdf() {
+    autosave(true);
+    var pack = window.LINO_COLORING_PACK;
+    if (!pack) { downloadPng(); return; }
+    pack.canvasPdf(composite(), 'lino-coloring-' + state.plate.id.replace(/[^a-z0-9_-]/gi, '') + '.pdf')
+      .then(function () { maybeAward(); setStatus('نزّلنا رسمتك PDF بمقاس A4 🎉'); });
   }
   function printA4() {
     autosave(true);
