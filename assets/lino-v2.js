@@ -280,8 +280,17 @@
   }
 
   /* ---------- Service worker update notice ---------- */
+  /* Never show the update bar on the very first visit: the first service
+     worker install also fires 'lino-sw-updated', but a first-time visitor
+     already has the newest version. Remember the visit on-device only. */
+  var hadVisitedBefore = false;
+  try {
+    hadVisitedBefore = !!localStorage.getItem('lino2_visited');
+    localStorage.setItem('lino2_visited', '1');
+  } catch (e) { /* storage unavailable: treat as first visit, stay quiet */ }
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.addEventListener('message', function (e) {
+      if (!hadVisitedBefore) return;
       if (!e.data || e.data.type !== 'lino-sw-updated') return;
       if (document.getElementById('updateBar')) return;
       var bar = document.createElement('div');

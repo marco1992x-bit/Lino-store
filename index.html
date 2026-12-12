@@ -522,7 +522,6 @@
 </style>
 <link rel="stylesheet" href="assets/lino-v2.css" />
 <link rel="stylesheet" href="assets/lino-games.css" />
-<link rel="stylesheet" href="assets/lino-coloring.css" />
 </head>
 <body>
 <a class="skip-link" href="#library">تخطَّ إلى مكتبة القصص</a>
@@ -1623,11 +1622,20 @@ function generateAiStory(){
   aiSeed = Math.floor(Math.random()*100000) + 7;
   /* Gender-correct Arabic forms for the hero throughout the story. */
   var G = girl
-    ? { hero:'بطلة', lives:'تعيش', ageOf:'عمرها', loves:'تحب', she:'هي', said:'قالت', smiled:'ابتسمت', went:'تقدّمت', helped:'ساعدت', tired:'تعبت', gaveUp:'استسلمت', sat:'جلست', closed:'أغمضت', brave:'شجاعة', alone:'وحدها', can:'تستطيع', friendOf:'صديقتها', dream:'حلمها', learned:'تعلّمت', found:'وجدت', asked:'سألت', ran:'ركضت', carried:'حملت', opened:'فتحت' }
-    : { hero:'بطل', lives:'يعيش', ageOf:'عمره', loves:'يحب', she:'هو', said:'قال', smiled:'ابتسم', went:'تقدّم', helped:'ساعد', tired:'تعب', gaveUp:'استسلم', sat:'جلس', closed:'أغمض', brave:'شجاع', alone:'وحده', can:'يستطيع', friendOf:'صديقه', dream:'حلمه', learned:'تعلّم', found:'وجد', asked:'سأل', ran:'ركض', carried:'حمل', opened:'فتح' };
-  var heroDesc = heroKey === 'child' ? name + '، ' + (girl ? 'البطلة الصغيرة ذات القلب الكبير' : 'البطل الصغير ذو القلب الكبير')
-    : (heroKey === 'lino' ? AI_HEROES.lino + (name !== 'لينو' ? ' و' + G.friendOf + ' ' + name : '')
-    : AI_HEROES[heroKey] + ' ' + name);
+    ? { hero:'بطلة', lives:'تعيش', ageOf:'عمرها', loves:'تحب', she:'هي', said:'قالت', smiled:'ابتسمت', went:'تقدّمت', helped:'ساعدت', sat:'جلست', closed:'أغمضت', brave:'شجاعة', friendOf:'صديقتها', dream:'حلمها', learned:'تعلّمت', found:'وجدت', asked:'سألت', ran:'ركضت', carried:'حملت', opened:'فتحت',
+        youAloneCan:'أنتِ وحدكِ تستطيعين', notGiveUp:'لم تستسلم', helpMe:'تساعدينني', youKnow:'أنتِ تعرفين', decided:'قررت', approached:'تقترب', searches:'تبحث', pushes:'تدفع', helps:'تساعد', tookOut:'أخرجت' }
+    : { hero:'بطل', lives:'يعيش', ageOf:'عمره', loves:'يحب', she:'هو', said:'قال', smiled:'ابتسم', went:'تقدّم', helped:'ساعد', sat:'جلس', closed:'أغمض', brave:'شجاع', friendOf:'صديقه', dream:'حلمه', learned:'تعلّم', found:'وجد', asked:'سأل', ran:'ركض', carried:'حمل', opened:'فتح',
+        youAloneCan:'أنتَ وحدك تستطيع', notGiveUp:'لم يستسلم', helpMe:'تساعدني', youKnow:'أنتَ تعرف', decided:'قرر', approached:'يقترب', searches:'يبحث', pushes:'يدفع', helps:'يساعد', tookOut:'أخرج' };
+  /* Hero description always agrees with the child's gender; 'princess' is
+     girl-only (option disabled for boys and guarded here too). */
+  if (!girl && heroKey === 'princess') heroKey = 'child';
+  var heroDesc = name + '، ' + (
+      heroKey === 'lino' ? (girl ? 'صديقة لينو ذات الشعر الداكن المفروق من المنتصف والجاكيت الوردي' : 'صديق لينو ذات الشعر الداكن المفروق من المنتصف والجاكيت الوردي')
+    : heroKey === 'rabbit' ? (girl ? 'الأرنبة الشجاعة ذات الأذنين الطويلتين' : 'الأرنب الشجاع ذو الأذنين الطويلتين')
+    : heroKey === 'astronaut' ? (girl ? 'رائدة الفضاء الصغيرة' : 'رائد الفضاء الصغير')
+    : heroKey === 'princess' ? 'الأميرة الذكية'
+    : heroKey === 'dragon' ? (girl ? 'صاحبة التنين اللطيف الذي ينفث فقاعات بدل النار' : 'صاحب التنين اللطيف الذي ينفث فقاعات بدل النار')
+    : (girl ? 'البطلة الصغيرة ذات القلب الكبير' : 'البطل الصغير ذو القلب الكبير'));
   var title = aiPick([
     name + ' وسرّ ' + place.name,
     'مغامرة ' + name + ' في ' + place.name,
@@ -1641,22 +1649,22 @@ function generateAiStory(){
   var plot = Math.floor(aiRand()*3);
   var middle, climax;
   if (plot === 0) {
-    middle = 'في الطريق قابلت خطواتُ ' + name + ' صديقًا جديدًا: ' + friend + '. ' + G.said + ' ' + name + ': «هل تساعدني؟» فأجاب الصديق: «أنا أعرف نصف الطريق، وأنت تعرف النصف الآخر، ومعًا سنصل!»';
-    climax = 'وعند أصعب لحظة، ' + (girl?'أخرجت':'أخرج') + ' ' + name + ' ' + magic + '، فلمعت الأداة ورسمت في الهواء طريقًا من النجوم يقود إلى الحل. لكن السحر وحده لم يكن كافيًا؛ كان لا بد من قلب ' + G.brave + ' وعقل يفكّر.';
+    middle = 'في الطريق قابلت خطواتُ ' + name + ' صديقًا جديدًا: ' + friend + '. ' + G.said + ' ' + name + ': «هل ' + G.helpMe + '؟» فجاء الجواب: «أنا أعرف نصف الطريق، و' + G.youKnow + ' النصف الآخر، ومعًا سنصل!»';
+    climax = 'وعند أصعب لحظة، ' + G.tookOut + ' ' + name + ' ' + magic + '، فلمعت الأداة ورسمت في الهواء طريقًا من النجوم يقود إلى الحل. لكن السحر وحده لم يكن كافيًا؛ كان لا بد من قلب ' + G.brave + ' وعقل يفكّر.';
   } else if (plot === 1) {
-    middle = 'وبينما ' + G.she + ' ' + (girl?'تبحث':'يبحث') + ' عن أول خيط، ' + G.found + ' ' + name + ' أثرًا صغيرًا لم ينتبه له أحد، فتبعه بهدوء حتى قابل ' + friend + '، الذي كان ينتظر من يسأله بلطف.';
-    climax = 'وحين أغلق بابٌ كبير الطريق، لم ' + (girl?'تدفع':'يدفع') + ' ' + name + ' الباب بقوة، بل ' + G.asked + ' و' + G.carried + ' ' + magic + ' إلى النور، فانفتح الباب على مهل كأنه كان ينتظر كلمة طيبة.';
+    middle = 'وبينما ' + G.she + ' ' + G.searches + ' عن أول خيط، ' + G.found + ' ' + name + ' أثرًا صغيرًا لم ينتبه له أحد، فتتبّع الأثر بهدوء حتى قابل ' + friend + '، وكانت المفاجأة أن الصديق الجديد كان في الانتظار، يترقّب من يسأل بلطف.';
+    climax = 'وحين أغلق بابٌ كبير الطريق، لم ' + G.pushes + ' ' + name + ' الباب بقوة، بل ' + G.asked + ' و' + G.carried + ' ' + magic + ' إلى النور، فانفتح الباب على مهل كأنه كان ينتظر كلمة طيبة.';
   } else {
-    middle = 'قرر ' + name + ' أن ' + (girl?'تساعد':'يساعد') + ' أهل المكان واحدًا واحدًا، وفي كل مرة كان يقترب من السرّ خطوة. وهناك ظهر ' + friend + ' و' + G.said + ' ' + name + ': «من يساعد غيره، يجد من يساعده».';
+    middle = G.decided + ' ' + name + ' أن ' + G.helps + ' أهل المكان واحدًا واحدًا، وفي كل مرة ' + G.approached + ' من السرّ خطوة. وهناك ظهر ' + friend + '، ف' + G.said + ' ' + name + ': «من يساعد غيره، يجد من يساعده».';
     climax = 'وفي اللحظة الأخيرة، ' + G.ran + ' ' + name + ' و' + G.opened + ' الطريق بـ' + magic + '، لكن الذي أنقذ المكان حقًّا لم يكن السحر، بل ما تمّ بقلب ' + name + ' طوال الطريق.';
   }
   var pages = [
     'كان يا ما كان، في ' + place.name + '، ' + G.lives + ' ' + heroDesc + '، ' + G.ageOf + ' ' + arNum(age) + ' سنوات و' + G.loves + ' الحكايات أكثر من أي شيء. ' + place.open + ' ' + moodLine,
-    place.trouble + ' نظر الجميع إلى ' + name + ' وقالوا: «أنت ' + G.alone + ' ' + G.can + ' المساعدة!» ف' + G.smiled + ' ' + name + ' رغم أن القلب كان يدقّ بسرعة. ' + ideaLine,
+    place.trouble + ' نظر الجميع إلى ' + name + ' وقالوا: «' + G.youAloneCan + ' المساعدة!» ف' + G.smiled + ' ' + name + ' رغم أن القلب كان يدقّ بسرعة. ' + ideaLine,
     middle,
     climax,
-    G.went + ' ' + name + ' خطوة… ثم خطوة أخرى، و' + G.helped + ' الصديق حين تعب، ولم ' + G.gaveUp + ' حين بدا الطريق طويلًا. وفجأة، عاد النور واللون والضحك إلى ' + place.name + '، وهتف الجميع فرحًا.',
-    'وفي نهاية اليوم، ' + G.sat + ' ' + name + ' مع صديقه تحت النجوم و' + G.said + ': «' + lesson.line + '» ثم ' + G.closed + ' العينين بابتسامة، لأن أجمل الحكايات هي التي نعيشها بقلوبنا. النهاية.'
+    G.went + ' ' + name + ' خطوة… ثم خطوة أخرى، و' + G.helped + ' الصديق حين جاء وقت الراحة، و' + G.notGiveUp + ' حين بدا الطريق طويلًا. وفجأة، عاد النور واللون والضحك إلى ' + place.name + '، وهتف الجميع فرحًا.',
+    'وفي نهاية اليوم، ' + G.sat + ' ' + name + ' مع ' + G.friendOf + ' تحت النجوم و' + G.said + ': «' + lesson.line + '» ثم ' + G.closed + ' العينين بابتسامة، لأن أجمل الحكايات هي التي نعيشها بقلوبنا. النهاية.'
   ];
   lastAiStory = { title:title, name:name, pages:pages, lesson:lesson.name, place:place.name };
   var out = document.getElementById('aiOutput');
@@ -1698,13 +1706,25 @@ function downloadAiStory(){
   setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
   toast('نزّلت قصتك على جهازك 📥');
 }
+
+/* 'أميرة' is a girl-only hero: disable it when 'ولد' is chosen. */
+function syncHeroOptions(){
+  var boy = document.getElementById('aiGender').value === 'boy';
+  var heroSel = document.getElementById('aiHero');
+  var princess = heroSel.querySelector('option[value="princess"]');
+  if (princess) princess.disabled = boy;
+  if (boy && heroSel.value === 'princess') heroSel.value = 'child';
+}
+document.getElementById('aiGender').addEventListener('change', syncHeroOptions);
+syncHeroOptions();
 document.getElementById('aiGenerate').addEventListener('click', generateAiStory);
 document.getElementById('aiGenerateTop').addEventListener('click', generateAiStory);
 document.getElementById('aiForm').addEventListener('submit', function(e){ e.preventDefault(); generateAiStory(); });
 document.getElementById('aiSurprise').addEventListener('click', function(){
   ['aiHero','aiPlace','aiFriend','aiMagic','aiLesson','aiMood'].forEach(function(id){
     var sel = document.getElementById(id);
-    sel.selectedIndex = Math.floor(Math.random()*sel.options.length);
+    var enabled = Array.prototype.filter.call(sel.options, function(o){ return !o.disabled; });
+    sel.value = enabled[Math.floor(Math.random()*enabled.length)].value;
   });
   toast('لينو اختارت لك مغامرة على ذوقها 🎲 دوس «اصنع القصة»');
   generateAiStory();
@@ -1763,7 +1783,5 @@ refreshOfflineButtons();
 </script>
 <script src="assets/lino-v2.js" defer></script>
 <script src="assets/lino-games.js" defer></script>
-<script src="assets/lino-coloring-pack.js" defer></script>
-<script src="assets/lino-coloring.js" defer></script>
 </body>
 </html>
