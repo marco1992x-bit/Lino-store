@@ -1,10 +1,10 @@
-/* Lino Story service worker v7: updates reach returning visitors
+/* Lino Story service worker v8 (portrait A4 coloring plates): updates reach returning visitors
    (network-first code + immediate activation), user-saved books/audio in
    lino-books-v1 are never deleted, and audio Range requests (iPhone
    seeking) are served by slicing the cached full response. */
-var SHELL_CACHE = 'lino-shell-v7';
+var SHELL_CACHE = 'lino-shell-v8';
 var BOOK_CACHE = 'lino-books-v1';
-var RUNTIME_CACHE = 'lino-runtime-v7';
+var RUNTIME_CACHE = 'lino-runtime-v8';
 
 self.addEventListener('install', function (event) {
   var scope = self.registration.scope;
