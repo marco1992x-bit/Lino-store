@@ -1,4 +1,4 @@
-/* Lino Story — coloring studio: 24 story-scene plates drawn with an image
+/* Lino Story — coloring studio: 24 portrait-A4 story-scene plates drawn with an image
    generator (clean closed black lines on white), approved from 3 samples by
    the store owner. The rejected geometric 124-page pack
    (lino-coloring-pack.js) is NOT loaded. Tools: leak-proof bucket fill,
@@ -110,7 +110,7 @@
     root.setAttribute('aria-label', 'استوديو تلوين لينو');
     root.innerHTML =
       '<h2><span class="bar"></span>🎨 كتاب تلوين لينو ستوري</h2>' +
-      '<p class="lc-lead">' + arNum(PLATES.length) + ' لوحة تلوين من مشاهد القصص، بخطوط سوداء نظيفة مغلقة، ' +
+      '<p class="lc-lead">' + arNum(PLATES.length) + ' لوحة تلوين بورتريه A4 من مشاهد القصص، بخطوط سوداء نظيفة مغلقة، ' +
       'في ٣ مستويات تفاصيل حسب العمر (٣–٥، ٦–٨، ٩–١٢ سنة). لوّن باللمس بالدلو والفرشاة والتدرّجات والملصقات، ' +
       'واحفظ رسمتك صورة أو PDF، أو نزّل لوحة أو الكتاب كله PDF بمقاس A4 جاهز للطباعة في البيت.</p>' +
       '<div class="lc-pack-actions">' +
