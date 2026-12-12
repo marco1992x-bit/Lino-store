@@ -2,7 +2,7 @@
    For GitHub Pages / APK (PWABuilder or Bubblewrap): place this file as
    sw.js NEXT TO index.html at the site root. The page registers "sw.js"
    from the root, so it then controls the whole app and enables offline. */
-var SHELL_CACHE = 'lino-shell-v1';
+var SHELL_CACHE = 'lino-shell-v2';
 var BOOK_CACHE = 'lino-books-v1';
 
 self.addEventListener('install', function (event) {
@@ -12,7 +12,11 @@ self.addEventListener('install', function (event) {
     scope + 'index.html',
     scope + 'assets/manifest.webmanifest',
     scope + 'assets/logo.webp',
-    scope + 'assets/hero.webp',
+    scope + 'assets/lino-hero.webp',
+    scope + 'assets/lino-ai.webp',
+    scope + 'assets/lino-reading.webp',
+    scope + 'assets/lino-celebrate.webp',
+    scope + 'assets/favicon-32.png',
     scope + 'assets/icon-192.png',
     scope + 'assets/icon-512.png',
     scope + 'assets/icon-maskable-512.png',
