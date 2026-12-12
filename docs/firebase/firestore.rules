@@ -1,0 +1,42 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email == 'marco1992x@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+    // Public site settings (announcement + hidden built-in stories):
+    // everyone reads, only the owner writes.
+    match /lino_settings/{doc} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    // Admin-published content: visitors read published items only.
+    match /lino_content/{item} {
+      allow read: if isAdmin() || resource.data.published == true;
+      allow create, update, delete: if isAdmin()
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 200;
+      // Chunked files (Spark plan: no Cloud Storage). A file is readable
+      // only while its parent item is published, or by the owner.
+      match /files/{file} {
+        allow read: if isAdmin()
+          || get(/databases/$(database)/documents/lino_content/$(item)).data.published == true;
+        allow write: if isAdmin();
+        match /chunks/{chunk} {
+          allow read: if isAdmin()
+            || get(/databases/$(database)/documents/lino_content/$(item)).data.published == true;
+          allow write: if isAdmin()
+            && request.resource.data.data is string
+            && request.resource.data.data.size() <= 800000;
+        }
+      }
+    }
+    // Everything else is closed.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

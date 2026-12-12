@@ -1,0 +1,27 @@
+/* Lino Story Firebase admin + cloud content */
+.la-sub{opacity:.85;margin:.2rem 0 1rem}
+.la-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:1rem}
+.la-card{background:#fff;border-radius:20px;padding:1rem;box-shadow:0 8px 24px rgba(90,40,120,.12);display:flex;flex-direction:column;gap:.4rem}
+.la-cover{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px}
+.la-cover-emoji{display:flex;align-items:center;justify-content:center;font-size:3.2rem;background:linear-gradient(135deg,#ffe3f1,#e3f0ff)}
+.la-card h3{margin:.2rem 0 0}.la-meta{opacity:.75;font-size:.9rem;margin:.2rem 0}
+.la-desc{flex:1;margin:.2rem 0}
+.v4-admin label{display:block;margin:.7rem 0;font-weight:700}
+.v4-admin input[type=text],.v4-admin input[type=email],.v4-admin input[type=password],
+.v4-admin input[type=number],.v4-admin input[type=url],.v4-admin select,.v4-admin textarea{
+  width:100%;box-sizing:border-box;margin-top:.3rem;padding:.8rem;border:2px solid #e5d5f2;border-radius:14px;font:inherit;background:#fff}
+.la-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.la-or{text-align:center;opacity:.7;margin:1rem 0 .4rem;font-weight:700}
+.la-hide-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.3rem;margin:.5rem 0 1rem}
+.la-progress{height:14px;background:#f0e4fa;border-radius:99px;overflow:hidden;margin:1rem 0}
+.la-progress>div{height:100%;width:0;background:linear-gradient(90deg,#ff7eb6,#8b5cf6);transition:width .3s}
+.la-admin-row{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:center;
+  background:#fff;border-radius:16px;padding:.8rem 1rem;margin:.5rem 0;box-shadow:0 4px 14px rgba(90,40,120,.08)}
+.la-viewer{position:fixed;inset:0;background:rgba(35,15,55,.72);z-index:9999;overflow:auto;padding:1rem}
+.la-viewer-box{background:#fff;border-radius:24px;max-width:820px;margin:2rem auto;padding:1.4rem;position:relative}
+.la-close{position:absolute;inset-inline-end:1rem;top:1rem;border:0;background:#f3e8ff;border-radius:50%;width:42px;height:42px;font-size:1.1rem;cursor:pointer}
+.la-page-img{width:100%;border-radius:16px;margin:.6rem 0}
+.la-pdf{width:100%;height:70vh;border:0;border-radius:16px}
+.la-video{aspect-ratio:16/9}.la-video iframe{width:100%;height:100%;border:0;border-radius:16px}
+.la-text{font-size:1.15rem;line-height:2}
+@media(max-width:640px){.la-row{grid-template-columns:1fr 1fr}.la-viewer-box{padding:1rem;margin:.5rem auto}}
